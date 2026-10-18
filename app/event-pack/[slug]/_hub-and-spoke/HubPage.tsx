@@ -296,6 +296,17 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // retroactively after this event's classic->hub-and-spoke migration
   // (Phase B, 20 Sep 2026) shipped without an entry here — see
   // migrate-from-classic-to-hub-spoke skill §4d.
+  // Real, sourced facts from experience research, 17 Oct 2026 — session
+  // clock times not yet published as of build date (stated honestly per
+  // skill §2a-3, and per the explicit §0 session-times BLOCKER, which
+  // could not be confirmed with the founder during this unattended build —
+  // flagged in the final status report).
+  "miami-grand-prix": [
+    { label: "Weekend structure", value: "Friday: 2 practice sessions. Saturday: practice + qualifying. Sunday: the race. Exact 2027 session clock times haven't been published yet — check formula1.com/en/racing/2027/miami closer to race week." },
+    { label: "Weather", value: "Late April into early May sits right on Miami's dry-to-wet season seam — daytime highs typically 83-88°F (28-31°C), high humidity, and a real possibility of a brief, sharp afternoon thunderstorm on any of the three days even after a clear morning." },
+    { label: "Cashless venue", value: "The circuit runs fully cashless — every on-site purchase is card or mobile payment, with no cash fallback anywhere on the grounds." },
+    { label: "Emergencies", value: "US nationwide emergency number: 911. Nearest major hospital to the circuit: HCA Florida Aventura Hospital, 20900 Biscayne Blvd, Aventura, FL 33180 — 24-hour emergency department, Level II trauma center." },
+  ],
   "italian-grand-prix": [
     { label: "Sprint weekend", value: "2027 is Monza's first Sprint weekend since 2021, and the first of a new three-year deal running through 2029: Friday is Practice 1 + Sprint Qualifying, Saturday is the Sprint Race + Grand Prix Qualifying, Sunday is the Italian Grand Prix. Exact session clock times haven't been published yet — check formula1.com closer to race week." },
     { label: "Gate times", value: "Not yet published for 2027 — in recent years gates have opened around 07:30 on Friday and 07:00 on Saturday and Sunday. Confirm exact times via monzanet.it closer to race week." },
@@ -614,6 +625,13 @@ export const INTRO_BY_EVENT: Record<string, { displayName: string; venueLine: st
     heroFallbackImageSlug: "eau-rouge-raidillon-gold3-",
     introText:
       "Spa-Francorchamps is 7.004 kilometres of road climbing and dropping through the Ardennes forest, corners named after the villages and landmarks they pass through, not a letter or a number. It's the longest circuit on the calendar, and the one most drivers on the current grid cite as their favourite, for a simple reason: nowhere else combines this much elevation change, this much genuine high-speed commitment, with weather that can turn in the time it takes to drive from one corner to the next.\n\nThis pack is built around one idea: Spa is not a single experience, it's a circuit you roam. A Bronze General Admission ticket unlocks most of the 7km lap, the Kemmel Straight bank, the Pouhon mound, the Fan Zone at the base of Raidillon. Grandstand tickets, Gold 3 at Raidillon above all, give you a fixed, covered seat at one specific corner. The choice between them shapes what kind of weekend this actually is.\n\nThe Ardennes micro-climate is worth knowing before you arrive, July temperatures typically run 18 to 26 degrees Celsius, but it's genuinely possible for one part of the circuit to be dry while another, a few kilometres away, is in a downpour. Everything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
+  },
+  "miami-grand-prix": {
+    displayName: "Miami Grand Prix",
+    venueLine: "Held at the Miami International Autodrome, a 19-turn circuit built fresh every year around Hard Rock Stadium's own car parks in Miami Gardens.",
+    heroFallbackImageSlug: "miami-gp-autodrome-circuit-",
+    introText:
+      "There's no permanent racetrack under any of this. The Miami International Autodrome is built each year in and around Hard Rock Stadium's parking lots, a 5.41-kilometre, 19-turn lap that Apex Circuit Design simulated 36 different versions of before settling on the one that's run since 2022. It splits into two distinct halves — a fast, flowing opening sector, then a tight, technical stadium maze with real elevation change threaded between parking structures and flyovers — which is why Miami consistently produces some of the calendar's most unpredictable racing rather than a procession.\n\nMiami race week runs on two tracks at once: the actual Grand Prix, and a parallel entertainment and dining scene genuinely significant enough to be the reason some visitors fly in at all. Carbone Beach's supper club on the sand, Hard Rock Beach Club's trackside concert lineup, and a free beachfront Fan Fest at Lummus Park all run alongside the sessions themselves — South Beach, roughly 30-45 minutes from the circuit, is where most of that happens.\n\nEverything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
   },
   "italian-grand-prix": {
     displayName: "Italian Grand Prix",
