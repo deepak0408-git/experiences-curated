@@ -59,7 +59,7 @@ try {
       whatToAvoid,
       practicalInfo,
       gettingThere,
-      editorialNote: "Schedule (Wed-Thu 2pm-6pm, Fri-Sun noon-6pm), free-ticket mechanism (f1miamigp.com/fan-fest), and programming (Aston Martin show car, Red Bull simulators/pit stop challenge, live DJs, champagne garden, sand sculptures, slot car racing, driver appearances) sourced from miamiandbeaches.com's official event listing and resident.com, cross-checked 17 Oct 2026. Based on confirmed 2026 edition (29 Apr - 3 May 2026) — 2027 exact dates/programming not yet published, flagged as approximate.",
+      editorialNote: "Schedule (Wed-Thu 2pm-6pm, Fri-Sun noon-6pm), free-ticket mechanism (f1miamigp.com/fan-fest), and programming (Aston Martin show car, Red Bull simulators/pit stop challenge, live DJs, champagne garden, sand sculptures, slot car racing, driver appearances) sourced from miamiandbeaches.com's official event listing and resident.com, cross-checked 17 Oct 2026. Based on confirmed 2026 edition (29 Apr - 3 May 2026) — 2027 exact dates/programming not yet published, flagged as approximate. Added 29 Nov 2026, per founder: Lummus Park (the venue, not the festival itself) is a real, permanent public park with its own Google listing — rating is for the park as a place, not a review of Fan Fest's specific programming, which varies year to year and isn't independently rateable the way a fixed venue is. Lummus Park, place id ChIJ--RbNpK02YgRuBwrQraWUZQ, rating 4.7, 25,034 reviews, via Google Places API (New) searchText, 29 Nov 2026.",
       sport: ["formula_one"],
       moodTags: ["high-energy", "family-friendly"],
       interestCategories: ["sport", "nightlife"],
@@ -71,7 +71,10 @@ try {
       advanceBookingRequired: true,
       availability: "event_only",
       curationTier: "editorial",
-      lastVerifiedDate: "2026-10-17",
+      lastVerifiedDate: "2026-11-29",
+      googleMapsRating: "4.7",
+      googleMapsReviewCount: 25034,
+      googleMapsUrl: "https://maps.google.com/?cid=10687489100265233592&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
     })
     .returning({ id: experiences.id, slug: experiences.slug, title: experiences.title, status: experiences.status });
 

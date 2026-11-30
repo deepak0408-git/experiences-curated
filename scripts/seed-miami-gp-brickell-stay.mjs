@@ -13,9 +13,9 @@ const slug = "miami-gp-brickell-stay-" + Date.now().toString(36);
 
 const bodyContent = `Brickell and Downtown trade South Beach's beachfront energy for something calmer: a genuine financial-district skyline, a shorter walk back to a quiet room after a long day in the heat, and — practically speaking — marginally easier logistics toward the circuit, since you're not funnelling through South Beach's own race-week traffic on top of the general congestion everyone's dealing with.
 
-Mandarin Oriental, Miami sits on Brickell Key, which gives it a genuinely distinct setting most Brickell hotels don't have — water on multiple sides, with rooms facing either the Downtown skyline or out toward Miami Beach. It's the pick for anyone who wants five-star service and a real spa alongside the skyline base, and its restaurant, La Mar by Gastón Acurio, is strong enough to be a dining destination on its own, not just a hotel restaurant you default to out of convenience. [See live rating and reviews on Google Maps](https://maps.google.com/?cid=13800014543808917870&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA)
+Brickell Arch, a Luxury Collection Hotel is the pick if you want five-star service and a real sense of occasion alongside the skyline base. It debuted under the Luxury Collection name in April 2026, and its 25th-floor rooftop — a pool by day, Sky Bar by evening — looks out over Biscayne Bay rather than the street grid below. Its restaurant, ADRIFT Mare, run by Michelin-starred chef David Myers, is strong enough to be a dining destination on its own, not just a hotel restaurant you default to out of convenience. [See live rating and reviews on Google Maps](https://maps.google.com/?cid=14979633365157170012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA)
 
-EAST, Miami is the better fit if you want to be inside the action rather than removed from it — it's built into Brickell City Centre, meaning retail, restaurants, and a movie theatre are literally downstairs, with four pools and a well-regarded rooftop bar, Sugar, that's a legitimate sunset destination even for people not staying at the hotel. It's a more energetic, social base than the Mandarin's quieter luxury, at a generally more accessible price point. [See live rating and reviews on Google Maps](https://maps.google.com/?cid=12809933495477950732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA)
+EAST, Miami is the better fit if you want to be inside the action rather than removed from it — it's built into Brickell City Centre, meaning retail, restaurants, and a movie theatre are literally downstairs, with four pools and a well-regarded rooftop bar, Sugar, that's a legitimate sunset destination even for people not staying at the hotel. It's a more energetic, social base than Brickell Arch's quieter luxury, at a generally more accessible price point. [See live rating and reviews on Google Maps](https://maps.google.com/?cid=12809933495477950732&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA)
 
 Either way, Brickell's real appeal for race week is the contrast: you get Miami's downtown energy during the day, and you're not competing with South Beach's amplified nightlife crowds for a quiet dinner or an early night before a full day back at the circuit.`;
 
@@ -34,7 +34,7 @@ const practicalInfo = {
   hours: "Standard hotel check-in 3-4pm, check-out 11am-12pm — confirm with your specific property, as race-week policies occasionally shift",
   costRange: "US$350-700+/night during race week depending on property and room type",
   bookingMethod: "Book directly through each hotel's own site for the best cancellation flexibility during a high-demand week, or compare via Booking.com.",
-  website: "https://www.mandarinoriental.com/miami, https://www.eastmiami.com",
+  website: "https://www.marriott.com/en-us/hotels/miald-brickell-arch-a-luxury-collection-hotel-miami/overview, https://www.eastmiami.com",
 };
 
 const gettingThere = "Similar overall driving distance to the circuit as South Beach, roughly 30-40 minutes depending on traffic and exact route — see the Getting to Hard Rock Stadium experience elsewhere in this pack for shuttle-and-rail connections.";
@@ -51,7 +51,7 @@ try {
       destinationId: DESTINATION_ID,
       sportingEventId: EVENT_ID,
       neighborhood: "Brickell",
-      address: "Brickell, Miami, FL",
+      address: "Brickell Arch: 1395 Brickell Ave, Miami, FL 33131. EAST, Miami: 788 Brickell Plaza, Miami, FL 33131.",
       heroImageUrl: null,
       bodyContent,
       whyItsSpecial,
@@ -59,7 +59,7 @@ try {
       whatToAvoid,
       practicalInfo,
       gettingThere,
-      editorialNote: "Multi-venue experience — Mandarin Oriental, Miami (4.7/3,071 reviews, place id ChIJRdx3f1_A2YgRbnH0qhyAg78) and EAST, Miami (4.5/4,003 reviews, place id ChIJMUSwboO22YgRDFlX6qQGxrE) ratings via Google Places API (New) searchText, 17 Oct 2026. Property details (Brickell Key setting, La Mar restaurant, Brickell City Centre location, Sugar rooftop bar) sourced from thehotelguru.com, fodors.com, and themiamiguide.com, cross-checked 17 Oct 2026. MULTI_VENUE_RATINGS entry required in app/experience/[slug]/page.tsx with venueCount: 2 — pending, see pack-build status.",
+      editorialNote: "Multi-venue experience — originally paired Mandarin Oriental, Miami with EAST, Miami; Mandarin Oriental closed permanently May 2025 and its Brickell Key building was demolished April 2026 (a new Mandarin Oriental on the same site broke ground Oct 2026, completion targeted 2030), confirmed via direct Google Maps listing check 27 Nov 2026, so swapped in Brickell Arch, a Luxury Collection Hotel (1395 Brickell Ave, debuted under the Luxury Collection name Apr 2026 in the former Hotel AKA Brickell building; 25th-floor rooftop pool/Sky Bar over Biscayne Bay; ADRIFT Mare restaurant by Michelin-starred chef David Myers) in its place, 28 Nov 2026. Sourced from Marriott's own property page, Forbes Travel Guide, and Miami New Times' ADRIFT Mare coverage, cross-checked 28 Nov 2026. Brickell Arch rating (4.3/2,530 reviews, place id ChIJ9WF3GoG22YgRXEvIGy5Z4s8) pulled via Google Places API (New) searchText once the project's billing-account link was fixed, 28 Nov 2026 — the API had been returning 403 PERMISSION_DENIED project-wide (billing wasn't linked to the project at all), not a Places-API-specific issue. EAST, Miami unchanged (4.5/4,003 reviews, place id ChIJMUSwboO22YgRDFlX6qQGxrE, via Google Places API (New) searchText, 17 Oct 2026). MULTI_VENUE_RATINGS entry in app/experience/[slug]/page.tsx (venueCount: 2) stays valid as-is.",
       sport: ["formula_one"],
       moodTags: ["luxury"],
       interestCategories: ["sport"],
@@ -71,7 +71,7 @@ try {
       advanceBookingRequired: true,
       availability: "event_adjacent",
       curationTier: "editorial",
-      lastVerifiedDate: "2026-10-17",
+      lastVerifiedDate: "2026-11-28",
     })
     .returning({ id: experiences.id, slug: experiences.slug, title: experiences.title, status: experiences.status });
 

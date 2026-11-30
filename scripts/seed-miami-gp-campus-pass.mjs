@@ -32,7 +32,7 @@ const whatToAvoid = `Don't assume you can claim a spot at the busiest GA zones (
 
 const practicalInfo = {
   hours: "Access on all three days of race weekend — Friday practice, Saturday qualifying, Sunday race (30 Apr – 2 May 2027)",
-  costRange: "US$650 for the 3-day General Admission pass (tier1), per official Miami GP ticketing",
+  costRange: "US$650 for the 3-day General Admission pass, per official Miami GP ticketing",
   bookingMethod: "No assigned seat — general admission access to all 8 Campus zones, plus Team Village, Fan Zone, and 100+ F&B outlets. Buy directly through the official Miami Grand Prix ticketing site.",
   website: "https://f1miamigp.com/tickets",
 };

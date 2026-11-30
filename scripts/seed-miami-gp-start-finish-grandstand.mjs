@@ -32,7 +32,7 @@ const whatToAvoid = `Don't choose this grandstand expecting sustained wheel-to-w
 
 const practicalInfo = {
   hours: "Access on all three days of race weekend — Friday practice, Saturday qualifying, Sunday race (30 Apr – 2 May 2027)",
-  costRange: "US$935–1,125 for the 3-day grandstand pass (tier3), per official Miami GP ticketing",
+  costRange: "US$935–1,125 for the 3-day grandstand pass, per official Miami GP ticketing",
   bookingMethod: "Reserved seating, assigned automatically on purchase — buy directly through the official Miami Grand Prix ticketing site.",
   website: "https://f1miamigp.com/tickets",
 };

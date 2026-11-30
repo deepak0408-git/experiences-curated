@@ -17,7 +17,7 @@ The pass grants access to the Turn 1-3 zone, the Marina Grandstand area around T
 
 This is the pass to choose if you're newer to Formula 1 and not yet sure which kind of corner you actually prefer watching, or if you're the type of fan who finds a static seat for three straight days restrictive regardless of how good the view is. The tradeoff is logistical: each day means relocating to a different part of the circuit rather than settling into one spot, and the official seeding on this ticket type is honest about coverage being inconsistent — some of the sections it rotates through are partially covered, others aren't, and there's no single answer to "will I be in the shade" the way there is with a fixed grandstand.
 
-Priced in the same tier as the Beach and Marina Grandstands, it's a genuinely different kind of ticket rather than a cheaper or more expensive version of a fixed seat — the value proposition is variety, not economy.`;
+Priced the same as the Beach and Marina Grandstands, it's a genuinely different kind of ticket rather than a cheaper or more expensive version of a fixed seat — the value proposition is variety, not economy.`;
 
 const whyItsSpecial = `Formula 1's circuits each have a personality built from several very different corners, and most fans who buy one fixed grandstand only ever experience one of those personalities across an entire weekend. The Grandstand Pass is Miami's answer to that limitation — a single ticket that actually moves you through three distinct sections of a circuit that was designed, from the start, to feel like two different races stitched into one lap.
 
@@ -28,11 +28,11 @@ const insiderTips = [
   "Because coverage varies across the three zones this pass rotates through, pack for full sun exposure on any given day rather than assuming the protection you might get from one specific grandstand — there's no single honest shade answer for this ticket type.",
 ];
 
-const whatToAvoid = `Don't buy this pass expecting the same seat each day — the entire point is that it moves you between three different zones, and if settling into one familiar spot for the whole weekend matters to you, a fixed grandstand like Start/Finish or Turn 18 will suit you better. And don't assume this is a budget option — it sits in the same tier2 price band as the fixed Marina and Beach grandstands, so you're paying for variety, not for a discount.`;
+const whatToAvoid = `Don't buy this pass expecting the same seat each day — the entire point is that it moves you between three different zones, and if settling into one familiar spot for the whole weekend matters to you, a fixed grandstand like Start/Finish or Turn 18 will suit you better. And don't assume this is a budget option — it's priced the same as the fixed Marina and Beach grandstands, so you're paying for variety, not for a discount.`;
 
 const practicalInfo = {
   hours: "Access on all three days of race weekend, with your section rotating across Turn 1-3, Marina (Turns 6-8), and Turn 17-19 zones — Friday practice, Saturday qualifying, Sunday race (30 Apr – 2 May 2027)",
-  costRange: "US$845 for the 3-day rotating pass (tier2), per official Miami GP ticketing",
+  costRange: "US$845 for the 3-day rotating pass, per official Miami GP ticketing",
   bookingMethod: "Reserved seating within each visited zone, assigned automatically — buy directly through the official Miami Grand Prix ticketing site.",
   website: "https://f1miamigp.com/tickets",
 };

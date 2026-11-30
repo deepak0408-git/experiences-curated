@@ -759,6 +759,8 @@ function getSpokeBackLink(slug: string, fromEventSlug?: string | null) {
 const MULTI_VENUE_RATINGS: Record<string, { venueCount: number; venueNoun: string }> = {
   "miami-gp-south-beach-stay-": { venueCount: 2, venueNoun: "hotels" },
   "miami-gp-brickell-stay-": { venueCount: 2, venueNoun: "hotels" },
+  "miami-gp-key-biscayne-stay-": { venueCount: 2, venueNoun: "hotels" },
+  "miami-gp-carbone-beach-dining-": { venueCount: 2, venueNoun: "venues" },
   "miami-gp-little-havana-calle-ocho-": { venueCount: 2, venueNoun: "venues" },
   "hudson-valley-day-trip-": { venueCount: 2, venueNoun: "venues" },
   "nyc-museums-day-trip-": { venueCount: 3, venueNoun: "museums" },
@@ -1559,6 +1561,14 @@ export default async function ExperiencePage({
               slug.startsWith("statue-of-unity-") ? "lg:object-[center_42%]" :
               slug.startsWith("bgt-rivalry-history-") ? "lg:object-[center_25%]" :
               slug.startsWith("t1-grandstand-piquet-corner-") ? "lg:object-[center_20%]" :
+              slug.startsWith("miami-gp-start-finish-grandstand-") ? "lg:object-[center_65%]" :
+              slug.startsWith("miami-gp-turn1-grandstand-") ? "lg:object-[center_60%]" :
+              slug.startsWith("miami-gp-grandstand-pass-") ? "lg:object-[center_60%]" :
+              slug.startsWith("miami-gp-south-beach-stay-") ? "lg:object-[center_100%]" :
+              slug.startsWith("miami-gp-brickell-stay-") ? "lg:object-[center_75%]" :
+              slug.startsWith("miami-gp-wynwood-walls-") ? "lg:object-[center_65%]" :
+              slug.startsWith("miami-gp-ocean-drive-art-deco-") ? "lg:object-[center_65%]" :
+              slug.startsWith("miami-gp-fan-fest-") ? "lg:object-[center_65%]" :
               ""
             }`}
             sizes="100vw"

@@ -32,12 +32,8 @@ const whatToAvoid = `Don't assume you can learn the circuit layout and your gate
 
 const practicalInfo = {
   hours: "Friday (2 practice sessions), Saturday (practice + qualifying), Sunday (race) — 30 Apr – 2 May 2027, exact times TBC closer to the event",
-  costRange: "No separate cost — this is orientation guidance for whichever ticket type you hold",
-  bookingMethod: "No booking required — see individual grandstand/ticket experiences elsewhere in this pack to choose your seat.",
   website: "https://www.formula1.com/en/racing/2027/miami",
 };
-
-const gettingThere = "See the Getting to Hard Rock Stadium experience elsewhere in this pack for transport and gate guidance by campus.";
 
 try {
   const [result] = await db
@@ -58,7 +54,6 @@ try {
       insiderTips,
       whatToAvoid,
       practicalInfo,
-      gettingThere,
       editorialNote: "Weekend session rhythm (Friday 2x practice, Saturday practice+qualifying, Sunday race), cashless-venue policy, #HRSFREEWIFI network, F1TV app recommendation, and shade guidance (stadium structure + West Campus) sourced from fanamp.com's first-timer race weekend guide and saily.com's F1 Miami guide, cross-checked 17 Oct 2026. Exact session times explicitly flagged as TBC since prior-year times don't carry forward reliably year to year, per skill §1's conflict-flagging rule.",
       sport: ["formula_one"],
       moodTags: ["practical"],

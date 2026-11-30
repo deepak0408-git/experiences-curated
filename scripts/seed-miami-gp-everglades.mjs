@@ -34,7 +34,7 @@ const practicalInfo = {
   hours: "Homestead entrance/Ernest F. Coe Visitor Center area open 24/7; visitor center hours roughly 9am-5pm (wet season, Apr-Oct) or 8am-5pm (dry season, Nov-Mar), seasonal/staffing dependent",
   costRange: "US$35 for a 7-day private vehicle pass (2026 rate); additional $100 nonresident fee for non-US residents aged 16+ as of 1 Jan 2026, unless holding an Annual/America the Beautiful Pass",
   bookingMethod: "Buy park passes online via Recreation.gov or by card at the entrance gate — no cash accepted anywhere in the park.",
-  website: "https://www.nps.gov/ever",
+  website: "https://www.nps.gov/ever, https://www.recreation.gov/gateways/2677",
 };
 
 const gettingThere = "Roughly 1 hour drive from Miami to the main Homestead entrance; no direct public transit, a rental car or organized tour with transport is the practical option for a day trip during race week.";
@@ -59,7 +59,7 @@ try {
       whatToAvoid,
       practicalInfo,
       gettingThere,
-      editorialNote: "National park destination, not a single commercial venue — Google Places rating not applicable per skill §2c's logic for civic/natural destinations rather than rateable businesses. Anhinga Trail detail, airboat inside-park-vs-private-land distinction, and entrance fees (incl. new 2026 $100 nonresident fee) sourced from fodors.com, nps.gov's official fees and hours pages, and sharkvalleytramtours.com, cross-checked 17 Oct 2026. Airboat location nuance flagged honestly in body copy given explicit source disagreement, per skill §1's conflict-flagging rule.",
+      editorialNote: "Corrected 29 Nov 2026 — this script originally claimed 'Google Places rating not applicable' for national park destinations, but the founder found a real, live Everglades National Park listing on Google Maps (4.6/13,538 reviews) that the original seeding pass never actually checked via the Places API before writing that assumption into the editorial note. Verified directly 29 Nov 2026: Everglades National Park, place id ChIJ2wVsejCo0IgRlzEvdlY-4A8, rating 4.6, 13,538 reviews, businessStatus OPERATIONAL, via Google Places API (New) searchText — matches the founder's screenshot exactly. Anhinga Trail detail, airboat inside-park-vs-private-land distinction, and entrance fees (incl. new 2026 $100 nonresident fee) sourced from fodors.com, nps.gov's official fees and hours pages, and sharkvalleytramtours.com, cross-checked 17 Oct 2026. Airboat location nuance flagged honestly in body copy given explicit source disagreement, per skill §1's conflict-flagging rule.",
       sport: ["formula_one"],
       moodTags: ["adventure", "nature"],
       interestCategories: ["nature", "adventure"],
@@ -71,7 +71,10 @@ try {
       advanceBookingRequired: false,
       availability: "perennial",
       curationTier: "editorial",
-      lastVerifiedDate: "2026-10-17",
+      lastVerifiedDate: "2026-11-29",
+      googleMapsRating: "4.6",
+      googleMapsReviewCount: 13538,
+      googleMapsUrl: "https://maps.google.com/?cid=1143982846423019927&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
     })
     .returning({ id: experiences.id, slug: experiences.slug, title: experiences.title, status: experiences.status });
 

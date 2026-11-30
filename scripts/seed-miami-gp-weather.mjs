@@ -31,13 +31,8 @@ const insiderTips = [
 const whatToAvoid = `Don't rely on a sunscreen application once in the morning and assume you're covered for a multi-hour session in direct Florida sun — reapply through the day, since sweat and humidity break down sunscreen faster than in a dry climate. And don't bring a large umbrella as your rain plan for an uncovered grandstand or General Admission — oversized umbrellas are restricted at the gates on safety grounds, so a compact poncho or rain jacket is the more practical, security-friendly choice if the forecast turns.`;
 
 const practicalInfo = {
-  hours: "Relevant across all three days of race weekend — 30 Apr – 2 May 2027",
-  costRange: "No cost — this is planning information, not a bookable experience",
-  bookingMethod: "No booking required.",
   website: "https://www.weather.gov/mfl/",
 };
-
-const gettingThere = "N/A — this is weather and planning guidance, not a physical location.";
 
 try {
   const [result] = await db
@@ -58,7 +53,6 @@ try {
       insiderTips,
       whatToAvoid,
       practicalInfo,
-      gettingThere,
       editorialNote: "Seasonal temperature/humidity/rainfall patterns for late April-early May sourced from multiple Miami climate/travel-guide aggregators, cross-checked 17 Oct 2026 — treated as approximate given source disagreement on exact rainfall totals, flagged honestly in body copy rather than presented as precise figures. Grandstand coverage variation referenced from already-seeded circuit_seating_profile rows (28 Sep 2026) rather than independently re-researched, per skill §2d.",
       sport: ["formula_one"],
       moodTags: ["practical"],

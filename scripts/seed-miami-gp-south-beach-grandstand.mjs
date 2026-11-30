@@ -17,7 +17,7 @@ The appeal of this section is braking-zone drama at a fast-approach speed. Cars 
 
 South Beach specifically carries a few more covered rows than its North Beach twin — roughly the top 15 rows sit under the roof here, compared to about 12 at North Beach — which makes it the marginally better pick if shade matters to you and the two stands are otherwise priced the same. Both are bleacher-style bench seating without individual cupholders or backrests except in the very top row, so pack accordingly if a multi-hour sit is a concern.
 
-Presented under the Verizon name for 2027, this grandstand sits in the tier2 pricing band alongside its twin and the Marina Grandstand further round the lap — a genuinely strong-value entry point if your priority is close, technical racing over the ceremony of Start/Finish or the chaos of Turn 1.`;
+Presented under the Verizon name for 2027, this grandstand is priced the same as its twin and the Marina Grandstand further round the lap — a genuinely strong-value entry point if your priority is close, technical racing over the ceremony of Start/Finish or the chaos of Turn 1.`;
 
 const whyItsSpecial = `Turn 1 gets the first-lap headlines and Start/Finish gets the ceremony, but corner-for-corner, the Beach sequence at Turns 11-12 is where a lot of the race's real racecraft plays out — drivers managing tyre wear, defending a position under pressure, timing a move at a point in the lap where the margin for error is genuinely tight.
 
@@ -32,7 +32,7 @@ const whatToAvoid = `Don't confuse this grandstand's name with Miami's actual So
 
 const practicalInfo = {
   hours: "Access on all three days of race weekend — Friday practice, Saturday qualifying, Sunday race (30 Apr – 2 May 2027)",
-  costRange: "US$700 for the 3-day grandstand pass (tier2), per official Miami GP ticketing",
+  costRange: "US$700 for the 3-day grandstand pass, per official Miami GP ticketing",
   bookingMethod: "Reserved seating, assigned automatically on purchase — buy directly through the official Miami Grand Prix ticketing site.",
   website: "https://f1miamigp.com/tickets",
 };
