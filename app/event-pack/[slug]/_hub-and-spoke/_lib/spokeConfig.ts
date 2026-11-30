@@ -454,6 +454,27 @@ export const SPOKES_BY_EVENT: Record<string, SpokeConfig[]> = {
   // hero images are being chosen separately, never auto-picked. The 12
   // pre-existing experiences already have real hero images from the prior
   // classic-format pack, so their real slugs are used directly.
+  // Miami Grand Prix — built from scratch (not a classic migration), 17 Oct
+  // 2026. All 24 experiences real/seeded, status in_review (see
+  // project_miami_gp_2027_experiences memory). Hero images not yet sourced —
+  // every imageSlug below is the blank sentinel per the skill's §3 rule,
+  // except the Weather/Arrival/Tickets trio which use the standing
+  // cross-event default images (imageOverride), set here at
+  // config-creation time per that same rule.
+  "miami-grand-prix": [
+    { id: "cost", label: "Cost Guide", question: "How much does a Miami Grand Prix weekend cost?", status: "teaser", imageSlug: "__no-image-yet__" },
+    { id: "tickets", label: "Ticket Guide", question: "Which Miami grandstand is the best buy?", status: "teaser", imageSlug: "__no-image-yet__", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-cost.jpg" },
+    { id: "hotels", label: "Where to Stay", question: "Where should I stay for the Miami Grand Prix?", status: "teaser", imageSlug: "__no-image-yet__" },
+    { id: "getting-there", label: "Getting There", question: "How do I get to Hard Rock Stadium?", status: "public", imageSlug: "__no-image-yet__" },
+    { id: "weather", label: "Weather & What to Pack", question: "What's the weather like at the Miami Grand Prix, and what should I pack?", status: "public", imageSlug: "__no-image-yet__", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-packing.jpg" },
+    { id: "first-timer-guide", label: "First-Timer's Guide", question: "What do I need to know for my first Miami Grand Prix?", status: "public", imageSlug: "__no-image-yet__" },
+    { id: "where-to-eat", label: "Where to Eat", question: "Where to eat in Miami during race weekend?", status: "teaser", imageSlug: "__no-image-yet__" },
+    { id: "day-trips", label: "Day Trips", question: "What are the best day trips and things to do around Miami?", status: "teaser", imageSlug: "__no-image-yet__" },
+    { id: "itinerary", label: "Trip Schedule", question: "What does a Miami Grand Prix weekend actually look like?", status: "teaser", imageSlug: "__no-image-yet__" },
+    { id: "arrival", label: "Arrival & Queue Guide", question: "What time should I arrive at Hard Rock Stadium?", status: "public", imageSlug: "__no-image-yet__", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-arrival.jpg" },
+    { id: "map", label: "Venue Map", question: "What facilities and neighborhoods are there to explore in Miami?", status: "public", imageSlug: "__no-image-yet__" },
+    { id: "luxury", label: "Luxury Guide", question: "What's the best hospitality option at the Miami Grand Prix?", status: "teaser", imageSlug: "__no-image-yet__" },
+  ],
   "italian-grand-prix": [
     { id: "cost", label: "Cost Guide", question: "How much does an Italian Grand Prix weekend cost?", status: "teaser", imageSlug: "monza-inside-the-venue-mu7cm8il" },
     { id: "tickets", label: "Ticket Guide", question: "Which Monza grandstand is the best buy?", status: "teaser", imageSlug: "__no-image-yet__", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-cost.jpg" },

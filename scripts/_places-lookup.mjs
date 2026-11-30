@@ -12,7 +12,7 @@ const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
   headers: {
     "Content-Type": "application/json",
     "X-Goog-Api-Key": process.env.GOOGLE_PLACES_API_KEY,
-    "X-Goog-FieldMask": "places.displayName,places.rating,places.userRatingCount,places.googleMapsUri,places.id,places.primaryType",
+    "X-Goog-FieldMask": "places.displayName,places.rating,places.userRatingCount,places.googleMapsUri,places.id,places.primaryType,places.businessStatus",
   },
   body: JSON.stringify({ textQuery: query }),
 });

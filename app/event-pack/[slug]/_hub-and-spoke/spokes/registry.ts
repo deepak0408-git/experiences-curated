@@ -207,6 +207,19 @@ import QGArrivalSpoke from "./qatar-grand-prix/ArrivalSpoke";
 import QGMapSpoke from "./qatar-grand-prix/MapSpoke";
 import QGLuxurySpoke from "./qatar-grand-prix/LuxurySpoke";
 
+import MGCostSpoke from "./miami-grand-prix/CostSpoke";
+import MGTicketsSpoke from "./miami-grand-prix/TicketsSpoke";
+import MGHotelsSpoke from "./miami-grand-prix/HotelsSpoke";
+import MGGettingThereSpoke from "./miami-grand-prix/GettingThereSpoke";
+import MGWeatherSpoke from "./miami-grand-prix/WeatherSpoke";
+import MGFirstTimerGuideSpoke from "./miami-grand-prix/FirstTimerGuideSpoke";
+import MGWhereToEatSpoke from "./miami-grand-prix/WhereToEatSpoke";
+import MGDayTripsSpoke from "./miami-grand-prix/DayTripsSpoke";
+import MGItinerarySpoke from "./miami-grand-prix/ItinerarySpoke";
+import MGArrivalSpoke from "./miami-grand-prix/ArrivalSpoke";
+import MGMapSpoke from "./miami-grand-prix/MapSpoke";
+import MGLuxurySpoke from "./miami-grand-prix/LuxurySpoke";
+
 import IGCostSpoke from "./italian-grand-prix/CostSpoke";
 import IGTicketsSpoke from "./italian-grand-prix/TicketsSpoke";
 import IGHotelsSpoke from "./italian-grand-prix/HotelsSpoke";
@@ -515,6 +528,20 @@ export const SPOKE_COMPONENTS: Record<string, Record<string, SpokeComponent>> = 
     arrival: QGArrivalSpoke,
     map: QGMapSpoke,
     luxury: QGLuxurySpoke,
+  },
+  "miami-grand-prix": {
+    cost: MGCostSpoke,
+    tickets: MGTicketsSpoke,
+    hotels: MGHotelsSpoke,
+    "getting-there": MGGettingThereSpoke,
+    weather: MGWeatherSpoke,
+    "first-timer-guide": MGFirstTimerGuideSpoke,
+    "where-to-eat": MGWhereToEatSpoke,
+    "day-trips": MGDayTripsSpoke,
+    itinerary: MGItinerarySpoke,
+    arrival: MGArrivalSpoke,
+    map: MGMapSpoke,
+    luxury: MGLuxurySpoke,
   },
   "italian-grand-prix": {
     cost: IGCostSpoke,
@@ -829,6 +856,20 @@ export const SPOKE_METADATA: Record<string, Record<string, string>> = {
     arrival: "Interlagos — Arrival & Queue Guide",
     map: "Interlagos Circuit Map — Grandstands and Facilities",
     luxury: "Luxury Guide for the São Paulo Grand Prix — Paddock Club, Champions Club, and More",
+  },
+  "miami-grand-prix": {
+    cost: "How Much Does the Miami Grand Prix Cost? — Budget Guide",
+    tickets: "Miami Grand Prix Ticket Guide — Grandstand by Grandstand",
+    hotels: "Where to Stay for the Miami Grand Prix — South Beach, Brickell, or Key Biscayne",
+    "getting-there": "Getting to Hard Rock Stadium — Miami Grand Prix Transit Guide",
+    weather: "Miami Weather in Late April/Early May — What to Pack for the Miami Grand Prix",
+    "first-timer-guide": "First-Timer's Guide — the Miami Grand Prix and Race Week Basics",
+    "where-to-eat": "Where to Eat in Miami — Miami Grand Prix Weekend",
+    "day-trips": "Best Things to Do Near Miami — Miami Grand Prix Weekend",
+    itinerary: "Sample Miami Grand Prix Weekend Itinerary",
+    arrival: "Miami International Autodrome — Arrival & Campus Guide",
+    map: "Miami Neighborhoods — Wynwood, South Beach, and Little Havana",
+    luxury: "Luxury Guide for the Miami Grand Prix — Premium Hospitality and More",
   },
   "qatar-grand-prix": {
     cost: "How Much Does the Qatar Grand Prix Cost? — Budget Guide",
