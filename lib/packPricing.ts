@@ -95,19 +95,6 @@ export const PACK_PRICING_CONFIG: Record<string, {
   // Renamed from "italian-gp-2026" during the classic->hub-and-spoke evergreen-
   // slug migration (migrate-from-classic-to-hub-spoke skill) — env var names
   // kept as-is (internal constants, not the public slug).
-  // Placeholder entry — no real Dodo product IDs exist yet for this event
-  // as of 17 Oct 2026 (confirmed: no NEXT_PUBLIC_DODO_PRICE_ID_MIAMI_GP_*
-  // vars in .env.local). Built during an unattended session per the skill's
-  // own pre-flight-checklist fallback (option b): empty price IDs so the
-  // CTA block still renders ("Checkout coming soon") rather than silently
-  // disappearing, instead of blocking the whole pack build. Flag to the
-  // founder: real Dodo IDs + display prices must be set (here AND on
-  // /curator/price) before this event can actually accept payment.
-  "miami-grand-prix": {
-    earlyBirdPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_MIAMI_GP_EARLY_BIRD ?? "",
-    standardPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_MIAMI_GP_STANDARD ?? "",
-    earlyBirdCutoff: process.env.NEXT_PUBLIC_MIAMI_GP_EARLY_BIRD_CUTOFF ?? "2027-03-30",
-  },
   "italian-grand-prix": {
     earlyBirdPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_ITALIAN_GP_EARLY_BIRD ?? "",
     standardPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_ITALIAN_GP_STANDARD ?? "",
@@ -314,7 +301,6 @@ export const MINI_PACK_PRICING: Record<string, Record<MiniPackSpokeId, MiniPackP
   "qatar-grand-prix": defaultMiniPackEntries(),
   "abu-dhabi-grand-prix": defaultMiniPackEntries(),
   "australian-grand-prix": defaultMiniPackEntries(),
-  "miami-grand-prix": defaultMiniPackEntries(),
 };
 
 export function getMiniPackPricing(slug: string): Record<MiniPackSpokeId, MiniPackPricingEntry> | null {
