@@ -106,6 +106,7 @@ Baku destination:                44d51205-85c0-4a9e-b776-bf72f882496f
 Azerbaijan GP 2027 event:        86a0634f-847e-4b66-94e0-e6904afe17c0 (slug: azerbaijan-grand-prix, packStatus: planned, isHidden: true — Trip Intelligence placeholder, no pack content)
 Istanbul destination:            72e0d54d-60d0-47a1-b435-8ba97107a97a
 Turkish GP 2027 event:           e4bb0e08-634a-4ab6-8e28-0bf9230f337d (slug: turkish-grand-prix, packStatus: planned, isHidden: true — Trip Intelligence placeholder, no pack content)
+Sakhir, Bahrain destination:     5574e929-89a3-49b1-a18e-0c2bd4b1c9c4 (created 1 Dec 2026 for Bahrain GP 2027 rollover — nearestAirportIata: BAH)
 ```
 
 **Live event dates — always match `sporting_events.start_date/end_date` in the DB, and the Content Calendar (`C:\Users\HP\.claude\docs\Content Calendar.txt`) is the single source of truth. If any date below ever conflicts with the Calendar or the DB, trust the DB, fix the Calendar, then fix this list — never the reverse.**

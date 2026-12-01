@@ -36,8 +36,29 @@ const CIRCUIT_MAP_BY_EVENT: Record<
     // dimensions are tall/near-square enough that the default w-full h-auto
     // lightbox sizing overflows the viewport and forces a scroll.
     fitByHeight?: boolean;
+    frameColorClassName?: string;
   }
 > = {
+  "bahrain-grand-prix": {
+    url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/bahrain-grand-prix-circuit-map.png",
+    alt: "Bahrain International Circuit layout with Main Grandstand, Turn 1 Grandstand, University Grandstand, Beyon Grandstand, and Victory Grandstand marked",
+    aspectClassName: "aspect-[3200/1800]",
+    // White-background line art — nearly invisible against the default dark
+    // ZoomableImage frame, same issue as Mexico City/British GP/Belgian GP's
+    // maps above. Founder-supplied file (Images/Bahrain_International_
+    // Circuit_F1 Map.png), 1 Dec 2026. No MapSpoke.tsx/event-pack content
+    // exists yet for this event (hub-and-spoke spoke rebuild deliberately
+    // deferred this session), so built directly rather than reused from an
+    // existing spoke — same situation as the Austrian GP Ticket
+    // Intelligence build below.
+    lightFrame: true,
+    // Unlike most lightFrame maps, this image's background is a genuine
+    // OPAQUE PURE WHITE, not transparent — the shared #F5F5F0 default
+    // created a visible color seam against it (founder-flagged live, 1 Dec
+    // 2026). Overridden to pure white here via ZoomableImage's new
+    // frameColorClassName prop, added for this exact case.
+    frameColorClassName: "bg-white",
+  },
   "austrian-grand-prix": {
     url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/austrian-grand-prix-circuit-map.svg",
     alt: "Red Bull Ring circuit layout with all 10 numbered turns and every circuit_seating_profile grandstand/hospitality seat marked",
@@ -429,6 +450,20 @@ const RESELLER_LINKS_BY_EVENT: Record<
     p1Url: "https://www.p1travel.com/en/organizer/grand-prix-belgium",
     soldOutNote: "the premium Gold grandstands around Eau Rouge and La Source have historically sold out their full-weekend allocation well ahead of race week",
   },
+  // Bahrain GP 2027, 1 Dec 2026 — rolled over from the 2026 Malaysia-
+  // relocated edition back to its original Bahrain/Sakhir venue the same
+  // session (rollover-event-into-next-year skill). Official URL confirmed
+  // live via direct fetch of bahraingp.com/blog/events/f1-2027/, which
+  // independently cross-matched F1's own official ticketing store's exact
+  // Main Grandstand price (BHD165.750) — strong confirmation this channel
+  // is real and current, not stale.
+  "bahrain-grand-prix": {
+    officialLabel: "Official Bahrain GP tickets →",
+    officialUrl: "https://www.bahraingp.com/blog/events/f1-2027/",
+    p1Label: "P1 Travel — Bahrain GP →",
+    p1Url: "https://www.p1travel.com/en/motorsports/formula-1/bahrain-gp-2027-fri-sat-sun",
+    soldOutNote: "the Main Grandstand sells out first every year — buy early if that's your pick",
+  },
 };
 
 const SEAT_TYPE_LABEL: Record<string, string> = {
@@ -740,6 +775,7 @@ export function FullResultBottom({
             aspectClassName={circuitMap.aspectClassName}
             lightFrame={circuitMap.lightFrame}
             fitByHeight={circuitMap.fitByHeight}
+            frameColorClassName={circuitMap.frameColorClassName}
           />
           {circuitMap.credit && <p className="text-xs text-[#6A6A6A] mt-2">Credit: {circuitMap.credit}</p>}
         </div>

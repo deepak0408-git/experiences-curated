@@ -1563,6 +1563,7 @@ export default async function ExperiencePage({
               slug.startsWith("miami-gp-wynwood-walls-") ? "lg:object-[center_65%]" :
               slug.startsWith("miami-gp-ocean-drive-art-deco-") ? "lg:object-[center_65%]" :
               slug.startsWith("miami-gp-fan-fest-") ? "lg:object-[center_65%]" :
+              slug.startsWith("turn-one-grandstand-braking-zone-") ? "lg:object-[center_75%]" :
               ""
             }`}
             sizes="100vw"

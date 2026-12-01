@@ -20,6 +20,7 @@ export default function ZoomableImage({
   aspectClassName,
   lightFrame = false,
   fitByHeight = false,
+  frameColorClassName,
 }: {
   src: string;
   alt: string;
@@ -35,7 +36,18 @@ export default function ZoomableImage({
   // Sep 2026 ("id prefer the zoomed image to not scroll"), scoped to Monaco
   // only per explicit founder direction (other events keep today's sizing).
   fitByHeight?: boolean;
+  // Overrides lightFrame's default #F5F5F0 background — most lightFrame
+  // source images are black line art on a TRANSPARENT background, so the
+  // off-white tone was picked to look intentional rather than like a missing
+  // asset. Bahrain GP's map (1 Dec 2026) is a real opaque PURE WHITE PNG, not
+  // transparent, so the default #F5F5F0 frame created a visible seam/color
+  // mismatch against the image's own white — founder-flagged live. Pass
+  // "bg-white" here for any future image with a genuine opaque white
+  // background, rather than changing the shared default and affecting every
+  // other event's transparent-background map.
+  frameColorClassName?: string;
 }) {
+  const frameBg = frameColorClassName ?? (lightFrame ? "bg-[#F5F5F0]" : "bg-[#141414]");
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -43,7 +55,7 @@ export default function ZoomableImage({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className={`relative w-full ${aspectClassName} rounded-sm border border-[#2A2A2A] overflow-hidden ${lightFrame ? "bg-[#F5F5F0]" : "bg-[#141414]"} cursor-zoom-in group`}
+        className={`relative w-full ${aspectClassName} rounded-sm border border-[#2A2A2A] overflow-hidden ${frameBg} cursor-zoom-in group`}
       >
         <Image src={src} alt={alt} fill className="object-cover" sizes="100vw" />
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-colors">
@@ -69,7 +81,7 @@ export default function ZoomableImage({
             Close ✕
           </button>
           <div
-            className={`relative w-full h-full max-w-5xl overflow-auto flex items-center justify-center ${lightFrame ? "bg-[#F5F5F0] p-4" : ""}`}
+            className={`relative w-full h-full max-w-5xl overflow-auto flex items-center justify-center ${lightFrame ? `${frameBg} p-4` : ""}`}
             onClick={(e) => e.stopPropagation()}
           >
             <img
