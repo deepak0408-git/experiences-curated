@@ -120,16 +120,17 @@ const CIRCUIT_MAP_BY_EVENT: Record<
   // baked into the slug). Caught by the founder before any other code
   // referenced the old slug.
   "miami-grand-prix": {
-    url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/miami-grand-prix-2027-map.jpg",
-    alt: "Miami International Autodrome layout showing all 19 turns around Hard Rock Stadium",
-    // Source image re-cropped 28 Sep 2026 to its real content bounds
-    // (3740x1487) — the original 3840x1638 file had baked-in white margin
-    // that didn't match the original aspectClassName, causing
-    // ZoomableImage's object-cover to crop into the circuit itself.
-    aspectClassName: "aspect-[3740/1487]",
-    credit: "Dh16dh, CC BY 4.0.",
-    // Black line art on a near-white/transparent background — same
-    // near-invisible-against-dark-frame issue as Mexico City's map above.
+    url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/miami-grand-prix-circuit-map.jpg",
+    alt: "Miami International Autodrome circuit layout with numbered turns and named grandstands (Turn 18, Start/Finish Line, Marina, Turn 1 North/East, North/South Beach, Fountain View, Family)",
+    // Replaced 30 Nov 2026 — founder-supplied file ("Images/Temp/Miami GP -
+    // Map.jpg", 4096x1746) labels each grandstand by name directly on the
+    // map, a real upgrade over the previous bare-numbered-turns version.
+    // No license/credit info available for this file (unlike the prior
+    // Dh16dh CC BY 4.0 image) — founder confirmed proceeding without a
+    // credit line, 30 Nov 2026.
+    aspectClassName: "aspect-[4096/1746]",
+    // Black line art on a near-white background — same near-invisible-
+    // against-dark-frame issue the previous image had.
     lightFrame: true,
   },
   "qatar-grand-prix": {

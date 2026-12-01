@@ -792,7 +792,7 @@ export default async function HubPage({ slug, from }: { slug: string; from?: str
             src={hubHeroUrl}
             alt={displayEventName}
             fill
-            className={`object-cover opacity-90 ${slug === "shanghai-masters" ? "lg:object-[center_65%]" : ""} ${slug === "brazilian-grand-prix" ? "lg:object-[center_70%]" : ""} ${slug === "australian-grand-prix" ? "lg:object-[center_75%]" : ""} ${slug === "hungarian-grand-prix" ? "lg:object-[center_35%]" : ""}`}
+            className={`object-cover opacity-90 ${slug === "shanghai-masters" ? "lg:object-[center_65%]" : ""} ${slug === "brazilian-grand-prix" ? "lg:object-[center_70%]" : ""} ${slug === "australian-grand-prix" ? "lg:object-[center_75%]" : ""} ${slug === "hungarian-grand-prix" ? "lg:object-[center_35%]" : ""} ${slug === "miami-grand-prix" ? "lg:object-[center_15%]" : ""}`}
             sizes="100vw"
             priority
           />

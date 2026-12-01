@@ -74,6 +74,9 @@ export function shortEventName(name: string, slug: string): string {
     // INTRO_BY_EVENT/PACK_PRICING_CONFIG fix.
     "chinese-grand-prix": "Chinese GP 2027",
     "border-gavaskar-trophy-2027": "Border-Gavaskar 2027",
+    // Missing entirely until found by test-event-pack-before-deployment's
+    // pre-launch audit, 1 Dec 2026.
+    "miami-grand-prix": "Miami GP 2027",
   };
   return SHORT_NAMES[slug] ?? name;
 }

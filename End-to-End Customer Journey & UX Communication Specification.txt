@@ -1,0 +1,374 @@
+# Experiences | Curated
+# End-to-End Customer Journey & UX Communication Specification
+
+**Document status:** Consolidated design specification  
+**Purpose:** Platform-wide UX consistency and customer journey communication  
+**Scope:** F1, Tennis and other relevant E|C sports travel experiences  
+**Development status:** Not yet started
+
+---
+
+# 1. Objective
+
+Establish a consistent customer journey communication experience across Experiences | Curated.
+
+Visitors should understand:
+
+- Where they are in the overall E|C journey.
+- Which part of the journey they are currently experiencing.
+- What they have accomplished.
+- What useful next actions are available.
+- How the different E|C products contribute to planning a complete sports trip.
+
+The experience must communicate that E|C is an interconnected sports travel planning platform, without suggesting that visitors must follow a compulsory sequence.
+
+# 2. Canonical five-stage journey
+
+The five stages below are the definitive E|C journey terminology.
+
+The terminology, order, numbering, icons and descriptions must remain consistent across the website.
+
+| Stage | Name | Description |
+|---|---|---|
+| 1 | Discover | Find the Grand Prix that fits you. |
+| 2 | Compare | Explore dates, costs and options. |
+| 3 | Find | Get the right seats and plan race weekend. |
+| 4 | Plan | Build your itinerary and explore beyond the circuit. |
+| 5 | Prepare | Get race-weekend ready and make every moment count. |
+
+These names must not be replaced with alternative labels such as Choose Your Experience, Explore Your Event or Organise & Share.
+
+The existing F1 Travel Planning Cockpit remains unchanged. Its four entry cards continue to provide the starting points for visitors entering the journey.
+
+# 3. Shared Journey Map component
+
+## 3.1 Component requirement
+
+Create one reusable shared Journey Map component.
+
+It must be used across:
+
+- Trip Intelligence
+- Trip Planner
+- Ticket Intelligence
+- Event Guides
+- Trip Board
+
+Individual products must not implement separately designed journey maps.
+
+## 3.2 Visual reference
+
+The existing F1 Travel Planning Cockpit is the design source of truth.
+
+The preferred desktop LG presentation is a horizontal progression across the five stages.
+
+Reuse the existing Cockpit:
+
+- Five icons.
+- Stage numbering.
+- Stage names.
+- Supporting descriptions.
+- Typography.
+- Dark visual treatment.
+- Neon-lime accent.
+- Overall visual composition and spacing.
+
+Do not create an alternative journey graphic.
+
+Smaller-screen layouts must adapt responsively while preserving the same identity, terminology and progression.
+
+## 3.3 Stage highlighting
+
+The shared component must support contextual highlighting.
+
+- Current stage: neon-lime treatment.
+- Other stages: neutral grey or white treatment.
+- Previous stages: indicate completion only where genuine completion is known.
+- Future stages: remain neutral.
+
+Opening a product page must not automatically be interpreted as completion of every preceding stage.
+
+The journey map is an orientation and communication device, not a compulsory progress tracker.
+
+## 3.4 Component configuration
+
+The component should accept the relevant journey-stage state from the individual product.
+
+Product-specific continuation messages and CTA logic should remain outside the shared component.
+
+# 4. Product-specific implementation requirements
+
+## 4.1 Trip Intelligence — Stage 1: Discover
+
+**Screens:** Two.
+
+### Questionnaire / landing page
+
+- Display the horizontal Journey Map near the top, below the introductory heading and description.
+- Highlight Discover in neon-lime.
+- Keep Compare, Find, Plan and Prepare neutral.
+- No continuation commentary required.
+
+### Results page
+
+- Display the same Journey Map.
+- Highlight Discover.
+- Introduce the following contextual message close to the onward-action section.
+
+**Journey continuation commentary**
+
+"Your Grand Prix discovery is complete."
+
+"You've found the Grand Prix that matches your travel preferences. Now take the next steps towards planning your race weekend."
+
+### CTA hierarchy
+
+**Primary:** Find Your Seats — Ticket Intelligence.
+
+**Secondary:** Get the Event Guide — Event Guides.
+
+**Other planning actions:**
+
+- Budget This Trip.
+- Build Custom Itinerary.
+- See It on Calendar.
+- See Upcoming F1 Events.
+- Travel Planning Cockpit.
+
+Preserve the existing event-context transfers and functionality.
+
+---
+
+## 4.2 Trip Planner — Stage 2: Compare
+
+**Screens:** Three.
+
+The horizontal Journey Map must appear on all three screens, with Compare highlighted.
+
+### Screen 1 — Landing / Search
+
+- Display Journey Map.
+- Highlight Compare.
+- No continuation commentary.
+
+### Screen 2 — Results
+
+- Display Journey Map.
+- Highlight Compare.
+- Introduce the approved continuation message.
+
+**Journey continuation commentary**
+
+"Found an event that fits your plans?"
+
+"You've explored the dates, costs and options. Now take a closer look at your chosen event and discover the experiences that will make your trip memorable."
+
+"Your next steps start here."
+
+### CTA hierarchy
+
+Both actions are primary:
+
+1. View the Guide — Event Guides.
+2. Match Your Seats — Ticket Intelligence.
+
+Neither action should be visually subordinate to the other.
+
+Preserve the existing supporting actions and results functionality.
+
+### Screen 3 — Comparison
+
+- Display Journey Map.
+- Highlight Compare.
+- Introduce the approved continuation message.
+
+**Journey continuation commentary**
+
+"Compared your options? Now bring your chosen event to life."
+
+"You've explored the differences in dates, costs and travel options. Now discover the full event experience and find the seats that are right for you."
+
+"Your next steps start here."
+
+### CTA hierarchy
+
+**Primary actions:**
+
+1. View the Guide — Event Guides.
+2. Match Your Seats — Ticket Intelligence.
+
+**Secondary action:**
+
+Keep This Comparison — Sign In.
+
+Supporting explanatory copy for the sign-in action remains parked pending verification of the actual application functionality.
+
+---
+
+## 4.3 Ticket Intelligence — Stage 3: Find
+
+**Coverage:** F1 and Tennis Ticket Intelligence.
+
+The horizontal Journey Map must appear on all relevant screens.
+
+### Screen coverage
+
+| Screen | Journey Map | Continuation commentary |
+|---|---|---|
+| Entry / landing | Find highlighted | No |
+| Questionnaire | Find highlighted | No |
+| Recommendations / results | Find highlighted | Yes |
+
+### Recommendations / results page
+
+Use the following exact approved commentary.
+
+**"Found your seat match? Now plan the rest of your event experience."**
+
+"You've explored the ticket options and identified the seating experience that suits you. Now discover more about your chosen event, from accommodation and transport to dining, day trips and everything you need around the event dates."
+
+**"Your next step starts here."**
+
+### Placement
+
+Position the commentary within the existing event-specific planning section, immediately before the prominent Get the Event Guide CTA.
+
+Preserve:
+
+- Existing ticket recommendations and rankings.
+- Seating information and circuit maps.
+- Ticket purchasing guidance.
+- Existing event-specific planning utilities.
+- Get the Event Guide functionality.
+- Explore More Events functionality.
+
+The message structure should be consistent across F1 and Tennis, with sport-specific terminology adapted where necessary.
+
+---
+
+## 4.4 Event Guides — Stage 4: Plan
+
+The horizontal Journey Map must appear on relevant Event Guide screens.
+
+Highlight Plan.
+
+### Screen coverage
+
+- Event Guide landing page.
+- Individual guide sections / spokes.
+- Relevant guide purchase and access screens.
+
+Preserve the existing Event Guide architecture, including its twelve content spokes, free previews, paid content, planning tools and Pre-trip Brief benefit.
+
+### Journey continuation commentary
+
+The transition from Plan to Prepare should be communicated primarily within individual guide sections, adjacent to the existing Add to Trip Board action.
+
+Do not introduce a generic Prepare transition message on the Event Guide landing page.
+
+**Approved commentary**
+
+"Found something you want to include in your trip?"
+
+"Add experiences from your Event Guide to Trip Board and start organising your race-weekend itinerary."
+
+"Your next step starts here."
+
+### Implementation principle
+
+The message should reinforce the existing Add to Trip Board functionality.
+
+It must not imply that Trip Board is a separate discovery product or that the visitor must add every experience.
+
+Preserve the existing sign-in requirement and return-to-Event-Guide behaviour.
+
+---
+
+## 4.5 Trip Board — Stage 5: Prepare
+
+Trip Board has one screen.
+
+Display the shared horizontal Journey Map, highlighting Prepare.
+
+Use one generic continuation description that works whether the board is empty or already populated.
+
+### Approved commentary
+
+**"Your trip, organised your way."**
+
+"Bring your chosen experiences together, organise your days and build an itinerary that helps you make the most of your event experience."
+
+**"Your journey starts here."**
+
+The wording must not assume that the visitor has already added experiences.
+
+Preserve the existing Trip Board functionality, including itinerary organisation and drag-and-drop capabilities.
+
+# 5. Consolidated screen and messaging matrix
+
+| Product | Stage | Screen coverage | Continuation commentary |
+|---|---|---|---|
+| Trip Intelligence | Discover | Questionnaire, Results | Results only |
+| Trip Planner | Compare | Landing, Results, Comparison | Results and Comparison |
+| Ticket Intelligence | Find | Entry, Questionnaire, Recommendations | Recommendations only |
+| Event Guides | Plan | Landing, Sections, Purchase / Access | Individual sections, beside Add to Trip Board |
+| Trip Board | Prepare | One screen | Generic description |
+
+# 6. Cross-product design rules
+
+1. Use one shared Journey Map component.
+2. Use the exact five canonical stage names and descriptions.
+3. Preserve the existing Cockpit icons and visual identity.
+4. Use horizontal progression for desktop LG.
+5. Ensure responsive presentation across screen sizes.
+6. Highlight the relevant stage in neon-lime.
+7. Keep other stages neutral.
+8. Use contextual commentary only at the agreed locations.
+9. Position commentary close to the actions it introduces.
+10. Do not imply compulsory progression through all five stages.
+11. Preserve the existing product architecture, routes, event context and functionality.
+12. Do not redesign the existing F1 Travel Planning Cockpit.
+
+# 7. Development and rollout approach
+
+Design and specification must be completed across all five products before development begins.
+
+The implementation should subsequently be divided into controlled development phases.
+
+Suggested sequence:
+
+**Phase A — Shared foundation**
+- Implement the reusable Journey Map component.
+- Validate the visual treatment and responsive behaviour.
+
+**Phase B — Discovery and comparison**
+- Trip Intelligence.
+- Trip Planner.
+
+**Phase C — Ticket selection**
+- F1 Ticket Intelligence.
+- Tennis Ticket Intelligence.
+
+**Phase D — Event exploration**
+- Event Guides.
+
+**Phase E — Trip organisation**
+- Trip Board.
+
+Each phase must be tested against the agreed specification before proceeding.
+
+# 8. Overall acceptance criteria
+
+The complete implementation must demonstrate:
+
+- One consistent five-stage journey across E|C.
+- Reuse of the shared Journey Map component.
+- Correct stage highlighting across all products and screens.
+- Consistent Cockpit-inspired visual treatment.
+- All approved continuation messages implemented in their agreed locations.
+- Correct CTA priorities.
+- Responsive desktop and mobile presentation.
+- Preservation of existing product functionality and contextual transfers.
+- No unnecessary changes to the existing F1 Travel Planning Cockpit.
+
+**Final principle: One journey. One visual language. Consistent communication across every E|C product.**

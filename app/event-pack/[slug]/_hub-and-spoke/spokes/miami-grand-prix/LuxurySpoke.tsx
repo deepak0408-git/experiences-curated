@@ -34,7 +34,7 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The real hospitality tiers, transit example, and off-circuit venues are free above. The pack adds our direct verdict on which of the five hospitality products is actually worth the money versus which one trades on name recognition alone, plus the exact booking-window detail that matters most this year — Paddock Club's 2027 expansion still sells out its best tiers months ahead."
+      ctaCopy="The transit example and off-circuit venues are free above. The pack adds the full breakdown of all five hospitality products — what each one actually includes and real pricing for each — plus our direct verdict on which is actually worth the money versus which trades on name recognition alone, and the exact booking-window detail that matters most this year: Paddock Club's 2027 expansion still sells out its best tiers months ahead."
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
         A genuinely luxury Miami GP weekend is a stack of separate decisions, not one purchase — which hospitality
@@ -47,10 +47,9 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Miami runs five distinct hospitality products — a five-level yacht-club structure in the Marina, a
         podium-adjacent club inside the stadium, a canopy-covered racing box at Turn 18, an open-air beach-club day
-        pass, and Paddock Club itself, expanded for 2027 to over 9,000 guests. They range from US$1,500 (Hard Rock
-        Beach Club Deck, genuinely accessible by comparison) to $13,500-16,500 for Paddock Club&apos;s premium
-        internal venues. The full breakdown of what each one actually includes is below, in the Premium Hospitality
-        Tier card.
+        pass, and Paddock Club itself, expanded for 2027 to over 9,000 guests. Real pricing ranges from a genuinely
+        accessible entry point up to Paddock Club&apos;s premium internal venues. The full breakdown of what each
+        one actually includes, and our direct verdict on which is worth it, is in the pack.
       </p>
 
       <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Premium transit</p>
@@ -86,10 +85,11 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
 
       <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">One new luxury-hotel fact</p>
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Mandarin Oriental, Miami&apos;s Brickell Key setting (already covered in the Hotels guide) means its
-        west-facing rooms specifically look toward the Downtown skyline, while east-facing rooms look out over
-        Miami Beach — worth specifying which orientation you want when booking, since the two views are genuinely
-        different experiences of the same hotel.
+        Four Seasons Hotel Miami (already covered in the Hotels guide) splits its higher room categories by view
+        rather than by floor — corner suites face the city for wraparound skyline views, while bay-view rooms look
+        out over Biscayne Bay instead. Specify which you want when booking; the two are genuinely different
+        experiences of the same hotel, and third-party booking sites aren&apos;t always consistent about which
+        category you&apos;re actually getting.
       </p>
 
       {concerts && (
@@ -98,21 +98,21 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
         </div>
       )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The single biggest luxury decision</p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Once the transit, the views, and the hotel choice are sorted, the top hospitality product itself is the
-        real spend decision — and at Miami, it&apos;s genuinely five different products, not one tier with five
-        price points. The real breakdown of what each one includes is below.
-      </p>
-
-      {hospitality && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={hospitality} isPro={isPro} />
-        </div>
-      )}
-
       {isUnlocked && (
-        <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
+        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The single biggest luxury decision</p>
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+            Once the transit, the views, and the hotel choice are sorted, the top hospitality product itself is the
+            real spend decision — and at Miami, it&apos;s genuinely five different products, not one tier with five
+            price points. The real breakdown of what each one includes is below.
+          </p>
+
+          {hospitality && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={hospitality} isPro={isPro} />
+            </div>
+          )}
+
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Which tier we&apos;d actually pick</p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
             For a genuine first luxury Miami weekend, Turn 18 Club is the strongest all-round pick among the four

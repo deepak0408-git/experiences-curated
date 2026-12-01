@@ -1,0 +1,826 @@
+EXPERIENCES | CURATED BUSINESS PROBLEM REGISTER —
+IMPLEMENTATION-ORIENTED VERSION Version 1.1 | 18 November 2026
+
+PURPOSE AND INSTRUCTIONS FOR THE DEVELOPMENT AI This register
+consolidates the 14 business issues identified during the E|C business
+evaluation. It is a business-level investigation and implementation
+brief.
+
+Before proposing changes: 1. Inspect the current website, application,
+analytics implementation, relevant data structures and actual user
+journeys. 2. Identify what already exists, what is partially
+implemented, what is broken and what genuinely needs work. 3. Do not
+duplicate existing functionality, create parallel systems or redesign
+established architecture without evidence. 4. Do not change pricing,
+commercial policy, gating, product architecture or customer-facing
+claims without founder approval. 5. Distinguish facts from hypotheses.
+Investigate uncertain causes before recommending fixes. 6. Keep work
+proportionate to a solo-founder business with limited budget and
+capacity. Prefer targeted improvements over rebuilds. 7. Preserve SEO
+value and working customer journeys. 8. For each technical proposal,
+specify affected pages/components, events/data, dependencies, risks,
+acceptance criteria and tests. 9. Report findings and recommendations
+first. Do not deploy changes or modify production data without separate
+authorisation. 10. Do not reopen the completed checkout/payment
+investigation. Seven successful Dodo Payments transactions were
+verified; checkout completion is not an open issue.
+
+PRIORITY AND TIMING — FOUNDER’S INITIAL DIRECTION The founder’s priority
+ratings already reflect commercial impact and urgency together: - VERY
+HIGH = immediate attention. - HIGH = immediate attention. - MEDIUM =
+short-term attention. - LOW = medium-term / deferred attention.
+
+VERY HIGH: Issues 2 and 3. HIGH: Issues 1, 4, 5, 6, 11, 12, 13 and 14.
+MEDIUM: Issues 7 and 10. LOW: Issues 8 and 9.
+
+Do not silently change these ratings. Flag dependencies or contradictory
+evidence for the founder; preserve the assignments unless the founder
+changes them.
+
+BUSINESS CONTEXT Experiences | Curated (E|C) is an integrated sports
+travel intelligence and planning platform, not a ticket seller or
+traditional travel agency. Its journey connects event discovery, trip
+planning, ticket/experience selection, event-specific travel guidance
+and itinerary organisation.
+
+Products: - Trip Intelligence (free): personalised event discovery. -
+Sports Trip Planner (free). - Ticket Intelligence (paid): personalised
+ticket/seat/experience recommendations; currently F1 and tennis. - Event
+Guides/Event Packs (paid): event-specific guides using a Hub-and-Spoke
+structure with 12 mini-guides/pages. - Trip Board (free): itinerary
+organisation. - Pre-trip Brief: included for Event Guide purchasers. -
+E|C Pro: $6 monthly / $59 annually; zero subscribers and not actively
+promoted. - Custom itinerary service: no recorded enquiries or sales.
+
+F1 is the current commercial priority, with Tennis growing as the second
+focus. Major product development is largely complete. Focus on
+commercial validation, acquisition, conversion and targeted
+improvements, not major new feature development.
+
+COMMERCIAL AND ANALYTICS BASELINE - Approximately $50 net revenue after
+around five months. - Seven Event Guide purchases from seven distinct
+customers: five Italian GP, one Bahrain GP and one Abu Dhabi GP. - No
+repeat purchases observed among those seven buyers. - Ticket
+Intelligence launched approximately six to eight weeks before this
+review; no demonstrated sales yet. It is too early to conclude it has
+failed. - E|C Pro: zero subscribers; not actively promoted. - Custom
+itinerary service: no enquiries or sales. - Acquisition source unknown
+for all seven Event Guide purchases. - Dodo Payments checkout/payment is
+not an open problem. - PostHog is used; Google Analytics is not
+installed and is not the preferred analytics platform. - UTM parameters
+remained in a test URL after page load, while PostHog UTM fields were
+blank. Root cause is unconfirmed. - Website:
+https://www.experiences-curated.com
+
+Metric cautions: Some reviewed traffic figures are summed daily-unique
+observations, not deduplicated unique people. Do not present them as
+unique visitors or a user-level funnel. Do not combine different
+reporting windows or infer causation from the small number of purchases.
+
+============================================================ ISSUE 1 —
+LIMITED EVIDENCE OF REPEATABLE WILLINGNESS TO PAY Priority: HIGH |
+Timing: IMMEDIATE | Status: Open
+
+Evidence Approximately $50 net revenue after around five months; seven
+Event Guide purchases from seven distinct customers (five Italian GP,
+one Bahrain GP, one Abu Dhabi GP); no observed repeat purchases; no
+demonstrated Ticket Intelligence sales yet; E|C Pro has zero subscribers
+and has not been actively promoted; custom itinerary service has no
+enquiries or sales. The sample is small and does not establish absence
+of wider demand.
+
+Evidence confidence High for recorded sales; low for conclusions about
+wider market willingness to pay.
+
+Commercial impact Central commercial validation issue. Some customers
+have paid for Event Guides, but repeatable and sufficiently broad demand
+has not yet been established.
+
+Recommended implementation / investigation 1. Establish one reliable
+product-level commercial performance view using existing PostHog and
+payment records where available; do not introduce another analytics
+platform by default. 2. For Event Guides and Ticket Intelligence
+separately, report product/event, relevant product activity, meaningful
+engagement, purchase attempts where measurable, completed purchases and
+net revenue over a clearly stated period. 3. Confirm successful payments
+can be associated with the purchased product and event. Do not assume
+acquisition source is known; that is Issue 12. 4. Separate observed
+facts from interpretation. “No Ticket Intelligence sales yet” is a fact;
+“customers do not value it” is not established. 5. Review Event Guide
+sales by event, timing and known promotion activity. Record missing data
+rather than filling gaps with assumptions. 6. Use existing customer
+feedback as qualitative evidence, while acknowledging the small sample.
+7. Recommend a small number of measurable commercial validation actions,
+not a broad product expansion programme. 8. Do not prioritise E|C Pro or
+custom itineraries here; those are low priority under Issues 8 and 9.
+
+Inspect: PostHog events/dashboards; existing Dodo Payments transaction
+records and metadata (without reopening checkout); purchase records,
+product/event identifiers and customer feedback.
+
+Expected output: current-state map of commercial data; gaps; proposed
+minimal report/dashboard; instrumentation required; separation of
+technical work from founder-owned commercial experiments.
+
+Acceptance: product-level purchases and revenue can be reviewed
+consistently; summed daily observations are not mislabelled as people;
+no unsupported demand conclusions.
+
+Competitor reference: P1 Travel and F1 Experiences demonstrate
+differentiated paid offerings. Adapt clarity of paid propositions, not
+their scale or operating model.
+
+============================================================ ISSUE 2 —
+ORGANIC SEARCH TRAFFIC DISPROPORTIONATELY LANDS ON NON-COMMERCIAL
+EXPERIENCES PAGES Priority: VERY HIGH | Timing: IMMEDIATE | Status: Open
+
+Evidence Google organic activity across 433 reviewed URLs totalled 1,815
+summed daily-unique observations: Experiences pages 1,375 (75.8%); Event
+Packs 215 (11.8%); Ticket Intelligence 100 (5.5%). These are not
+deduplicated individual visitors.
+
+Evidence confidence High for the observed distribution; medium for the
+commercial implication. Lost revenue has not been quantified.
+
+Commercial impact A substantial share of organic activity reaches free
+informational content rather than paid products. Relevant visitors may
+not discover the paid product that supports their next decision.
+
+Recommended implementation / investigation 1. Use existing PostHog
+reporting and available search-performance data to identify the
+highest-traffic Experiences landing pages. 2. Create a page-level audit:
+page/topic/event, observed organic activity, relevant paid destination,
+existing CTA/link, placement, wording and destination correctness. 3.
+Map each page to the appropriate next step: relevant Event Guide for
+event/travel research; Ticket Intelligence for ticket/seating decisions;
+discovery/planning tools where the visitor is still comparing events. 4.
+Inspect existing links from Experiences pages to Event Guides and Ticket
+Intelligence. Record what already exists before proposing changes. 5.
+Identify pages where a relevant pathway is absent, difficult to notice,
+generic or disconnected from page context. 6. Recommend targeted
+improvements to contextual wording, prominence, placement and
+destination. Do not add generic sales banners indiscriminately. 7. Check
+correct event/product routing and desktop/mobile usability. 8. Preserve
+informational usefulness, SEO intent, metadata and existing search
+performance; do not replace useful content with sales copy. 9. Add or
+verify PostHog events for relevant CTA interactions and destination
+arrivals, using consistent event/product identifiers. 10. Define a
+before/after measurement approach with comparable date windows and
+consistent metric definitions.
+
+Inspect: PostHog landing-page/CTA activity; page templates and
+internal-link components; Experiences, Event Guide and Ticket
+Intelligence routes; existing search-performance data. Do not assume
+Google Analytics exists.
+
+Expected output: ranked high-traffic page list; existing pathway audit;
+specific gaps; page/component-level recommendations and copy
+suggestions; measurement plan.
+
+Acceptance: relevant high-traffic pages offer a clear, contextually
+appropriate next step where a paid product exists; links work on
+mobile/desktop; SEO value is preserved; CTA interactions are measurable
+without mislabelling observations as unique users.
+
+Competitor reference: GP Destinations — event-specific search content
+and pathways from informational content to commercial offerings.
+
+============================================================ ISSUE 3 —
+TICKET INTELLIGENCE ENGAGEMENT APPEARS LIMITED Priority: VERY HIGH |
+Timing: IMMEDIATE | Status: Open — diagnose before changing product
+
+Evidence Earlier PostHog analysis suggested approximately 25 users on
+the relevant journey. No observed sign-in or purchase was identified.
+Query parameters and event variations complicated interpretation. This
+is not a reliable user-level funnel. Product launched only around six to
+eight weeks before review.
+
+Evidence confidence Low–Medium. Indications exist, but measurement is
+not sufficiently robust to establish scale or drop-off point.
+
+Commercial impact Ticket Intelligence is a paid product. If visitors do
+not discover, start or complete the experience, it cannot generate
+meaningful commercial results.
+
+Recommended implementation / investigation 1. Map the live journey for
+each sport/event configuration: landing page, quiz start, question
+progression, quiz completion, result/teaser, sign-in if applicable,
+payment initiation, successful purchase and paid-result access. 2.
+Identify the exact route and component at each stage; do not assume F1
+and tennis flows are identical. 3. Audit PostHog events and properties.
+Confirm events fire once at the intended stage and include useful
+properties such as sport, event/slug, product and journey stage. 4.
+Distinguish page view, quiz start, quiz completion, teaser/result view,
+sign-in action/completion, payment initiation, successful purchase and
+paid-result access. 5. Check whether query parameters or event slugs
+fragment reporting. Prefer canonical product/event identifiers over raw
+URLs where appropriate. 6. Test desktop/mobile, fresh and returning
+sessions; verify navigation and state behave as intended. 7. Use
+controlled test journeys to validate events; exclude internal/test
+activity from commercial reporting where possible. 8. Produce a
+stage-by-stage report only where event definitions and identity
+resolution support it. Label limitations. 9. Identify the largest
+observed drop-off only after instrumentation is validated. Do not assume
+the quiz, sign-in or payment gate is the cause. 10. Present diagnosis
+and focused proposed fixes for approval before changing the product.
+
+Inspect: PostHog event definitions/properties/funnels and session
+recordings if already enabled; Ticket Intelligence routes, quiz,
+result/teaser, authentication/payment integration; event identifiers;
+desktop/mobile behaviour.
+
+Expected output: journey map; instrumentation audit; validated funnel
+with caveats; evidence-based diagnosis; proposed fixes and acceptance
+tests.
+
+Acceptance: important stages are consistently measurable; raw URL
+variants are not mistaken for separate products/users; test journey
+confirms event firing; no redesign before drop-off is understood.
+
+Competitor reference: P1 Travel navigation may be relevant if discovery
+is found to be the issue. Do not assume this is the cause.
+
+============================================================ ISSUE 4 —
+FREE EVENT GUIDE CONTENT MAY BE CANNIBALISING PAID PURCHASES Priority:
+HIGH | Timing: IMMEDIATE | Status: Open — hypothesis, not proven
+
+Evidence Italian fully gated guide: five purchases. Hybrid Bahrain and
+Abu Dhabi: one each. Fully gated Belgian and Hungarian: zero. Traffic,
+popularity, timing and promotion differ. Current evidence does not
+establish causation.
+
+Evidence confidence Low. Small, confounded sample.
+
+Commercial impact Too much free content may reduce purchase motivation;
+excessive gating may prevent visitors from understanding value.
+
+Recommended implementation / investigation 1. Inventory free and paid
+content across the 12-part Hub-and-Spoke Event Guide structure for
+relevant events. 2. For each mini-guide/tile, record title, free/paid
+status, preview visible before purchase, content received after purchase
+and customer decision/problem addressed. 3. Identify where free content
+gives away the core decision-support value of a paid mini-guide, versus
+appropriately introducing the subject and demonstrating quality. 4.
+Identify paid content whose value is difficult to understand from its
+title or preview; coordinate with Issue 11. 5. Compare guide performance
+with event popularity, traffic, time since launch, promotion and gating
+configuration. Do not infer causation from the current small sample. 6.
+Do not automatically make every guide fully gated or hybrid. Do not
+change gating rules without founder approval. 7. Where available,
+measure tile/mini-guide views, preview interactions, purchase CTA clicks
+and completed purchases using consistent event/product identifiers. 8.
+Present a small number of evidence-based gating/content hypotheses for
+founder decision. Define comparison and success measures before any
+future test.
+
+Inspect: Hub-and-Spoke content configuration; access/gating rules;
+PostHog tile/preview/purchase events; event sales and promotion records.
+
+Expected output: free/paid content inventory; potential value leakage or
+weak preview; confounders/data limitations; specific options for
+approval.
+
+Acceptance: each mini-guide’s free/paid distinction and buyer benefit
+are documented; no universal gating change based on weak evidence; work
+does not duplicate Issue 11.
+
+Competitor reference: GP Destinations’ consistent guide structure; P1
+Travel and F1 Experiences’ clarity around paid inclusions.
+
+============================================================ ISSUE 5 —
+TICKET INTELLIGENCE VALUE DEMONSTRATION AT THE PAYMENT GATE Priority:
+HIGH | Timing: IMMEDIATE | Status: Open
+
+Evidence Users pay $10 to reveal three personalised recommendations. The
+pre-purchase teaser communicates broad categories but does not
+sufficiently demonstrate detail, rationale or depth. No sales data
+proves this is the conversion barrier.
+
+Evidence confidence Medium for the limited preview; low for its
+conversion effect.
+
+Commercial impact Visitors may understand the promise but lack enough
+evidence to judge whether the paid result is worth $10.
+
+Recommended implementation / investigation 1. Inspect current Ticket
+Intelligence teaser/result and payment-gate screens for applicable
+configurations. 2. Document exactly what is visible before payment and
+what becomes available after payment. 3. Identify the actual paid value:
+recommendations, matching rationale, suitability, trade-offs and
+relevant session/stage/court/grandstand details actually supplied by
+that configuration. 4. Design a representative preview using genuine
+product structure and accurate example content. Label
+illustrative/sample data; never present fabricated recommendations as a
+real user’s result. 5. Demonstrate the shape and depth of the paid
+deliverable without exposing the full personalised result. 6. Explain
+what the customer receives for $10 and how it supports the ticket
+decision. 7. Ensure preview claims match the real post-payment output.
+8. Review mobile/desktop readability and CTA placement. 9. Add/verify
+PostHog events for teaser view, payment CTA interaction and successful
+purchase, coordinated with Issue 3’s event taxonomy. 10. Present
+proposed screen/content changes for approval before implementation.
+
+Inspect: teaser/result and payment-gate components; recommendation
+output schema; actual paid result; PostHog CTA/purchase events;
+responsive design system.
+
+Expected output: before/after-payment comparison; proposed preview
+elements; UI changes and measurement events; confirmation preview
+matches actual output.
+
+Acceptance: buyer understands what they receive; examples are accurate
+and clearly labelled; paid output is not misrepresented; flow works on
+mobile/desktop.
+
+Competitor reference: F1 Experiences and P1 Travel make paid package
+benefits and inclusions tangible.
+
+============================================================ ISSUE 6 —
+TICKET INTELLIGENCE TRUST AND RESEARCH-CONFIDENCE GAP Priority: HIGH |
+Timing: IMMEDIATE | Status: Open
+
+Evidence Methodology and recommendation rationale need to be
+communicated. Research dates must be substantiated. Actual and
+illustrative imagery must be distinguishable. Product must clarify it
+does not confirm live ticket availability.
+
+Evidence confidence Medium for communication requirements; conversion
+effect unquantified.
+
+Commercial impact Ticket decisions involve meaningful expenditure.
+Unclear recommendation rationale, research currency or limitations can
+reduce trust and purchase confidence.
+
+Recommended implementation / investigation 1. Audit all customer-facing
+Ticket Intelligence claims about research, scoring, suitability,
+accuracy and availability. 2. For each displayed recommendation
+attribute, identify the underlying data source or rule. Remove or flag
+unsupported claims. 3. Explain methodology accessibly: what preferences
+influence recommendations, how options are compared and why a result
+fits. Do not expose unnecessary proprietary implementation detail. 4.
+Ensure rationale is generated from the actual selected option and user
+answers, not generic copy. 5. Display “last reviewed”/research dates
+only where genuinely maintained. Identify missing or stale dates; never
+fabricate or automatically refresh a date without research. 6. Audit
+images and label actual, representative or illustrative imagery
+accurately. Do not imply an image depicts the exact seat/view if it does
+not. 7. State clearly that Ticket Intelligence provides research-based
+recommendations; E|C does not sell tickets or confirm live inventory,
+prices or availability. 8. Distinguish official ticket-provider links
+from E|C recommendations. 9. Put disclosures where decisions are made,
+not only in general terms. 10. Present proposed copy and UI placement
+for approval, especially where commercial claims change.
+
+Inspect: recommendation schema/scoring rules; source/research metadata;
+image assets; result and purchase screens; outbound ticket-provider
+links.
+
+Expected output: claims/data audit; missing/stale research metadata;
+methodology and rationale proposal; availability and imagery
+disclosures; founder research/content inputs required.
+
+Acceptance: factual claims are supportable; rationale matches
+answers/options; dates are genuine; imagery is not misrepresented; no
+implication of live availability or ticket sales by E|C.
+
+Competitor reference: P1 Travel’s purchase reassurance; F1 Experiences’
+credibility/customer confidence, without implying E|C has official F1
+status.
+
+============================================================ ISSUE 7 —
+FREE-VERSUS-PAID ARCHITECTURE MAY NOT GENERATE SUFFICIENT PURCHASE
+INTENT OR PORTFOLIO COHERENCE Priority: MEDIUM | Timing: SHORT TERM |
+Status: Open
+
+Evidence Free: Trip Intelligence, Sports Trip Planner, Trip Board. Paid:
+Event Guides and Ticket Intelligence. E|C Pro has zero subscribers and
+is not actively promoted. Event Packs contain 12 free/paid spokes.
+Performance of product combinations is not established.
+
+Evidence confidence Medium for architecture; low–medium for claim that
+it creates confusion.
+
+Commercial impact If customers cannot distinguish free and paid value,
+portfolio breadth may create complexity rather than a coherent
+progression.
+
+Recommended implementation / investigation 1. Map the customer-facing
+journey from event discovery to planning, ticket choice, guide purchase
+and itinerary organisation. 2. For each product document customer need,
+journey stage, free/paid status, output, relationship to next product
+and primary CTA. 3. Inspect Cockpit and product pages to determine
+whether distinctions are already clear. Do not rebuild architecture if
+presentation is adequate. 4. Identify overlapping explanations,
+competing CTAs and unclear transitions. 5. Clarify each product’s role
+and distinguish free planning tools from paid decision-support products.
+6. Keep E|C Pro out of the primary purchase hierarchy unless the founder
+chooses to promote it; it is currently unvalidated and low priority. 7.
+Cross-reference Issues 5, 10 and 11 to avoid duplicate UX work. 8.
+Produce a concise journey map and targeted copy/navigation changes for
+approval.
+
+Inspect: F1 Cockpit and tennis entry points; navigation/product pages;
+Trip Intelligence, Planner, Ticket Intelligence, Event Guides and Trip
+Board; CTA/link components.
+
+Expected output: journey map; free/paid clarity audit; specific
+confusion points; targeted changes without unnecessary new features.
+
+Acceptance: each product has a clear role; free/paid value is
+distinguishable; next step is understandable; no duplicate work across
+related issues.
+
+Competitor reference: P1 Travel’s commercial categorisation; F1
+Experiences’ differentiated product tiers.
+
+============================================================ ISSUE 8 —
+E|C PRO SUBSCRIPTION DEMAND IS UNVALIDATED Priority: LOW | Timing:
+MEDIUM TERM / DEFERRED | Status: Deferred / Unvalidated
+
+Evidence $6 monthly / $59 annually; zero subscribers; not actively
+promoted; no reliable evidence of demand or lack of demand.
+
+Evidence confidence High for subscriber count; low for market demand.
+
+Commercial impact Potential recurring revenue, but unproven. Work here
+could divert capacity from more established products.
+
+Recommended action 1. Do not undertake substantial development or
+promotion now. 2. Preserve existing functionality unless it causes a
+separate operational issue. 3. When reopened, inspect benefits,
+eligibility, customer journey and relationship to paid products. 4.
+Identify a specific customer segment and recurring need. 5. Present a
+low-cost validation proposal before spending time on a campaign or new
+functionality.
+
+Inspect when reopened: E|C Pro page, subscription configuration,
+benefits/access rules and existing usage analytics.
+
+Expected output: concise current-state assessment and low-cost
+validation recommendation when reopened.
+
+Acceptance: no material time/budget diverted until founder explicitly
+reopens the issue.
+
+Competitor reference: no immediate adaptation; larger subscription
+models should not be assumed to fit E|C.
+
+============================================================ ISSUE 9 —
+CUSTOM ITINERARY SERVICE DEMAND IS UNVALIDATED Priority: LOW | Timing:
+MEDIUM TERM / DEFERRED | Status: Deferred / Unvalidated
+
+Evidence Service exists in principle; no enquiries or sales; no
+established demand signal. Awareness, positioning, pricing and demand
+have not been separated.
+
+Evidence confidence High for absence of recorded enquiries/sales; low
+for underlying cause.
+
+Commercial impact Could offer higher-value revenue, but bespoke delivery
+may consume founder time without validated demand.
+
+Recommended action 1. Do not expand the service or build additional
+bespoke workflow functionality now. 2. Inspect existing service
+description and enquiry/contact route only to confirm the offer is
+accurately represented and not technically broken. 3. Do not interpret
+no enquiries as proof of no demand; promotion and awareness have not
+been established. 4. If reopened, define target customer, problem
+solved, deliverable scope, pricing approach and founder delivery
+capacity. 5. Propose a small demand-validation test before investing in
+operational tooling or service expansion.
+
+Inspect when reopened: service page/CTA, enquiry form/contact mechanism
+and available page/enquiry analytics.
+
+Expected output: brief current-state check and, when reopened, low-cost
+validation proposal.
+
+Acceptance: no substantial service build or operating commitment without
+founder approval and evidence.
+
+Competitor reference: P1 Travel and F1 Experiences operate packaged
+travel at a scale and with supplier relationships not directly
+transferable to E|C.
+
+============================================================ ISSUE 10 —
+COCKPIT BREADTH MAY NOT TRANSLATE INTO A CLEAR PRODUCT PURCHASE
+HIERARCHY Priority: MEDIUM | Timing: SHORT TERM | Status: Partially
+addressed / effectiveness to validate
+
+Evidence F1 Cockpit connects event discovery, trip planning, ticket
+decisions, Event Guides and Trip Board. It is designed to show where the
+fan is in the journey and which product supports the next decision.
+Architecture exists; effectiveness is not conclusively established.
+
+Evidence confidence Medium for architecture; low–medium for
+effectiveness.
+
+Commercial impact Integrated journey may differentiate E|C. If users do
+not understand what to do next or how products fit together, breadth may
+create friction.
+
+Recommended implementation / investigation 1. Inspect the live F1
+Cockpit, cards/tiles and responsive layouts. Treat the existing approved
+architecture as baseline. 2. For each card document customer situation,
+intended next decision, recommended product/action, CTA wording and
+destination. 3. Verify each CTA resolves to the correct live route and
+continues the journey without unnecessary repetition. 4. Identify
+competing cards or unclear next steps using the actual interface, not an
+abstract redesign. 5. Check that free and paid actions are distinguished
+at the decision point. 6. Respect previously approved Cockpit elements,
+including the “I’m planning my trip” card; reopen settled design only
+where a concrete usability issue is found. 7. Use available PostHog
+interactions and customer feedback. If tracking is absent, propose a
+minimal event set. 8. Recommend targeted copy, hierarchy or navigation
+changes only. No rebuild or new feature without evidence and approval.
+9. Keep tennis entry points consistent where relevant without forcing
+F1-specific assumptions onto tennis.
+
+Inspect: live Cockpit, component structure, CTA routes, destination
+pages, PostHog card/CTA events and responsive behaviour.
+
+Expected output: card-by-card journey audit; broken/ambiguous/competing
+pathways; available interaction evidence; minimal improvements and
+acceptance criteria.
+
+Acceptance: each card has a clear purpose and correct destination;
+approved architecture is preserved absent evidence; no major redesign or
+feature expansion without approval.
+
+Competitor reference: P1 Travel’s navigation/product hierarchy; F1
+Experiences’ event-specific product presentation.
+
+============================================================ ISSUE 11 —
+EVENT GUIDE PAID-VALUE DEMONSTRATION AND DIFFERENTIATION GAP Priority:
+HIGH | Timing: IMMEDIATE | Status: Open
+
+Evidence Hub-and-Spoke Event Guide has a consistent 12-part structure
+and is more structured than the earlier text-heavy format. Free content
+previews the product, but paid value may not be tangible enough.
+Free/paid mini-guides need clearer visual and textual differentiation.
+Terminology varies. Pro upselling may distract from the immediate guide
+purchase.
+
+Evidence confidence Medium. Presentation is known; conversion effect not
+isolated.
+
+Commercial impact Event Guides are the only product with demonstrated
+paid sales. Unclear paid inclusions or weak differentiation could
+constrain the most established revenue stream.
+
+Recommended implementation / investigation 1. Audit the live Hub and all
+12 mini-guide/tile presentations for representative events. 2. For each
+tile record title, free/paid status, pre-purchase preview, post-purchase
+content, customer benefit and CTA. 3. Make free/paid status immediately
+recognisable through consistent labels and visual treatment; do not rely
+on colour alone. 4. For every paid mini-guide state concretely what the
+customer receives and what decision/planning task it helps with. Avoid
+vague “premium content” claims. 5. Ensure preview demonstrates relevance
+and quality without exposing the complete paid deliverable
+unintentionally. 6. Verify the purchase flow and post-purchase access
+match what the Hub advertises. 7. Audit terminology across Hub,
+mini-guide, purchase CTA and post-purchase experience. Create a concise
+terminology list and flag inconsistencies. 8. Review E|C Pro upsell
+placement and wording so it does not compete with or obscure the
+immediate guide purchase. Do not change offers without approval. 9. Test
+Hub and mini-guides on mobile/desktop: labels, CTA visibility,
+readability and access states. 10. Coordinate measurement with Issues 2
+and 4: track paid-tile CTA interactions and completed purchases using
+consistent event/product identifiers. 11. Present content and visual
+changes for approval before deployment.
+
+Inspect: Hub-and-Spoke templates/configuration; mini-guide pages and
+access rules; purchase CTA and post-purchase access; terminology;
+PostHog tile/CTA events.
+
+Expected output: tile-by-tile free/paid audit; weak/missing paid-value
+descriptions; terminology inconsistencies; proposed visual/text
+treatment and components; mobile/desktop test results and measurement
+needs.
+
+Acceptance: free/paid distinction clear before click; paid inclusions
+and utility explicit; preview matches delivered content; terminology
+consistent; Pro upsell does not obscure primary purchase; existing
+architecture retained.
+
+Competitor reference: GP Destinations’ consistent guide structure; P1
+Travel’s tangible inclusions; F1 Experiences’ experience-led
+differentiation.
+
+============================================================ ISSUE 12 —
+ACQUISITION ATTRIBUTION GAP: SOURCE OF EVENT GUIDE PURCHASES IS UNKNOWN
+Priority: HIGH | Timing: IMMEDIATE | Status: Open
+
+Evidence Seven Event Guide purchases; acquisition source unknown for all
+seven. Current reporting does not reliably connect acquisition channel
+to purchase. UTMs used on YouTube, Facebook and Instagram. Newsletter
+sends tracked, but opens/clicks and later purchase attribution are not
+adequately tracked. Earlier reporting showed approximately 99.37%
+Unknown.
+
+Evidence confidence High that sources are unknown; exact causes and
+recoverability vary.
+
+Commercial impact Without knowing which channels generate paying
+customers, E|C cannot allocate limited marketing time and budget
+confidently.
+
+Recommended implementation / investigation 1. Map data path from
+campaign link to landing page, session, navigation, sign-in/identity if
+applicable, payment and successful purchase. 2. Inspect what PostHog
+captures and what payment/customer records contain. Do not assume fields
+exist. 3. Define minimal consistent source, medium and campaign
+vocabulary. Preserve original UTM values. 4. Decide how first-touch
+and/or last-touch should be represented. Store separately if both are
+used; do not conflate them. 5. Check whether attribution survives
+navigation and is available when a purchase is recorded. Investigate
+persistence using existing architecture and privacy-conscious practices.
+6. Determine whether a purchase can be associated with a PostHog
+person/session and product/event. Document anonymous-to-known identity
+limitations. 7. Where automated attribution cannot be recovered,
+consider a lightweight customer-source question/manual source field only
+with founder approval. 8. Use consistent UTM conventions for newsletters
+and campaigns; provide examples for founder use. 9. Build a basic report
+showing purchases by known source/campaign and unknown/unattributed
+separately. 10. Do not claim a channel caused a purchase merely because
+it was the last visit. State the attribution model. 11. Coordinate with
+Issue 14: #12 is the business/reporting problem; #14 is a suspected
+technical UTM defect. Avoid duplicate systems.
+
+Inspect: PostHog person/session/event properties and reports;
+campaign-link handling/navigation; payment success event and metadata;
+customer records/source fields; newsletter link practices.
+
+Expected output: acquisition-to-purchase data-flow diagram;
+available/reliable fields; gap/root-cause assessment including #14
+dependency; minimal attribution data/event proposal; example report and
+validation plan.
+
+Acceptance: new purchases attributed when supported; unknown remains
+unknown rather than guessed; attribution survives relevant journey where
+supported; model/limitations stated; no duplicate attribution systems.
+
+Competitor reference: GP Destinations’ event-specific audience/channel
+development. Measurement solution is an internal E|C requirement.
+
+============================================================ ISSUE 13 —
+NO VALIDATED CHANNEL-SPECIFIC MARKETING STRATEGY Priority: HIGH |
+Timing: IMMEDIATE | Status: Open
+
+Evidence Tried paid Facebook, Instagram and YouTube promotions, social
+content, YouTube videos and external collaborations. Some collaborations
+had fixed fees, but audience fit and sales outcomes were not
+established. No repeatable paid acquisition channel demonstrated.
+Instagram audience approximately 200–275 followers in reviewed period;
+email list approximately 80; newsletter paused; first long-form YouTube
+video approximately 350 views and second in production; marketing spend
+approximately $40–$45/month; founder capacity approximately 20
+hours/week.
+
+Evidence confidence Medium–High for channels tried and no proven
+repeatable channel; low for declaring any individual channel
+ineffective.
+
+Commercial impact Without repeatable acquisition, product improvements
+may not generate enough paying customers. Founder time and budget make
+focus essential.
+
+Recommended implementation / investigation 1. Audit existing channel
+activity and results: campaign/content, date, spend, audience,
+reach/engagement, site activity, product interest and known purchases.
+2. Separate awareness metrics (views/reach/followers) from commercial
+metrics (relevant landing activity, product engagement, enquiries and
+purchases). 3. Use Issue 12 attribution improvements. Until reliable,
+label channel sales conclusions unknown. 4. Review previous experiments
+before proposing new ones. Do not repeat paid collaborations/campaigns
+without understanding audience fit and prior outcomes. 5. Identify a
+small number of channel hypotheses compatible with budget and founder
+capacity. Development AI should report what platform data supports, not
+independently decide marketing strategy. 6. For each proposed experiment
+specify audience, event/product, asset, landing destination, UTM
+convention, duration, budget/time cap and success measure. 7. Ensure
+campaigns land on relevant Experiences, Trip Intelligence, Ticket
+Intelligence or Event Guide pages; do not default every campaign to
+homepage. 8. Make campaign landing pages and CTAs measurable,
+coordinating with Issue 2. 9. Inspect existing newsletter signup/sending
+setup and tracking. Do not assume opens/clicks are available or reliable
+until verified. 10. Do not recommend scaling spend based only on views,
+impressions or follower growth. Require relevant engagement and, where
+measurable, paid outcomes. 11. Keep simultaneous experiments few enough
+to evaluate properly.
+
+Inspect: PostHog traffic/landing/CTA events; UTM links and campaign
+records; landing pages; newsletter signup/email integration if any;
+social/video reports supplied by founder.
+
+Expected output: channel measurement inventory; data gaps; website
+changes needed for measurement; small experiment measurement template;
+separation of technical implementation from founder marketing decisions.
+
+Acceptance: consistent UTMs and relevant landing destinations;
+measurable website interactions; channel conclusions distinguish
+attention from commercial outcomes; no spend scaling without evidence.
+
+Competitor reference: GP Destinations’ event-specific content,
+newsletters and communities. Adapt focus, not publishing scale.
+
+============================================================ ISSUE 14 —
+UTM ATTRIBUTION CAPTURE FAILURE IN POSTHOG Priority: HIGH | Timing:
+IMMEDIATE | Status: Deferred investigation — root cause unconfirmed
+
+Evidence UTM-tagged links used on social/video channels. PostHog UTM
+fields observed blank. Test URL with utm_source=instagram and
+utm_medium=social retained parameters after page load. Redirect
+stripping is less likely but not ruled out on all routes. Leading
+hypothesis is PostHog capture/persistence issue. Root cause unconfirmed;
+investigation previously deferred.
+
+Evidence confidence High for observed symptom in reviewed reports;
+low–medium for suspected cause.
+
+Commercial impact Missing campaign information prevents reliable
+traffic/purchase attribution and undermines Issue 12.
+
+Recommended implementation / investigation 1. Treat as technical
+diagnosis, not proof that PostHog is defective. 2. Inspect existing
+PostHog initialisation/configuration and when it loads relative to route
+rendering, redirects and navigation. 3. Use a controlled UTM test URL
+and verify sequentially: parameters in initial browser URL; availability
+when app initialises; capture on initial pageview/person/session where
+supported; retention/association after internal navigation; association
+with eventual purchase event where supported. 4. Test fresh and
+returning sessions, direct landing and internal navigation. 5. Inspect
+whether SPA routing, client-side navigation, consent/configuration
+timing, SDK settings or event capture order could explain symptom. These
+are hypotheses to test, not established causes. 6. Inspect actual
+PostHog event/person/session data, not only dashboard presentation.
+Determine whether properties are absent at capture or merely not shown
+in the selected report. 7. Verify exact property names and expected
+PostHog fields; custom UTM properties and built-in attribution fields
+may differ. 8. If persistence is required, propose the least complex
+approach compatible with existing architecture and privacy requirements.
+Avoid unnecessary storage/tracking. 9. Verify original campaign
+attribution is not unintentionally overwritten during navigation or
+return visits. 10. Coordinate with Issue 12’s attribution model and
+event definitions. Do not create a second attribution model. 11. Provide
+root cause, evidence, proposed change and regression tests before
+deployment.
+
+Inspect: PostHog SDK initialisation/configuration; raw
+event/person/session properties; routing and client-side navigation;
+consent/analytics loading if present; controlled campaign URLs and
+browser sessions.
+
+Expected output: reproduction steps/results; evidence of where values
+are lost/not captured; confirmed root cause or explicit uncertainty;
+minimal code/config change; regression tests for fresh session,
+navigation and purchase journey.
+
+Acceptance: controlled UTMs captured in intended fields; values behave
+consistently through tested journey; no unintended
+overwrite/misattribution; validated against actual PostHog data; Issue
+12 reporting can use the data.
+
+Competitor reference: none. Internal analytics implementation issue.
+
+============================================================
+CONSOLIDATED PRIORITY AND TIMING
+
+VERY HIGH — IMMEDIATE 2. Organic search traffic disproportionately lands
+on non-commercial Experiences pages. 3. Ticket Intelligence engagement
+appears limited.
+
+HIGH — IMMEDIATE 1. Limited evidence of repeatable willingness to pay.
+4. Free Event Guide content may be cannibalising paid purchases. 5.
+Ticket Intelligence value demonstration at payment gate. 6. Ticket
+Intelligence trust and research-confidence gap. 11. Event Guide
+paid-value demonstration and differentiation gap. 12. Acquisition
+attribution gap: source of Event Guide purchases unknown. 13. No
+validated channel-specific marketing strategy. 14. UTM attribution
+capture failure in PostHog.
+
+MEDIUM — SHORT TERM 7. Free-versus-paid architecture may not generate
+sufficient purchase intent or portfolio coherence. 10. Cockpit breadth
+may not translate into clear product purchase hierarchy.
+
+LOW — MEDIUM TERM / DEFERRED 8. E|C Pro subscription demand is
+unvalidated. 9. Custom itinerary service demand is unvalidated.
+
+DEPENDENCIES AND OVERLAPS - Issues 12 and 14: #12 is the business
+attribution problem; #14 is a suspected technical contributor. - Issues
+3, 5 and 6: Ticket Intelligence engagement diagnosis, value
+demonstration and trust are distinct workstreams. Coordinate but do not
+collapse them. - Issues 4 and 11: #4 is the commercial
+gating/cannibalisation hypothesis; #11 is the presentation of paid Event
+Guide value. - Issues 2 and 10: #2 concerns organic landing pages and
+pathways; #10 concerns the Cockpit planning journey. - Issues 5 and 11
+concern paid-value demonstration for different products. - Issue 1 is
+the overarching commercial validation issue; use evidence from other
+investigations rather than duplicating their technical work.
+
+CLOSING INSTRUCTION Begin with a current-state inspection and findings
+report. Identify what exists, what is missing, what is malfunctioning
+and what requires founder decisions. Then recommend a sequenced
+implementation plan aligned with the priority/timing above. Do not
+deploy changes, alter commercial rules or undertake broad redesign
+without explicit approval.

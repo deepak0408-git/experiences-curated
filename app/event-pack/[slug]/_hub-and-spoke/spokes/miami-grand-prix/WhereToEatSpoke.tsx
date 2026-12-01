@@ -8,6 +8,20 @@ const SPOKE_ID = "where-to-eat";
 // seafood institution), Little Havana's Calle Ocho (Cuban coffee/cigars),
 // Carbone Beach & Race-Week Dining (the pop-up celebrity dining scene).
 // 17 Oct 2026.
+//
+// "Food inside the circuit itself" section added 30 Nov 2026, researched
+// directly: past editions have run 65+ local/international restaurants
+// on-site, well beyond standard concessions — named vendors (Fuku,
+// Benihana, Bubba Ice, Havana 1957, Cortadito, Cafe Americano) and themed
+// campus districts are real and sourced from Miami New Times/F1/NBC Miami
+// event previews, not invented. Exact 2027 vendor lineup is NOT yet
+// published — stated honestly, not guessed. Kept free per founder
+// direction, 30 Nov 2026.
+//
+// No GetYourGuide/booking links in this spoke — founder direction, 1 Dec
+// 2026: this spoke stays as-is even though Calle Ocho has a real GYG link
+// on its own bookingLinks field (added for the Day Trips spoke's picks in
+// the same session). Don't add a Book link here.
 export default async function WhereToEatSpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -36,18 +50,39 @@ export default async function WhereToEatSpoke({ eventSlug }: { eventSlug: string
       ctaCopy="These three real picks are free above. The pack adds our direct verdict on which to prioritize if you only have one free evening, the realistic access path into Carbone Beach if you're not an Amex Centurion cardholder, and a reservation-timing tactic that actually works during the busiest dining week of Miami's year."
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Miami race week runs its own parallel dining scene — genuinely good, long-established restaurants alongside
-        a temporary, high-profile pop-up culture that exists nowhere else on the calendar for one week a year. The
-        three picks below cover both: an institution, a neighborhood worth a real visit, and the phenomenon that
+        Miami race week runs its own parallel dining scene — genuinely good, long-established restaurants and a
+        genuinely unusual circuit-side food scene, alongside a temporary, high-profile pop-up culture that exists
+        nowhere else on the calendar for one week a year. Below: what&apos;s actually inside the circuit itself,
+        then three picks beyond it — an institution, a neighborhood worth a real visit, and the phenomenon that
         gets photographed more than almost anything else happening that week.
       </p>
+
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Food inside the circuit itself</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+        <p className="text-sm text-[#A3A3A3] leading-6 mb-3">
+          Miami is genuinely unusual among F1 circuits in how much it treats on-site food as its own attraction, not
+          an afterthought — past editions have run over 65 local and international restaurants across the grounds,
+          far beyond standard stadium concessions. Named vendors have included Fuku, Benihana, and Bubba Ice fresh-rolled
+          ice cream in the Hard Rock Stadium zone, Cuban food from Havana 1957, Cortadito for coffee, and Cafe
+          Americano for Italian fare in other campus districts — each themed zone leans into a different culinary
+          identity rather than running one generic food court.
+        </p>
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Each grandstand also runs its own fan zone with food from local restaurants, so you&apos;re rarely far
+          from a real option rather than a standard hot dog stand — though the exact 2027 lineup won&apos;t be
+          confirmed until closer to race week, check f1miamigp.com nearer the date for the year&apos;s specific
+          vendors.
+        </p>
+      </div>
 
       <div className="grid sm:grid-cols-2 gap-4 mb-8">
         {stoneCrab && <SpokeExperienceCard eventSlug={eventSlug} experience={stoneCrab} isPro={isPro} />}
         {calleOcho && <SpokeExperienceCard eventSlug={eventSlug} experience={calleOcho} isPro={isPro} />}
-      </div>
-      <div className="grid sm:grid-cols-2 gap-4 mb-8">
-        {carboneBeach && <SpokeExperienceCard eventSlug={eventSlug} experience={carboneBeach} isPro={isPro} />}
+        {carboneBeach && (
+          <div className="sm:col-span-2">
+            <SpokeExperienceCard eventSlug={eventSlug} experience={carboneBeach} isPro={isPro} />
+          </div>
+        )}
       </div>
 
       {isUnlocked && (

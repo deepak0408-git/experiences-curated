@@ -5,12 +5,15 @@ import SpokeShell from "../../_components/SpokeShell";
 const SPOKE_ID = "cost";
 const TRIP_NIGHTS = 3;
 
-// No planner_hotel_tier_cost / planner_destination_bands / planner_flight_cost
-// rows exist yet for Miami (destination d4ec0c4f-4c48-445c-be38-909a87b845e6)
-// as of this build, 17 Oct 2026 — this spoke renders the honest "not live
-// yet" placeholder per skill §2d rather than inventing figures. Ticket tier
-// data IS real and seeded (circuit_seating_profile / planner_ticket_tier_cost,
-// 28 Sep 2026), so that half of the spoke is real.
+// planner_hotel_tier_cost, planner_destination_bands (local travel + food),
+// and ticket tier data (circuit_seating_profile / planner_ticket_tier_cost)
+// are all real and seeded as of 30 Nov 2026. Only planner_flight_cost
+// remains unseeded — the "What about flights?" block's fallback copy below
+// is the only honestly-unsourced section left in this spoke. Rebuilt the
+// same day to actually render the "Four ways to do this trip" grid and
+// "Where the money goes" breakdown (previously dead code / entirely
+// missing), matching the Italian GP sibling spoke's structure now that the
+// underlying data exists to support it.
 export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences, hotels, tickets, destinationBand, flights, costDataVerifiedAt } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -46,17 +49,28 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
 
   const moderateTotal = tripTotal(moderateHotel, tier2);
 
+  // Representative hotel per tier, founder-approved 30 Nov 2026, from the
+  // real Booking.com South Beach/Brickell sample (scripts/seed-miami-gp-hotel-tiers.mjs)
+  // — a recognizable, representative pick within each tier's real price
+  // range, not necessarily the cheapest or priciest in that tier.
   const profiles = [
-    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A budget stay, General Admission Campus Pass", ticketNote: "Campus Pass (GA), 3-day" },
-    { label: "Moderate", hotel: moderateHotel, ticket: tier2, note: "A mid-range Miami hotel, a Beach or Marina grandstand seat", ticketNote: "Marina/Beach Grandstand or Grandstand Pass, 3-day" },
-    { label: "Splurge", hotel: splurgeHotel, ticket: tier3, note: "A nicer hotel base, a fixed North Campus grandstand seat", ticketNote: "Start/Finish, Turn 1 North, or Turn 18 Grandstand" },
-    { label: "Luxury", hotel: luxuryHotel, ticket: tier4, note: "A genuine luxury Miami base, premium hospitality", ticketNote: "Paddock Club or equivalent hospitality tier, 3-day" },
+    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A budget stay like Cavalier South Beach Hotel", ticketNote: "Campus Pass (GA), 3-day" },
+    { label: "Moderate", hotel: moderateHotel, ticket: tier2, note: "A mid-range stay like The Goodtime Hotel, Miami Beach", ticketNote: "Marina/Beach Grandstand or Grandstand Pass, 3-day" },
+    { label: "Splurge", hotel: splurgeHotel, ticket: tier3, note: "A nicer stay like Riu Plaza Miami Beach", ticketNote: "Start/Finish, Turn 1 North, or Turn 18 Grandstand" },
+    { label: "Luxury", hotel: luxuryHotel, ticket: tier4, note: "A genuine luxury stay like JW Marriott Miami, Brickell", ticketNote: "Paddock Club or equivalent hospitality tier, 3-day" },
   ].filter((p) => p.hotel);
 
-  const flightRange = flights.length
+  // North America is the real dominant fan-travel base for this event, same
+  // convention as Mexico City GP/Las Vegas GP/US GP's CostSpoke. Miami
+  // itself must be excluded — its own planner_flight_cost row is the
+  // same-city $0.00/$0.00 placeholder (no flight needed), which otherwise
+  // drags the low end of this range down to $0 (caught live, 1 Dec 2026:
+  // "Roughly US$0-US$2,651 round-trip" on the published pack).
+  const naFlights = flights.filter((f) => f.region === "North America" && f.originMarket !== "Miami");
+  const flightRange = naFlights.length
     ? {
-        low: Math.min(...flights.map((f) => Number(f.costLow))),
-        high: Math.max(...flights.map((f) => Number(f.costHigh))),
+        low: Math.min(...naFlights.map((f) => Number(f.costLow))),
+        high: Math.max(...naFlights.map((f) => Number(f.costHigh))),
       }
     : null;
 
@@ -113,37 +127,68 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         </div>
       )}
 
-      {tier1 || tier2 || tier3 || tier4 ? (
+      {profiles.length > 0 && (
         <>
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Real 2027 ticket prices</p>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Four ways to do this trip</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-            {[
-              { t: tier1, title: "Campus Pass (GA)" },
-              { t: tier2, title: "Marina/Beach Grandstand, Grandstand Pass" },
-              { t: tier3, title: "Start/Finish, Turn 1 North, Turn 18 Grandstand" },
-              { t: tier4, title: "Premium Hospitality Tier" },
-            ]
-              .filter((x) => x.t)
-              .map((x) => (
-                <div key={x.title} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-                  <p className="text-xs font-black tracking-widest uppercase text-white mb-1">{x.title}</p>
+            {profiles.map((p) => {
+              const total = tripTotal(p.hotel, p.ticket);
+              return (
+                <div key={p.label} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
+                  <p className="text-xs font-black tracking-widest uppercase text-white mb-1">{p.label}</p>
                   <p className="text-lg font-black text-[#AAFF00]">
-                    {Math.round(Number(x.t!.costLow)) === Math.round(Number(x.t!.costHigh))
-                      ? `US$${Math.round(Number(x.t!.costLow)).toLocaleString("en-US")}`
-                      : formatMoneyRange(Math.round(Number(x.t!.costLow)), Math.round(Number(x.t!.costHigh)))}
+                    {total ? formatMoneyRange(total.low, total.high) : "—"}
                   </p>
-                  <p className="text-xs text-[#6A6A6A] mt-1">3-day</p>
+                  <ul className="mt-1 space-y-0.5">
+                    <li className="text-xs text-[#6A6A6A] pl-3 -indent-3">• {p.note}</li>
+                    <li className="text-xs text-[#6A6A6A] pl-3 -indent-3">• Ticket: {p.ticketNote}</li>
+                  </ul>
                 </div>
-              ))}
+              );
+            })}
           </div>
         </>
-      ) : null}
+      )}
+
+      {(tier2 || moderateHotel || destinationBand) && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-1">Where the money goes</p>
+          <p className="text-xs text-[#6A6A6A] mb-3">For the Moderate trip above — Miami hotel, mid-tier grandstand ticket.</p>
+          <div className="flex flex-col gap-2 mb-8">
+            {tier2 && (
+              <CategoryRow label="Ticket (grandstand)" low={Math.round(Number(tier2.costLow))} high={Math.round(Number(tier2.costHigh))} unit="3-day" />
+            )}
+            {moderateHotel && (
+              <CategoryRow label="Hotel" low={Number(moderateHotel.costLow) * TRIP_NIGHTS} high={Number(moderateHotel.costHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} nights`} />
+            )}
+            {destinationBand && (
+              <>
+                <CategoryRow label="Local travel" low={Number(destinationBand.localTravelLow) * TRIP_NIGHTS} high={Number(destinationBand.localTravelHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
+                <CategoryRow label="Food" low={Number(destinationBand.foodPerDayLow) * TRIP_NIGHTS} high={Number(destinationBand.foodPerDayHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
+              </>
+            )}
+          </div>
+        </>
+      )}
+
+      {destinationBand?.localTravelNote && (
+        <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-4">
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Getting around, cheaply</p>
+          <p className="text-sm text-[#A3A3A3] leading-6">{destinationBand.localTravelNote}</p>
+        </div>
+      )}
+      {destinationBand?.foodNote && (
+        <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">A local money-saving trick</p>
+          <p className="text-sm text-[#A3A3A3] leading-6">{destinationBand.foodNote}</p>
+        </div>
+      )}
 
       <div id="flights" className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 scroll-mt-20">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What about flights?</p>
         {flightRange ? (
           <p className="text-sm text-white font-bold mb-2">
-            Roughly {formatMoneyRange(flightRange.low, flightRange.high)} round-trip, economy.
+            Roughly {formatMoneyRange(flightRange.low, flightRange.high)} round-trip, economy, if you&apos;re flying from within North America.
           </p>
         ) : (
           <p className="text-sm text-[#A3A3A3] leading-6 mb-2">
@@ -208,5 +253,16 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         </div>
       )}
     </SpokeShell>
+  );
+}
+
+function CategoryRow({ label, low, high, unit }: { label: string; low: number; high: number; unit: string }) {
+  return (
+    <div className="flex items-center justify-between rounded-sm border border-[#2A2A2A] bg-[#141414] px-4 py-3">
+      <span className="text-sm font-bold text-white">{label}</span>
+      <span className="text-sm text-[#A3A3A3] font-mono">
+        {formatMoneyRange(low, high)} {unit}
+      </span>
+    </div>
   );
 }

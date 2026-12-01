@@ -68,19 +68,17 @@ export default async function WeatherSpoke({ eventSlug }: { eventSlug: string })
         Check the live 10-day forecast →
       </a>
 
-      {isUnlocked && (
-        <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What we&apos;d actually do</p>
-          <p className="text-sm text-[#A3A3A3] leading-7">
-            Check your specific grandstand&apos;s coverage before race day, not just the general forecast — Miami&apos;s
-            stands range from mostly-covered to fully open-air, and that detail matters more here than at almost
-            any other circuit on the calendar given how fast an afternoon storm can roll in. If you&apos;re in
-            Campus Pass or an uncovered grandstand row, build a mid-session break into your plan — Hard Rock
-            Stadium&apos;s own structure and the West Campus area offer the most shade if you need to step out of
-            direct sun.
-          </p>
-        </div>
-      )}
+      <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
+        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What we&apos;d actually do</p>
+        <p className="text-sm text-[#A3A3A3] leading-7">
+          Check your specific grandstand&apos;s coverage before race day, not just the general forecast — Miami&apos;s
+          stands range from mostly-covered to fully open-air, and that detail matters more here than at almost
+          any other circuit on the calendar given how fast an afternoon storm can roll in. If you&apos;re in
+          Campus Pass or an uncovered grandstand row, build a mid-session break into your plan — Hard Rock
+          Stadium&apos;s own structure and the West Campus area offer the most shade if you need to step out of
+          direct sun.
+        </p>
+      </div>
     </SpokeShell>
   );
 }

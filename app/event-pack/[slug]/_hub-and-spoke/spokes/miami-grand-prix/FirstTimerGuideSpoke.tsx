@@ -4,6 +4,12 @@ import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
 const SPOKE_ID = "first-timer-guide";
 
+// Expanded 30 Nov 2026 with real, sourced first-timer gotchas (past-edition
+// attendee reports and F1/motorsport press guides) beyond the original
+// 2-section version — the heat-exhaustion risk, scouting your grandstand
+// entrance on the lighter Friday schedule, the walk-away rideshare trick,
+// and Miami's genuine celebrity/entertainment-crossover character, which is
+// specific to this race and not generic F1-weekend advice.
 export default async function FirstTimerGuideSpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -32,16 +38,51 @@ export default async function FirstTimerGuideSpoke({ eventSlug }: { eventSlug: s
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         A Miami Grand Prix weekend runs Friday (two practice sessions), Saturday (practice + qualifying), and Sunday
         (the race). The circuit is laid out across campuses — North, West, and the Marina/Beach zones — each tied
-        to different grandstands and gates, so your ticket type determines which entrance you&apos;ll use. Two
-        practical details catch a lot of first-timers off guard: the event is fully cashless, and the heat is a
-        real factor across every single hour, not just an occasional concern.
+        to different grandstands and gates, so your ticket type determines which entrance you&apos;ll use. Here&apos;s
+        what genuinely trips up a first-time visitor.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Essential apps</p>
-      <div className="flex flex-col gap-2 mb-8">
-        <AppRow label="F1TV" value="Onboard camera angles and additional data feeds to complement whatever you can see from your seat — especially useful if your grandstand only covers one section of the lap." />
-        <AppRow label="Brightline" value="Books your train and shows real-time departures for the recommended route to the circuit (see Getting There)." />
-        <AppRow label="A rideshare app (Uber/Lyft)" value="Works for airport transfers and getting around Miami generally, but remember every circuit pickup/drop-off happens at off-site lots during race weekend, not at the gates." />
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">The heat is the real story, not a footnote</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-6">
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Multiple first-timer accounts flag Miami heat as the single biggest thing people underestimate — not just
+          direct sun, but the walk between drop-off points and the gates, and between campus zones once you&apos;re
+          inside. Uncovered grandstand rows and the Campus Pass general admission zones are the most exposed; build
+          in water and sun protection as part of the plan, not an afterthought (full detail in the Weather guide).
+        </p>
+      </div>
+
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Use Friday to scout your actual seat</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-6">
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          More than one first-timer has reported that finding their actual grandstand entrance wasn&apos;t as
+          simple as following a single sign once inside a large campus zone. Friday, with its lighter two-practice
+          schedule, is genuinely the best day to arrive a little early and physically locate your entrance, your
+          section, and the nearest food options — before Saturday and Sunday&apos;s bigger crowds make the same
+          walk slower and more confusing.
+        </p>
+      </div>
+
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">The rideshare walk-away trick</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-6">
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Every rideshare pickup happens off-site, and surge pricing right at the gates after a session is real —
+          one attendee reported paying roughly double right at the exit. Walking several blocks away from the
+          immediate gate crowd before requesting a ride is a genuine, reported way to cut both the wait and the
+          surge multiplier, since you&apos;re no longer competing with everyone leaving at the exact same moment
+          from the exact same spot.
+        </p>
+      </div>
+
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">It's as much an entertainment event as a race</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-6">
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Miami&apos;s race week genuinely crosses over with music, fashion, and celebrity culture in a way most
+          other Grands Prix don&apos;t — past editions have drawn musicians and actors spotted trackside near the
+          garages, and the Marina/Beach zone in particular gets loud and social even through slower sections of the
+          lap. If you came purely for the on-track racing, the atmosphere is still worth tuning into rather than
+          tuning out.
+        </p>
       </div>
 
       <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
@@ -64,28 +105,17 @@ export default async function FirstTimerGuideSpoke({ eventSlug }: { eventSlug: s
         </div>
       )}
 
-      {isUnlocked && (
-        <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What we&apos;d actually do</p>
-          <p className="text-sm text-[#A3A3A3] leading-7">
-            Confirm your gate and campus assignment against your specific ticket the night before, not on race
-            morning — Miami&apos;s campus-based layout means arriving at the wrong entrance on a packed Sunday
-            costs real time. If you want a taste of race week without committing to a full day at the circuit, Fan
-            Fest at Lummus Park is free and shows every live session on a big screen — a genuinely good complement
-            to, not a substitute for, an actual circuit ticket.
-          </p>
-        </div>
-      )}
+      <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
+        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What we&apos;d actually do</p>
+        <p className="text-sm text-[#A3A3A3] leading-7">
+          Confirm your gate and campus assignment against your specific ticket the night before, not on race
+          morning — Miami&apos;s campus-based layout means arriving at the wrong entrance on a packed Sunday
+          costs real time. If you want a taste of race week without committing to a full day at the circuit, Fan
+          Fest at Lummus Park is free and shows every live session on a big screen — a genuinely good complement
+          to, not a substitute for, an actual circuit ticket.
+        </p>
+      </div>
     </SpokeShell>
-  );
-}
-
-function AppRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] px-4 py-3">
-      <p className="text-sm font-bold text-white mb-0.5">{label}</p>
-      <p className="text-sm text-[#A3A3A3] leading-6">{value}</p>
-    </div>
   );
 }
 
