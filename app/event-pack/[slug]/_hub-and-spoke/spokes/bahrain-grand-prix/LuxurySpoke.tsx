@@ -1,18 +1,36 @@
-import Link from "next/link";
 import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
 const SPOKE_ID = "luxury";
 
+// Rebuilt from scratch 3 Dec 2026 — the previous content was entirely stale
+// Malaysia (Sepang Corporate Suites, LimoTaxi, SkyBar Traders Hotel,
+// fabricated-looking contact numbers). Real content pulled directly from
+// the seeded "F1 Hospitality at Sakhir" experience's own body and
+// practicalInfo — real seeded 2027 tier4 pricing (US$3,519-7,920),
+// real F1 Experiences/BIC sourcing, no invented phone numbers.
+// F1 Hospitality's SpokeExperienceCard moved here from Tickets on 4 Dec
+// 2026 (founder instruction) — this is now its one real home, matching
+// EXPERIENCE_TO_SPOKE_BY_EVENT. Tickets keeps only a prose link here, no
+// duplicate card.
+//
+// 8 Dec 2026: added "Premium transit" and "Where a luxury-minded fan goes
+// off-circuit" sections (matching Miami GP's sibling spoke, which this
+// spoke was missing entirely) plus a new luxury-hotel fact, all
+// WebSearch-sourced — Blacklane (confirmed Sakhir circuit route listed
+// directly), Blue Moon Lounge by Wolfgang Puck at Four Seasons Bahrain
+// Bay (50th floor), and Ritz-Carlton Bahrain's 19 seafront villas with
+// private infinity pools. Also rewrote the gated section to add real
+// curated judgment beyond a tier restatement — what we'd actually tell a
+// genuine first-time luxury buyer to skip, not just which tier to pick.
 export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
   const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
   const isUnlocked = hasPurchased;
-  const paddockClub = linkedExperiences.find((e) => e.slug.includes("f1-paddock-club"));
-  const samaSama = linkedExperiences.find((e) => e.slug.includes("sama-sama-hotel"));
+  const hospitality = linkedExperiences.find((e) => e.slug.includes("f1-hospitality-sakhir-paddock-champions-club-"));
 
   return (
     <SpokeShell
@@ -24,167 +42,141 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
       justPurchased={justPurchased}
       eventName="Bahrain Grand Prix"
       status="teaser"
-      h1="Hospitality, private transit, and where a luxury Sepang weekend actually goes beyond Paddock Club"
-      question="What does a genuinely luxury Sepang weekend look like?"
+      h1="Paddock Club's pit-lane proximity, or Champions Club's grandstand seat with the extras — which luxury tier?"
+      question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The Event Guide adds the full luxury breakdown — Corporate Suites, private transit, the KL skyline venue, and Paddock Club's own inclusions, plus the actual contacts, prices, and booking timeline for every one of them: who to call for Corporate Suites, real chauffeur pricing and how to book, the reservations line for the skyline venue, and the specific Paddock Club booking window worth knowing for a race with unusually high pent-up demand — this tier has historically sold out its best packages well ahead of race weekend."
+      ctaCopy="Transit, off-circuit venues, and both hospitality tiers are free above. The pack adds our direct verdict on which tier actually fits your trip, what we'd skip spending on even at this budget level, the real booking-timing detail that matters most for the season-opening Sprint weekend — both tiers have sold out in recent Bahrain seasons — plus this same level of tactical detail across all 12 guides."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        Luxury at a relocated, first-in-9-years Sepang race isn&apos;t as built-out as at an established calendar
-        stop — there&apos;s no second F1 hospitality tier confirmed below Paddock Club yet. What genuinely exists:
-        Sepang&apos;s own Corporate Suites, real private chauffeur options built for the circuit&apos;s distance
-        from KL, a real luxury skyline venue in the city, and Paddock Club itself as the one confirmed hospitality
-        product above a standard ticket.
+      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+        Bahrain International Circuit runs two genuinely different hospitality products above a standard race
+        ticket. F1 Paddock Club sits directly above the pit lane — the closest hospitality seat in the sport gets
+        to the actual mechanics of a race weekend. Champions Club, sold through F1 Experiences, sits on the
+        opposite side of the circuit entirely, stacked beneath the Beyon Grandstand on the back straight.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Corporate Suites — the one other hospitality option at the circuit</p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        Sepang&apos;s Main Grandstand includes 18 air-conditioned Corporate Suites (sofa seating, 2 restrooms, 4
-        TVs, a pantry area) — a real, standing circuit facility, not an F1-specific hospitality product like
-        Paddock Club, and its availability and 2026 F1 pricing aren&apos;t published.
-      </p>
+      <div className="mb-8">{hospitality && <SpokeExperienceCard eventSlug={eventSlug} experience={hospitality} isPro={isPro} />}</div>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Private transit — Kuala Lumpur to Sepang</p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        Sepang sits roughly 45-60km south of KL and 10-15km from KLIA, far enough that a private transfer is a
-        genuine luxury upgrade over public transport on race days, not just a convenience. Real KL/Sepang-based
-        operators run fleets from executive sedans through Alphard/Vellfire premium MPVs.
-      </p>
-
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Where to go after — the honest picture</p>
-      <div className="flex flex-col gap-3 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
         <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-          <p className="text-sm font-bold text-white mb-1">A real skyline venue in KL</p>
+          <p className="text-sm font-bold text-white mb-1">F1 Paddock Club</p>
           <p className="text-sm text-[#A3A3A3] leading-6">
-            A genuine 30-plus-floor rooftop bar in the city, with an infinity pool and a confirmed, unobstructed
-            Petronas Twin Towers view — not a hotel rooftop dressed up for the occasion, and not an official F1
-            tie-in either, just a real luxury venue that happens to be there on race weekend. Worth booking ahead
-            rather than walking in: KL gets busier than usual with race weekend visitors, and a table with that
-            view is a draw on any given night regardless. The pack has the exact venue name, floor, and how to
-            actually reserve a table for race weekend.
+            Scheduled pit lane walkabouts, a glass-fronted suite looking straight down onto the garages, and a
+            Main Straight grandstand seat included with every pass — gourmet dining, open bar, and driver or
+            ambassador appearances that vary by package.
           </p>
         </div>
         <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-          <p className="text-sm font-bold text-white mb-1">If you&apos;d rather skip the circuit concert</p>
+          <p className="text-sm font-bold text-white mb-1">Champions Club</p>
           <p className="text-sm text-[#A3A3A3] leading-6">
-            Sepang runs its own post-race concerts — Axwell on Saturday, Martin Garrix on Sunday — but both are
-            separate, capacity-limited upgrades on top of a race ticket (see the Ticket Guide), not a given. If
-            that doesn&apos;t come through for Saturday, KL has real off-circuit nightlife the same night —{" "}
-            <a href="https://www.ticketmelon.com/evolutionasia/blak2026" target="_blank" rel="noopener noreferrer" className="text-[#AAFF00] hover:text-[#BBFF33] underline">Blak Malaysia</a>, a techno/rave night, and{" "}
-            <a href="https://www.ticketmelon.com/evenifyoubuy/brighterdaze002" target="_blank" rel="noopener noreferrer" className="text-[#AAFF00] hover:text-[#BBFF33] underline">Brighter Daze</a>, a day-into-night house rave (4pm–3am) on Mantra Bar &amp; Lounge&apos;s KL rooftop. Neither is an official F1 event — treat them as a genuine alternative for the night, not a consolation prize.
+            Beneath the Beyon Grandstand, spanning Turns 7 through 11 with big screens covering the rest of the
+            lap — all-inclusive food and drink, an F1 personality or driver Q&amp;A, a guided paddock tour, and a
+            grid walk with a trophy photo.
           </p>
         </div>
       </div>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Luxury hotels</p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The Hotels guide already covers Mandarin Oriental, Banyan Tree, and JW Marriott as the real KL luxury-tier
-        stays, plus Sama-Sama at the airport — worth checking there before booking anywhere else.
-      </p>
-      <div className="flex flex-wrap gap-4 mb-8">
-        <a href="https://www.booking.com/hotel/my/mandarin-oriental-kuala-lumpur.en-gb.html" target="_blank" rel="noopener noreferrer" className="text-xs text-[#AAFF00] hover:text-[#BBFF33] underline">Mandarin Oriental →</a>
-        <a href="https://www.booking.com/hotel/my/banyan-tree-kuala-lumpur-kuala-lumpur.en-gb.html" target="_blank" rel="noopener noreferrer" className="text-xs text-[#AAFF00] hover:text-[#BBFF33] underline">Banyan Tree →</a>
-        <a href="https://www.marriott.com/en-us/hotels/kuldt-jw-marriott-hotel-kuala-lumpur/overview/" target="_blank" rel="noopener noreferrer" className="text-xs text-[#AAFF00] hover:text-[#BBFF33] underline">JW Marriott →</a>
-        {samaSama && (
-          <Link href={`/experience/${samaSama.slug}`} className="text-xs text-[#AAFF00] hover:text-[#BBFF33] underline">
-            Sama-Sama full guide →
-          </Link>
-        )}
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Real pricing</p>
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Real seeded 2027 pricing puts the combined Champions Club / Paddock Club tier at roughly
+          US$3,519-7,920 per person for the weekend — a wide range because the two products, and the specific
+          suite or team-branded option within Paddock Club itself, land at genuinely different price points, not
+          one flat hospitality rate. F1 Experiences lists multiple named Paddock Club suite options — team-branded
+          suites, a 3-day Club Suite, a Legend Club Suite — each priced individually.
+        </p>
       </div>
 
-      {paddockClub && (
-        <>
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The single biggest luxury decision: F1 Paddock Club</p>
-          <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            Paddock Club is F1&apos;s own hospitality product, run the same way at every race — and it&apos;s back
-            at Sepang for the first time since 2017.
-          </p>
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Premium transit</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          Blacklane, the international chauffeur service, specifically lists a Bahrain International Circuit route
+          out of Sakhir among its Bahrain transfers — distance-based, all-inclusive pricing with no race-week surge
+          rate added, unlike a street taxi. It's the one chauffeur option confirmed to serve the circuit directly
+          by name rather than just "Manama transfers" generically. Request a current quote and confirm race-week
+          availability directly rather than assuming standard rates hold during the Sprint weekend. Cross-reference
+          the Getting There guide for the general-fan route (the free BIC shuttle, or Uber/Careem) — a private
+          chauffeur is the premium alternative to that, not a replacement for understanding the circuit's own
+          access patterns.
+        </p>
+      </div>
 
-          <div className="mb-8">
-            <SpokeExperienceCard eventSlug={eventSlug} experience={paddockClub} isPro={isPro} />
-          </div>
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Where a luxury-minded fan goes off-circuit</p>
+      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+        <p className="text-sm text-[#A3A3A3] leading-6 mb-3">
+          Blue Moon Lounge by Wolfgang Puck, on the 50th floor of the Four Seasons Bahrain Bay (already covered in
+          the Hotels guide as a Manama base), gives a genuine panoramic view over the whole city and the bay — a
+          real, name-chef lounge rather than a generic "rooftop bar" suggestion, and the kind of view a grandstand
+          seat never gives you.
+        </p>
+        <p className="text-sm text-[#A3A3A3] leading-6">
+          For something with real exclusivity rather than just height, the Ritz-Carlton Bahrain&apos;s Royal Beach
+          Club (also covered in Hotels) runs its own private beach, lagoon, and marina setup, reserved for members
+          and hotel guests on weekends and public holidays — worth building a free afternoon around if your trip
+          includes one.
+        </p>
+      </div>
 
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">What&apos;s actually included</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-            <IncludeCard label="All-day dining" detail="Chef stations, tasting counters, seasonal menus — no extra charges" />
-            <IncludeCard label="Open bar" detail="Champagne, fine wines, premium spirits, plus soft drinks" />
-            <IncludeCard label="Pit lane walks" detail="Scheduled daily — observe teams prepping cars up close" />
-            <IncludeCard label="Podium & garage access" detail="Team garage views plus podium celebration access" />
-            <IncludeCard label="Support race access" detail="F2, F3, Porsche Supercup where applicable, plus a guided paddock tour" />
-            <IncludeCard label="Extras" detail="Official programmes, pit radio scanner, F1 merchandise" />
-          </div>
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">One new luxury-hotel fact</p>
+      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+        The Ritz-Carlton Bahrain (already covered in the Hotels guide) has 19 seafront villas as its top room
+        category — each with its own private infinity pool and 24-hour butler service, a genuinely different tier
+        of stay from even its own standard rooms, not just a bigger room with a better view. Ask specifically for
+        a villa rather than a suite if that level of privacy is what you&apos;re actually after; the two are easy
+        to conflate on a third-party booking site.
+      </p>
 
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Paddock Club at Sepang — the real price</p>
-          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-            Confirmed 3-day Paddock Club pricing for Sepang 2026 starts at{" "}
-            <span className="text-white font-bold">roughly US$6,188 per person</span>.
-          </p>
-
-          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-            A grandstand sells you one great view of the racing. Paddock Club sells you the whole day around it —
-            the view is just one part of a much bigger product.
-          </p>
-        </>
-      )}
+      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Pairing it with a stay</p>
+      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+        For a trip built entirely around luxury, pair either hospitality tier with the Zallaq circuit resorts
+        rather than a city base — no commute at all between a full hospitality day and a genuine five-star room.
+        See the{" "}
+        <a href={`/event-pack/${eventSlug}/hotels`} className="text-[#AAFF00] hover:text-[#BBFF33] underline">
+          Where to Stay guide
+        </a>{" "}
+        for the full breakdown.
+      </p>
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Booking Corporate Suites and private transit</p>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Which tier we&apos;d pick</p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            For Corporate Suites, don&apos;t wait for pricing to appear online — it likely never will for a single
-            race weekend. Call +60 3 8778 2200 or email hafiz.mahidin@sepangcircuit.com directly (for groups of 10
-            or more, that&apos;s the right contact; smaller groups can use the same line or the enquiry form at
-            sepangcircuit.com/enquiry). Office hours are 9:30am-5:30pm Monday-Friday, closed weekends and public
-            holidays — call within that window rather than expecting an evening or weekend response. State Formula
-            1 2026 (2-4 Oct) explicitly, and ask what suite capacity and pricing look like this early — a
-            relocated, first-in-9-years race means the circuit itself may not have finalised F1-specific suite
-            packages until closer to the date, so an early call is as much about getting on their radar as
-            securing a firm price.
-          </p>
-          <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            For private transit, LimoTaxi is genuinely based at KLIA, Sepang, Selangor. Real published from-prices:
-            Economy Sedan from RM100, Premium MPV from RM180,
-            Luxury MPV from RM250, Family Van from RM350. Book via WhatsApp or phone on +60 11-5711 4879 — request
-            an Alphard or Vellfire specifically if space and comfort matter more than the published from-price,
-            since the RM250 rate is a starting point, not a guaranteed race-day fare. Confirm your exact
-            pickup/drop-off points when you message, as these base fares don&apos;t automatically include a
-            race-day surge or a confirmed circuit run.
+            A grandstand sells one seat and one view. These two products sell a different kind of weekend entirely
+            — if the mechanics and the paddock genuinely interest you more than the racing itself, Paddock Club is
+            the right call. If you want the racing with a proper seat and the hospitality wrapped around it,
+            Champions Club is the better fit — you&apos;re not trading the race for the food and access.
           </p>
 
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Booking the KL skyline venue for race weekend</p>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What we&apos;d actually skip</p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            SkyBar at Traders Hotel Kuala Lumpur is the real venue — book your table through Traders Hotel&apos;s
-            own reservations channel ahead of race weekend rather than walking in, since a 33rd-floor
-            infinity-pool bar with a genuine Twin Towers view is a real draw on any given night in KL, and race
-            weekend brings extra visitors into the city even without an official F1 tie-in. If you&apos;re staying
-            at Banyan Tree instead, its own Vertigo sky bar (53rd floor, already listed in the Hotels guide) is
-            the more convenient choice — no need to cross town for a comparable rooftop experience.
+            Don&apos;t book a private chauffeur for every day of the weekend on the assumption that it saves real
+            time — Bahrain&apos;s free BIC shuttle and Uber/Careem both run the Manama-to-circuit route reliably
+            outside the worst race-day congestion, and a chauffeur mainly buys comfort and a fixed price, not a
+            meaningfully faster trip; save it for race-day arrival and departure specifically, when traffic is
+            real, rather than Thursday's quiet transfer. And don&apos;t assume Paddock Club&apos;s pit lane
+            walkabout and Champions Club&apos;s grid walk are the same perk with two names — they're genuinely
+            different access (the working pit lane itself versus the grid before the race), so confirm which one
+            your specific package includes rather than assuming either tier gives you both.
           </p>
 
-          {paddockClub?.practicalInfo?.bookingMethod && (
+          {hospitality?.practicalInfo?.howToBook && (
             <>
-              <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book only through official channels</p>
-              <p className="text-sm text-[#A3A3A3] leading-7 mb-6">{paddockClub.practicalInfo.bookingMethod}</p>
+              <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Booking timing</p>
+              <p className="text-sm text-[#A3A3A3] leading-7 mb-6">{hospitality.practicalInfo.howToBook}</p>
             </>
           )}
-          {paddockClub?.practicalInfo?.hours && (
-            <>
-              <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Access &amp; timing</p>
-              <p className="text-sm text-[#A3A3A3] leading-7 mb-6">{paddockClub.practicalInfo.hours}</p>
-            </>
+          {hospitality?.practicalInfo?.website && (
+            <a
+              href={hospitality.practicalInfo.website.split(",")[0].trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-4 py-2 rounded-sm bg-[#AAFF00] text-black text-xs font-black hover:bg-[#BBFF33] transition-colors"
+            >
+              F1 Experiences — Bahrain hospitality →
+            </a>
           )}
         </div>
       )}
     </SpokeShell>
-  );
-}
-
-function IncludeCard({ label, detail }: { label: string; detail: string }) {
-  return (
-    <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-      <p className="text-sm font-bold text-white mb-1">{label}</p>
-      <p className="text-sm text-[#A3A3A3] leading-6">{detail}</p>
-    </div>
   );
 }

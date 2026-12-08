@@ -148,8 +148,8 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
     { label: "Tourism Infoline", value: "Singapore Tourism Board visitor hotline (info, not emergency dispatch): 1800-736 2000 (Mon-Fri, 9am-6pm), or +65 6736 2000 from overseas." },
   ],
   "bahrain-grand-prix": [
-    { label: "Emergencies", value: "General emergency (police/ambulance/fire): 999, or 112 from a mobile with no SIM/credit. Nearest major A&E: Hospital Putrajaya, Presint 7, 62250 Putrajaya (~12-15 min from the circuit), tel 03-8312 4200." },
-    { label: "Tourism Infoline", value: "Tourism Malaysia Infoline (info, not emergency dispatch): 1-300-88-5050" },
+    { label: "Weekend format", value: "Bahrain opens the 2027 season as a Sprint weekend — Friday Sprint Qualifying, Saturday Sprint plus Qualifying, Sunday the Grand Prix itself. First time Bahrain has run a Sprint format." },
+    { label: "Emergencies", value: "General emergency (police/ambulance/fire): 999, toll-free from any phone in the Kingdom. Salmaniya Medical Complex Emergency: 999 or 17284080." },
   ],
   "atp-finals": [
     { label: "Session times", value: "Group stage (15-20 Nov): day session 11:30am, evening session 6pm. Semifinals (21 Nov): 12pm and evening. Final (22 Nov): single session, 3pm. Gate-opening times ahead of each session aren't published by the tournament yet — confirm closer to the event." },
@@ -387,16 +387,18 @@ export const INTRO_BY_EVENT: Record<string, { displayName: string; venueLine: st
       "Two weeks in August heat in Queens, New York. The night sessions under the lights of Arthur Ashe Stadium. Grounds passes that get you within arm's reach of the world's best players on the outer courts. The US Open doesn't ask you to behave like you're at Wimbledon — there's no dress code, no enforced silence, and a crowd that's openly encouraged to be loud. It's the one Grand Slam that built its whole identity around rejecting the decorum the others expect.\n\nThis isn't a tournament you can see all of from one seat. A Grounds Admission pass gets you onto every court except Ashe — the outer courts, Louis Armstrong's general-admission sections, the practice facility where top players warm up a few feet from the rail. Add a city built around it — Queens' own genuinely diverse food scene in Jackson Heights and Flushing, a day trip to Atlantic City or the Hudson Valley, a cocktail that's sold three million servings since 2007 — and the tournament is only half the trip.\n\nEverything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
   },
   "bahrain-grand-prix": {
-    displayName: "Bahrain Grand Prix in Malaysia",
-    venueLine: "Held at Sepang International Circuit, Malaysia — same \"Bahrain Grand Prix\" name on the calendar, a different country hosting it this year.",
-    heroFallbackImageSlug: "sepang-circuit-history-f1-return",
+    displayName: "Bahrain Grand Prix",
+    venueLine: "Held at Bahrain International Circuit, Sakhir — the Middle East's first purpose-built F1 circuit, and the race that opens the 2027 season.",
+    heroFallbackImageSlug: "bahrain-international-circuit-overview-",
     // "The Brief" — the classic pack's editorial pack-opener, folded into
-    // the hub's intro text 1 Aug 2026 (see hub-and-spoke-event-pack skill
-    // discussion). Built from real source content already in the DB
-    // (sepang-circuit-history-f1-return and malaysia-f1-fans-nostalgia-2026-
-    // return experiences' whyItsSpecial fields), not invented.
+    // the hub's intro text. Rebuilt from scratch 3 Dec 2026 (previous
+    // version was 2026 Sepang/Kuala Lumpur relocation content — the race
+    // returns to its real home, Sakhir, for 2027). Built from real source
+    // content already confirmed in this session's experience research
+    // (bahrain-international-circuit-overview- experience's body/why-its-
+    // special fields) — not invented.
     introText:
-      "F1 hasn't raced in Malaysia since 2017. A regional conflict left a gap in the 2026 calendar, and Sepang — a circuit that once set the template for modern F1 venues — was ready to fill it. Nobody engineered a homecoming here, which is rare in a sport that almost never gives its dropped venues a second chance.\n\nNearly 191,000 fans turned out for a single Sepang MotoGP weekend in 2025 — proof demand here never left, it just had no F1 race to attach to for nine years. You're watching a generation of Malaysian fans meet a real piece of their own sporting history, in person, for the first time.\n\nEverything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
+      "Bahrain International Circuit opened in 2004, the first purpose-built Formula 1 circuit anywhere in the Middle East — before Abu Dhabi, before Qatar, before any other Gulf round now on the calendar. Every race here has run under floodlights since 2014, only the second night race in F1 history after Singapore introduced the format in 2008. For 2027, Bahrain opens the season outright, and for the first time ever, it does so as a Sprint weekend.\n\nThe circuit's own 5.412km, 15-turn layout decides more races than it should — Turn 10's late-braking final corner is a genuine overtaking zone, not a parade lap. Off the track, Sakhir sits roughly 30 minutes from Manama, a real capital with a working gold souq, a UNESCO World Heritage fort, and a nightlife district built on licensing laws more liberal than most of the wider Gulf.\n\nEverything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
   },
   "singapore-grand-prix": {
     displayName: "Singapore Grand Prix",

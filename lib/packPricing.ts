@@ -304,7 +304,6 @@ function defaultMiniPackEntries(): Record<MiniPackSpokeId, MiniPackPricingEntry>
 }
 
 export const MINI_PACK_PRICING: Record<string, Record<MiniPackSpokeId, MiniPackPricingEntry>> = {
-  "bahrain-grand-prix": defaultMiniPackEntries(),
   "singapore-grand-prix": defaultMiniPackEntries(),
   "shanghai-masters": defaultMiniPackEntries(),
   "united-states-grand-prix": defaultMiniPackEntries(),

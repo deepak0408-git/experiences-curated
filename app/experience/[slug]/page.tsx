@@ -57,6 +57,34 @@ import { shortEventName, stripYear } from "@/lib/eventShortNames";
 // falling back to a flat scan (first match across all events) to preserve the
 // existing no-referrer default for direct links/search/saved items.
 const EXPERIENCE_TO_SPOKE_BY_EVENT: Record<string, Record<string, { spokeId: string; spokeLabel: string }>> = {
+  // Added 4 Dec 2026, alongside the full hub-and-spoke pack rebuild — all
+  // 20 real Sakhir-era experiences, none shared with another event
+  // (confirmed via sporting_event_experiences). Matches the real spoke
+  // placements exactly: all 5 grandstands live in Tickets, F1 Hospitality
+  // (Paddock Club/Champions Club) lives in Luxury (moved there 4 Dec 2026,
+  // founder instruction), Arrival holds no cards.
+  "bahrain-grand-prix": {
+    "main-grandstand-start-finish-podium-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "turn-one-grandstand-braking-zone-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "beyon-grandstand-infield-hairpin-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "victory-grandstand-final-turns-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "university-grandstand-turns-2-3-4-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "f1-hospitality-sakhir-paddock-champions-club-": { spokeId: "luxury", spokeLabel: "Luxury Guide" },
+    "staying-at-circuit-resorts-bahrain-gp-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "staying-in-manama-city-base-bahrain-gp-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "budget-stay-ibis-seef-manama-bahrain-gp-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "getting-to-sakhir-bahrain-gp-": { spokeId: "getting-there", spokeLabel: "Getting There" },
+    "bahrain-international-circuit-overview-": { spokeId: "map", spokeLabel: "Venue Map" },
+    "eating-in-manama-gulf-cuisine-fine-dining-": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
+    "block-338-nightlife-rooftop-dining-": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
+    "manama-souq-bab-al-bahrain-day-trip-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "bahrain-fort-qalat-al-bahrain-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "al-fateh-grand-mosque-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "tree-of-life-bahrain-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "first-timers-guide-bahrain-gp-": { spokeId: "first-timer-guide", spokeLabel: "First-Timer's Guide" },
+    "weather-guide-march-sakhir-bahrain-gp-": { spokeId: "weather", spokeLabel: "Weather & What to Pack" },
+    "fan-village-post-race-concerts-bahrain-gp-": { spokeId: "itinerary", spokeLabel: "Trip Schedule" },
+  },
   // Belgian Grand Prix — classic->hub-and-spoke migration, 12 Oct 2026. All
   // 20 experiences, none shared with another event as of this build
   // (confirmed via sporting_event_experiences).
@@ -237,24 +265,6 @@ const EXPERIENCE_TO_SPOKE_BY_EVENT: Record<string, Record<string, { spokeId: str
     "las-vegas-gp-red-rock-canyon-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
     "las-vegas-gp-hoover-dam-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
     "las-vegas-gp-strip-casinos-": { spokeId: "map", spokeLabel: "Venue Map" },
-  },
-  "bahrain-grand-prix": {
-    "main-grandstand-sepang-start-finish": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
-    "k1-grandstand-sepang-turn-1": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
-    "grandstand-f-sepang-panoramic": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
-    "hill-stand-c2-sepang-general-admission": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
-    "f1-paddock-club-sepang-hospitality": { spokeId: "luxury", spokeLabel: "Luxury Guide" },
-    "getting-to-sepang-circuit-klia": { spokeId: "getting-there", spokeLabel: "Getting There" },
-    "staying-in-kuala-lumpur-klcc-bukit-bintang": { spokeId: "hotels", spokeLabel: "Where to Stay" },
-    "sama-sama-hotel-klia-sepang": { spokeId: "hotels", spokeLabel: "Where to Stay" },
-    "jalan-alor-night-food-street-kl": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
-    "old-china-cafe-heritage-nyonya-chinatown": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
-    "petronas-twin-towers-kl-skybridge": { spokeId: "first-timer-guide", spokeLabel: "First-Timer's Guide" },
-    "malaysia-f1-fans-nostalgia-2026-return": { spokeId: "first-timer-guide", spokeLabel: "First-Timer's Guide" },
-    "sepang-circuit-history-f1-return": { spokeId: "first-timer-guide", spokeLabel: "First-Timer's Guide" },
-    "batu-caves-kuala-lumpur-hindu-shrine": { spokeId: "day-trips", spokeLabel: "Day Trips" },
-    "genting-highlands-day-trip-cool-climate": { spokeId: "day-trips", spokeLabel: "Day Trips" },
-    "putrajaya-day-trip-pink-mosque-capital": { spokeId: "day-trips", spokeLabel: "Day Trips" },
   },
   "singapore-grand-prix": {
     "singapore-gp-turn1-grandstand-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
@@ -1462,6 +1472,8 @@ export default async function ExperiencePage({
               slug.startsWith("us-gp-general-admission-") ? "lg:object-[center_85%]" :
               slug.startsWith("us-gp-super-stage-concerts-") ? "lg:object-[center_80%]" :
               slug.startsWith("us-gp-weather-what-to-pack-") ? "lg:object-[center_60%]" :
+              slug.startsWith("fan-village-post-race-concerts-bahrain-gp-") ? "lg:object-[center_80%]" :
+              slug.startsWith("staying-in-manama-city-base-bahrain-gp-") ? "lg:object-[center_75%]" :
               slug.startsWith("us-gp-franklin-barbecue-") ? "lg:object-[center_30%]" :
               slug === "wimbledon-centre-court-mq4whguq" ? "object-[center_65%]" :
               slug.startsWith("pouhon-corner-silver3-") ? "object-[center_70%]" :

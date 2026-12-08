@@ -188,7 +188,7 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What about flights?</p>
         {flightRange ? (
           <p className="text-sm text-white font-bold mb-2">
-            Roughly {formatMoneyRange(flightRange.low, flightRange.high)} round-trip, economy, if you&apos;re flying from within North America.
+            Roughly {formatMoneyRange(flightRange.low, flightRange.high)}{" "}round-trip, economy, if you&apos;re flying from within North America.
           </p>
         ) : (
           <p className="text-sm text-[#A3A3A3] leading-6 mb-2">

@@ -99,38 +99,135 @@ async function fetchGoogleFlights(browser) {
   const context = await browser.newContext({
     userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     locale: "en-US",
+    viewport: { width: 1400, height: 1000 },
   });
   const page = await context.newPage();
   try {
-    const q = `Flights from ${originCity} to ${destCity} on ${depDate} through ${retDate}`;
-    await page.goto(`https://www.google.com/travel/flights?hl=en-US&gl=US&curr=USD&q=${encodeURIComponent(q)}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForTimeout(6000);
-    // Fixed 30 Nov 2026 (Miami GP batch) — the old "Economy" filter-chip
-    // click sequence below is now BROKEN against Google Flights' current
-    // UI: the element it targets is intercepted by an overlay, the click
-    // retries for ~20s and never succeeds, and that failed interaction
-    // reliably corrupts the page into "No results returned / Oops,
-    // something went wrong" — confirmed via isolated debug runs where the
-    // identical query succeeded immediately with the click removed.
-    // Google's search page now shows "Economy" directly in the query
-    // summary bar (Round trip / 1 / Economy / origin / dest) by default
-    // with no cabin class specified, so the explicit click is no longer
-    // necessary to get economy-only results. Removed entirely. The
-    // original reason it was added (Paris->Budapest, 16 Oct 2026: a mixed
-    // premium-economy/business cluster dragging the range up) is now
-    // guarded defensively at extraction time instead — see the cabin-class
-    // check below — rather than depending on a UI click that can silently
-    // break again if Google's markup drifts a second time.
-    try {
-      await page.click("text=View more flights", { timeout: 2000 });
-      await page.waitForTimeout(3000);
-    } catch {}
+    // Rebuilt from scratch 4 Dec 2026 (Bahrain GP batch) — the old q=
+    // URL-shortcut approach no longer resolves to real search results on
+    // Google Flights' current site; it lands on the generic homepage/
+    // explore page instead (confirmed via direct page dump). Google
+    // Flights' real results page is driven by a base64-encoded protobuf
+    // `tfs` parameter that's only produced by actually completing the
+    // search form — there's no shortcut around it anymore. This version
+    // drives the real UI: fills the "Where from"/"Where to" fields,
+    // selects the first visible, IATA/entity-coded autocomplete option
+    // (filtering on `el.offsetParent !== null` — the real signal for a
+    // genuinely visible option; `aria-hidden` proved unreliable), clicks
+    // the real departure/return day cells in the date-grid calendar by
+    // their full aria-label (e.g. "Sunday, March 7, 2027"), dismisses the
+    // calendar overlay with Escape (clicking "Done" is unreliable — it's
+    // often scrolled out of view/intercepted by a sticky header), then
+    // clicks the real Search button. Confirmed working end-to-end against
+    // a real route (Amsterdam-Bahrain) before being folded back into this
+    // tool — see the debug scripts _debug-gf-dom-dump*.mjs for the
+    // incremental verification trail.
+    await page.goto("https://www.google.com/travel/flights?hl=en-US&gl=US&curr=USD", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForTimeout(3000);
+
+    async function pickFirstVisibleOption(matchDataCode) {
+      await page.waitForFunction(
+        (want) => {
+          const els = document.querySelectorAll('li[role="option"]');
+          return Array.from(els).some((el) => el.offsetParent !== null && el.getAttribute("data-code") && (!want || el.getAttribute("data-code") === want));
+        },
+        matchDataCode,
+        { timeout: 8000 }
+      );
+      const handle = await page.evaluateHandle((want) => {
+        const els = document.querySelectorAll('li[role="option"]');
+        return Array.from(els).find((el) => el.offsetParent !== null && el.getAttribute("data-code") && (!want || el.getAttribute("data-code") === want));
+      }, matchDataCode);
+      const el = handle.asElement();
+      if (!el) throw new Error("no visible autocomplete option found" + (matchDataCode ? ` for ${matchDataCode}` : ""));
+      await el.click();
+    }
+
+    const fromInput = page.locator('input[aria-label*="Where from"], input[placeholder*="Where from"]').first();
+    await fromInput.click();
+    await fromInput.fill(originCity);
+    await page.waitForTimeout(1500);
+    await pickFirstVisibleOption(null); // first real option for a city search is the city/airport itself
+
+    await page.waitForTimeout(1500);
+
+    // The "Where to?" field is a fresh element after the origin pick
+    // triggers a re-render — locate by its real coordinates and use a
+    // native mouse click, not Playwright's locator.click(), which can
+    // resolve to a stale duplicate input with the same jsname.
+    const toRect = await page.evaluate(() => {
+      const inputs = Array.from(document.querySelectorAll("input"));
+      const toInput = inputs.find((i) => i.getAttribute("aria-label")?.trim() === "Where to?" && i.offsetParent !== null);
+      if (!toInput) return null;
+      const r = toInput.getBoundingClientRect();
+      return { x: r.x, y: r.y, w: r.width, h: r.height };
+    });
+    if (!toRect) throw new Error("Where to? input not found");
+    await page.mouse.click(toRect.x + toRect.w / 2, toRect.y + toRect.h / 2);
+    await page.waitForTimeout(500);
+    await page.keyboard.type(destCity, { delay: 50 });
+    await page.waitForTimeout(1800);
+    await pickFirstVisibleOption(destIata);
+
+    await page.waitForTimeout(2000);
+
+    // Open the date-grid calendar via the Departure field, then click the
+    // real day cells by their full aria-label.
+    const depRect = await page.evaluate(() => {
+      const inputs = Array.from(document.querySelectorAll("input"));
+      const dep = inputs.find((i) => i.getAttribute("aria-label")?.trim() === "Departure" && i.offsetParent !== null);
+      if (!dep) return null;
+      const r = dep.getBoundingClientRect();
+      return { x: r.x, y: r.y, w: r.width, h: r.height };
+    });
+    if (!depRect) throw new Error("Departure field not found");
+    await page.mouse.click(depRect.x + depRect.w / 2, depRect.y + depRect.h / 2);
+    await page.waitForTimeout(1500);
+
+    async function clickDayCell(label) {
+      await page.waitForFunction(
+        (lbl) => {
+          const cells = document.querySelectorAll('[role="gridcell"], div[aria-label], span[aria-label]');
+          return Array.from(cells).some((c) => c.getAttribute("aria-label") === lbl && c.offsetParent !== null);
+        },
+        label,
+        { timeout: 8000 }
+      );
+      const handle = await page.evaluateHandle((lbl) => {
+        const cells = document.querySelectorAll('[role="gridcell"], div[aria-label], span[aria-label]');
+        return Array.from(cells).find((c) => c.getAttribute("aria-label") === lbl && c.offsetParent !== null);
+      }, label);
+      const el = handle.asElement();
+      if (!el) throw new Error("day cell not found: " + label);
+      await el.click();
+    }
+
+    const depLabel = new Date(depDate + "T00:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const retLabel = new Date(retDate + "T00:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    await clickDayCell(depLabel);
+    await page.waitForTimeout(1200);
+    await clickDayCell(retLabel);
+    await page.waitForTimeout(1200);
+
+    // Dismiss the calendar overlay (Escape is more reliable than clicking
+    // Done, which can be scrolled out of view) and submit the search.
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(1500);
+    const searchBtn = page.locator('button[aria-label="Search"]').first();
+    await searchBtn.click({ timeout: 8000 });
+    await page.waitForTimeout(5000);
+
     const bodyText = await page.evaluate(() => document.body.innerText);
     if (bodyText.includes("too far in the future")) {
       await context.close();
       return { error: "date too far in the future", sorted: [], rawCount: 0 };
     }
-    const lines = bodyText.split("\n");
+    try {
+      await page.click("text=View more flights", { timeout: 2000 });
+      await page.waitForTimeout(3000);
+    } catch {}
+    const finalBodyText = await page.evaluate(() => document.body.innerText);
+    const lines = finalBodyText.split("\n");
     const prices = [];
     // "Nonstop" or "1 stop" marks a real flight card; a "$X,XXX" line
     // followed by "round trip" within the next few lines is that card's
@@ -141,9 +238,6 @@ async function fetchGoogleFlights(browser) {
         for (let j = i + 1; j < Math.min(i + 15, lines.length); j++) {
           const m = lines[j].trim().match(/^\$([\d,]+)$/);
           if (m && lines[j + 1] && lines[j + 1].trim() === "round trip") {
-            // Defensive cabin-class guard (replaces the removed Economy
-            // click above): skip this card if any line between the stop-
-            // type marker and the price itself names a non-economy cabin.
             const cardLines = lines.slice(i, j + 1).join(" ");
             if (!/Premium economy|Business|First class/i.test(cardLines)) {
               prices.push(parseInt(m[1].replace(/,/g, ""), 10));
@@ -250,9 +344,26 @@ if (!googleFlights.error && !kayak.error && googleFlights.sorted.length && kayak
     kyLow: kyIn.length ? Math.min(...kyIn) : null,
     kyHigh: kyIn.length ? Math.max(...kyIn) : null,
   };
-  if (result.combined.gfLow && result.combined.kyLow) {
+  // Fixed 4 Dec 2026 (Bahrain GP batch 2) — Rio de Janeiro and Stockholm
+  // both hit a real edge case: one site's ENTIRE raw range fell above the
+  // density-boundary high cutoff (every one of that site's points got
+  // excluded as a sparse high tail relative to the other site's denser
+  // cluster), leaving gfIn/kyIn empty and gfLow/gfHigh (or kyLow/kyHigh)
+  // null. The old code only averaged when BOTH sites had in-range points,
+  // silently producing NaN/undefined otherwise instead of falling back —
+  // a real bug, not a documented "no data" case. Fix: when exactly one
+  // site has zero in-range points, the other site's own low/high IS the
+  // real answer (nothing to average against), so use it directly rather
+  // than averaging with a missing value.
+  if (result.combined.gfLow !== null && result.combined.kyLow !== null) {
     result.finalCostLow = Math.round((result.combined.gfLow + result.combined.kyLow) / 2);
     result.finalCostHigh = Math.round((result.combined.gfHigh + result.combined.kyHigh) / 2);
+  } else if (result.combined.gfLow !== null) {
+    result.finalCostLow = result.combined.gfLow;
+    result.finalCostHigh = result.combined.gfHigh;
+  } else if (result.combined.kyLow !== null) {
+    result.finalCostLow = result.combined.kyLow;
+    result.finalCostHigh = result.combined.kyHigh;
   }
 }
 

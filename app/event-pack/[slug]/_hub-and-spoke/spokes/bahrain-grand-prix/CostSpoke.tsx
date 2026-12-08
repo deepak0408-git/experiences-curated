@@ -5,22 +5,26 @@ import SpokeShell from "../../_components/SpokeShell";
 const SPOKE_ID = "cost";
 const TRIP_NIGHTS = 3;
 
-// Hotel + local travel + food are real, seeded data (planner_hotel_tier_cost
-// + planner_destination_bands for Kuala Lumpur, researched and approved 29
-// Jul–1 Aug 2026). Ticket-tier pricing is now real too — full 3-day
-// grandstand and Paddock Club pricing confirmed by the founder 23 Aug 2026
-// (MYR, converted to USD) and seeded into planner_ticket_tier_cost. All 4
-// tiers, including tier4 (Paddock Club), are confirmed — none flagged as
-// unconfirmed in copy.
+// Rebuilt 4 Dec 2026, following Miami GP's CostSpoke pattern, once all 4
+// planner cost categories were real and seeded: tickets (planner_ticket_
+// tier_cost, seeded 3 Dec), flights (49 origin markets, planner_flight_
+// cost), hotels (4 tiers — budget is a real single-hotel exception, below
+// the usual 3-hotel minimum, per founder instruction), and destination
+// bands (local travel + food, budgetyourtrip.com). TRIP_NIGHTS is 3,
+// matching every sibling event's CostSpoke (a standard race weekend trip
+// length) — NOT the 7-night window used only for hotel-tier RESEARCH
+// (eventStartDate-2 to +5, per the skill's methodology for sourcing a
+// stable per-night rate). Hotel/local-travel/food costs are stored
+// per-night, so this multiplier is purely about the fan's real trip
+// length, unrelated to how the per-night rate was sourced. Caught live,
+// 4 Dec 2026 — an earlier version of this file incorrectly set this to 7,
+// conflating the two.
 export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences, hotels, tickets, destinationBand, flights, costDataVerifiedAt } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
   const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
   const isUnlocked = hasPurchased;
-  const klGuide = linkedExperiences.find((e) => e.slug.includes("staying-in-kuala-lumpur"));
-  const samaSama = linkedExperiences.find((e) => e.slug.includes("sama-sama-hotel"));
-  const mainGrandstand = linkedExperiences.find((e) => e.slug.includes("main-grandstand-sepang-start-finish"));
 
   const budgetHotel = hotels.find((h) => h.tier === "budget");
   const moderateHotel = hotels.find((h) => h.tier === "moderate");
@@ -39,12 +43,6 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
     return { low: Math.round(low), high: Math.round(high) };
   };
 
-  // Trip totals now fold in a real ticket tier, paired by spend level —
-  // same pattern used elsewhere (e.g. NZ-Australia's Cost spoke): Budget
-  // pairs with tier1 (Hill Stand), Moderate pairs with tier2 (K1/F
-  // Grandstand), Splurge pairs with tier3 (Main Grandstand), Luxury pairs
-  // with tier4 (Paddock Club) — confirmed pairing, 23 Aug 2026. All 4
-  // tier prices are confirmed.
   const tripTotal = (hotel: typeof moderateHotel, ticket: typeof tier1) => {
     const stay = stayTotal(hotel);
     if (!stay || !ticket) return null;
@@ -56,24 +54,38 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
 
   const moderateTotal = tripTotal(moderateHotel, tier2);
 
+  // Representative hotel per tier, founder-approved 4 Dec 2026, from the
+  // real Booking.com Manama/Zallaq sample (scripts/seed-bahrain-gp-2027-
+  // hotels.mjs). Budget is ibis Seef Manama — the ONLY real candidate
+  // found, a genuine single-hotel exception below the usual 3-hotel
+  // minimum, not a normal representative pick from a larger pool.
   const profiles = [
-    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A basic, well-reviewed hotel in Kuala Lumpur", ticketNote: "Hill Stand (B/C/G)" },
-    { label: "Moderate", hotel: moderateHotel, ticket: tier2, note: "A solid 3–4 star hotel, good access to KLIA/Sepang transit", ticketNote: "K1 / F Grandstand" },
-    { label: "Splurge", hotel: splurgeHotel, ticket: tier3, note: "An upscale hotel with real amenities and a better location", ticketNote: "Main Grandstand" },
-    { label: "Luxury", hotel: luxuryHotel, ticket: tier4, note: "Top-tier Kuala Lumpur hotels — KLCC, Bukit Bintang", ticketNote: "Paddock Club" },
+    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A budget stay like ibis Seef Manama", ticketNote: "Victory or University Grandstand" },
+    { label: "Moderate", hotel: moderateHotel, ticket: tier2, note: "A mid-range stay like Swiss-Belsuites Admiral Juffair", ticketNote: "Beyon or Turn One Grandstand" },
+    { label: "Splurge", hotel: splurgeHotel, ticket: tier3, note: "A nicer stay like Downtown Rotana", ticketNote: "Main Grandstand" },
+    { label: "Luxury", hotel: luxuryHotel, ticket: tier4, note: "A genuine luxury stay like Raffles Al Areen Palace Bahrain", ticketNote: "Champions Club or Paddock Club" },
   ].filter((p) => p.hotel);
 
-  // Scoped to Asia-Pacific origins only — the full 49-market range ($101 to
-  // $3,575+) spans regional hops and long-haul intercontinental fares alike,
-  // which reads as misleading rather than useful. Sepang's real fan base
-  // skews heavily toward this region, so a tighter, more honest range here
-  // is more useful than a technically-complete but uninformative global one.
-  // Flagged and fixed per user instruction, 1 Aug 2026.
-  const apacFlights = flights.filter((f) => f.region === "Asia-Pacific");
-  const flightRange = apacFlights.length
+  // Europe is the real dominant fan-travel base for Bahrain — the closest
+  // wealthy market to the Gulf and F1's traditional core fanbase, same
+  // single-region convention as Miami GP/Mexico City GP/US GP's CostSpoke.
+  // No same-city exclusion needed — Manama/Sakhir isn't one of the 49
+  // seeded origin markets.
+  //
+  // Moscow excluded here specifically — confirmed 4 Dec 2026 as a real,
+  // structural outlier within Europe ($1,276-1,962, nearly double every
+  // other European city's high) rather than a normal market variation.
+  // Russia's airspace closure since 2022 means Moscow routes to Bahrain
+  // run via third-country connections, not a comparable direct/1-stop
+  // European route — including it in a blind min/max badly widens the
+  // "typical" range shown to a fan who isn't flying from Moscow. This
+  // mirrors the same density-boundary logic the flights research tool
+  // already applies within a single route, just applied across cities.
+  const euFlights = flights.filter((f) => f.region === "Europe" && f.originMarket !== "Moscow");
+  const flightRange = euFlights.length
     ? {
-        low: Math.min(...apacFlights.map((f) => Number(f.costLow))),
-        high: Math.max(...apacFlights.map((f) => Number(f.costHigh))),
+        low: Math.min(...euFlights.map((f) => Number(f.costLow))),
+        high: Math.max(...euFlights.map((f) => Number(f.costHigh))),
       }
     : null;
 
@@ -87,28 +99,27 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
       justPurchased={justPurchased}
       eventName="Bahrain Grand Prix"
       status="teaser"
-      h1="Hotel, ticket, and daily-spend numbers for race weekend"
+      h1="What a real Bahrain GP weekend costs, by budget"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
-      heroImagePosition="center 75%"
       isUnlocked={isUnlocked}
-      ctaCopy="For your budget, we'll tell you which hotel area and which ticket tier we'd actually pick for a first Sepang trip and why, plus the booking-timing detail that matters most for a race weekend with unusually high pent-up demand."
+      ctaCopy="What's real and sourced is free above. The pack adds our direct verdict on which grandstand we'd actually pick for a first Bahrain GP, plus the booking-timing detail that matters most for a season-opening Sprint weekend with genuinely high early demand."
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Sepang&apos;s hotel stock and cost of living are genuinely cheap by international standards — Kuala Lumpur
-        is one of the more affordable major host cities on the calendar. 3-day grandstand ticket pricing is now
-        real too, so the numbers below cover a genuine full-trip estimate — hotel, food, local transport, and a
-        ticket — not just the parts that were easy to price.
+        Bahrain runs a genuinely wide ticket range — a Victory or University Grandstand seat from under US$200, up to
+        a hospitality tier running into the thousands. Most visitors base themselves in Manama for the city access, or
+        at one of two genuine resort hotels on the Zallaq coast right by the circuit — a real choice, not just a
+        price difference.
       </p>
 
-      {moderateTotal && (
+      {moderateTotal ? (
         <div className="mb-8">
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Typical {TRIP_NIGHTS}-night trip</p>
           <p className="text-3xl sm:text-4xl font-black text-white">
             {formatMoneyRange(moderateTotal.low, moderateTotal.high)}
           </p>
           <p className="text-xs text-[#6A6A6A] mt-1">
-            A 3–4 star hotel, food, local transport, and a K1/F Grandstand 3-day ticket, for {TRIP_NIGHTS} nights.{" "}
+            A mid-range Manama hotel, food, local transport, and a mid-tier grandstand ticket, for {TRIP_NIGHTS} nights.{" "}
             <span className="text-[#AAFF00]">Excludes flights</span>,{" "}
             <a href="#flights" className="text-[#AAFF00] hover:text-[#BBFF33] underline">
               see why ↓
@@ -119,6 +130,15 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
               Prices verified {costDataVerifiedAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} — not real-time
             </p>
           )}
+        </div>
+      ) : (
+        <div className="mb-8 rounded-sm border border-[#2A2A2A] bg-[#141414] p-5">
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Real hotel/flight pricing not live yet</p>
+          <p className="text-sm text-[#A3A3A3] leading-6">
+            We haven&apos;t finished sourcing verified hotel, local travel, and flight cost data for Bahrain yet. Real
+            ticket pricing for this event is already seeded and shown below — this section will show a full
+            trip-cost breakdown once the remaining research is complete.
+          </p>
         </div>
       )}
 
@@ -145,22 +165,26 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         </>
       )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-1">Where the money goes</p>
-      <p className="text-xs text-[#6A6A6A] mb-3">For the Moderate trip above — 3–4 star hotel, K1/F Grandstand ticket.</p>
-      <div className="flex flex-col gap-2 mb-8">
-        {tier2 && (
-          <CategoryRow label="Ticket (K1/F Grandstand)" low={Math.round(Number(tier2.costLow))} high={Math.round(Number(tier2.costHigh))} unit="3-day" />
-        )}
-        {moderateHotel && (
-          <CategoryRow label="Hotel" low={Number(moderateHotel.costLow) * TRIP_NIGHTS} high={Number(moderateHotel.costHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} nights`} />
-        )}
-        {destinationBand && (
-          <>
-            <CategoryRow label="Local travel" low={Number(destinationBand.localTravelLow) * TRIP_NIGHTS} high={Number(destinationBand.localTravelHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
-            <CategoryRow label="Food" low={Number(destinationBand.foodPerDayLow) * TRIP_NIGHTS} high={Number(destinationBand.foodPerDayHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
-          </>
-        )}
-      </div>
+      {(tier2 || moderateHotel || destinationBand) && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-1">Where the money goes</p>
+          <p className="text-xs text-[#6A6A6A] mb-3">For the Moderate trip above — Manama hotel, mid-tier grandstand ticket.</p>
+          <div className="flex flex-col gap-2 mb-8">
+            {tier2 && (
+              <CategoryRow label="Ticket (grandstand)" low={Math.round(Number(tier2.costLow))} high={Math.round(Number(tier2.costHigh))} unit="3-day" />
+            )}
+            {moderateHotel && (
+              <CategoryRow label="Hotel" low={Number(moderateHotel.costLow) * TRIP_NIGHTS} high={Number(moderateHotel.costHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} nights`} />
+            )}
+            {destinationBand && (
+              <>
+                <CategoryRow label="Local travel" low={Number(destinationBand.localTravelLow) * TRIP_NIGHTS} high={Number(destinationBand.localTravelHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
+                <CategoryRow label="Food" low={Number(destinationBand.foodPerDayLow) * TRIP_NIGHTS} high={Number(destinationBand.foodPerDayHigh) * TRIP_NIGHTS} unit={`for ${TRIP_NIGHTS} days`} />
+              </>
+            )}
+          </div>
+        </>
+      )}
 
       {destinationBand?.localTravelNote && (
         <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-4">
@@ -175,24 +199,20 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         </div>
       )}
 
-      {/* Flights — real seeded range shown here (unlike the Italian GP
-          pilot, which only linked out to the Planner) since all 49 origin
-          markets are now researched for Kuala Lumpur. Still points to the
-          Planner for a route-specific number — flight cost is genuinely
-          origin-dependent, and a single global range understates how much
-          it varies by where the reader is flying from. */}
       <div id="flights" className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 scroll-mt-20">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">What about flights?</p>
-        {flightRange && (
+        {flightRange ? (
           <p className="text-sm text-white font-bold mb-2">
-            Roughly {formatMoneyRange(flightRange.low, flightRange.high)}{" "}
-            round-trip, economy, if you&apos;re traveling from Asia Pacific.
+            Roughly {formatMoneyRange(flightRange.low, flightRange.high)}{" "}round-trip, economy, if you&apos;re flying from within Europe.
+          </p>
+        ) : (
+          <p className="text-sm text-[#A3A3A3] leading-6 mb-2">
+            Flight cost ranges for this destination haven&apos;t been sourced yet.
           </p>
         )}
         <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          Flying in from further afield — Europe, the Americas — costs meaningfully more, so we&apos;re not folding
-          every region into one misleading blended number here. Tell the Planner where you&apos;re starting from and
-          it&apos;ll give you a real range for your actual route.
+          Bahrain International Airport (BAH) is the main gateway, roughly 35-40km from the circuit — tell the
+          Planner where you&apos;re starting from for a real number on your actual route.
         </p>
         <a
           href={`/price-radar/${eventSlug}`}
@@ -202,21 +222,14 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         </a>
       </div>
 
-      {/* Unlocked content — scoped to the money decisions this trip
-          actually has: which ticket tier, and which hotel area. Both
-          verdicts reuse the same real reasoning already established in
-          TicketsSpoke/HotelsSpoke rather than inventing a second one. */}
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Which ticket tier we&apos;d pick</p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            For a genuine first Malaysian GP, the Main Grandstand ({tier3 && formatMoneyRange(Math.round(Number(tier3.costLow)), Math.round(Number(tier3.costHigh)))}) is the right call: it teaches
-            you the shape of a full race weekend in one seat, and the roof matters more here than at almost any
-            other circuit given how fast Sepang&apos;s weather turns. If you already know you want to watch racing
-            rather than ceremony, K1 ({tier2 && formatMoneyRange(Math.round(Number(tier2.costLow)), Math.round(Number(tier2.costHigh)))}) is the sharper pick — real, repeated overtaking at Turn 1, not a
-            highlight-reel moment. Hill Stand ({tier1 && formatMoneyRange(Math.round(Number(tier1.costLow)), Math.round(Number(tier1.costHigh)))}) is the honest budget option — general admission, partial cover
-            only, but a real seat at a fraction of the price. The full stand-by-stand comparison, including what
-            each is actually like to sit in, lives in the{" "}
+            For a genuine first Bahrain GP, the Main Grandstand is the strongest all-round pick — grid, pit lane, and
+            podium in one seat, the real ceremony of a season-opening weekend. Turn One Grandstand is the sharper
+            pick if you want racing over ceremony — real, repeated overtaking at Turn 1 under the Sprint
+            weekend&apos;s extra session. The full stand-by-stand comparison lives in the{" "}
             <a href={`/event-pack/${eventSlug}/tickets`} className="text-[#AAFF00] hover:text-[#BBFF33] underline">
               Ticket Guide
             </a>
@@ -224,69 +237,35 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
           </p>
 
           <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-4 mb-8">
-            <p className="text-sm font-bold text-white mb-1.5">Book your ticket early — demand here is genuinely unusual</p>
+            <p className="text-sm font-bold text-white mb-1.5">Book early — this is the season opener</p>
             <p className="text-sm text-[#A3A3A3] leading-6">
-              Buy only via the official F1 ticketing site — avoid resellers and social-media sellers, a real risk at
-              a circuit returning after a 9-year gap. This is Sepang&apos;s first F1 weekend since 2017, so expect
-              real, unusual demand across every tier — don&apos;t wait once tickets go on sale. Paddock Club
-              hospitality starts at {tier4 && formatMoneyRange(Math.round(Number(tier4.costLow)), Math.round(Number(tier4.costHigh)))} if you want the full trackside experience.
+              Buy only via the official F1 ticketing site. Bahrain opens the 2027 season, which historically pushes
+              demand and pricing higher than a mid-season race at the same circuit — don&apos;t wait once tickets go
+              on sale.
             </p>
             <a
-              href="https://tickets.formula1.com/en/f1-83069-bahrain-in-malaysia"
+              href="https://ticketing.formula1.com/bahrain/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block mt-2 text-xs text-[#AAFF00] hover:text-[#BBFF33] underline"
             >
-              tickets.formula1.com — Bahrain in Malaysia →
+              ticketing.formula1.com — Bahrain →
             </a>
           </div>
 
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where we&apos;d spend the hotel budget</p>
-          <p className="text-sm text-[#A3A3A3] leading-7 mb-6">
-            For a first Malaysian GP, put the money into Kuala Lumpur, not a marginally closer circuit-side room —
-            Sepang&apos;s own hotel stock is thin and mostly airport-transit-oriented, so there isn&apos;t a real
-            luxury-vs-budget choice to make near the track itself. Moderate-tier KL hotels near KLCC or Bukit
-            Bintang are the sweet spot: a short, uncomplicated KLIA Ekspres hop on race morning, and real city living
-            for the two-thirds of the trip you&apos;re not at the circuit. Splurge-tier only pays off if you actually
-            use what you&apos;re paying for — a rooftop pool, a proper spa — not just a marginally nicer room.
+          <p className="text-sm text-[#A3A3A3] leading-7">
+            For a first Bahrain GP, Manama gives you a real capital city — a working souq, genuine nightlife in
+            Block 338, a 30-40 minute drive from the circuit. Staying right at the circuit resorts on the Zallaq
+            coast trades that city access for proximity — see the{" "}
+            <a href={`/event-pack/${eventSlug}/hotels`} className="text-[#AAFF00] hover:text-[#BBFF33] underline">
+              Where to Stay guide
+            </a>{" "}
+            for the full breakdown.
           </p>
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Booking windows &amp; contacts</p>
-          <div className="flex flex-col gap-3">
-            {klGuide?.practicalInfo?.bookingMethod && (
-              <AreaBookingCard title="Kuala Lumpur hotels" detail={klGuide.practicalInfo.bookingMethod} websites={klGuide.practicalInfo.website} />
-            )}
-            {samaSama?.practicalInfo?.bookingMethod && (
-              <AreaBookingCard title="Sama-Sama Hotel (airport)" detail={samaSama.practicalInfo.bookingMethod} websites={samaSama.practicalInfo.website} />
-            )}
-          </div>
         </div>
       )}
     </SpokeShell>
-  );
-}
-
-function AreaBookingCard({ title, detail, websites }: { title: string; detail: string; websites?: string }) {
-  const links = websites ? websites.split(",").map((w) => w.trim()).filter(Boolean) : [];
-  return (
-    <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-      <p className="text-sm font-bold text-white mb-1.5">{title}</p>
-      <p className="text-sm text-[#A3A3A3] leading-6">{detail}</p>
-      {links.length > 0 && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
-          {links.map((url) => (
-            <a
-              key={url}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-[#AAFF00] hover:text-[#BBFF33] underline"
-            >
-              {new URL(url).hostname.replace("www.", "")} →
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
   );
 }
 
