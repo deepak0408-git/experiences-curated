@@ -1,9 +1,12 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { withReadDbRetry } from "@/lib/db-retry";
-import { sportingEvents } from "@/schema/database";
-import { eq, and, gte, asc } from "drizzle-orm";
-import { hasTennisTicketIntelligence } from "@/app/ticket-intelligence/tennis/[slug]/_lib/getTennisOptionsData";
+import {
+  sportingEvents,
+  tennisTicketIntelligenceEditionStatus,
+  tennisTicketIntelligenceOptions,
+} from "@/schema/database";
+import { eq, and, gte, asc, inArray } from "drizzle-orm";
 
 export type CockpitEvent = {
   id: string;
@@ -54,8 +57,47 @@ export async function getCockpitTennisEvents(): Promise<CockpitEvent[]> {
     { operation: "getCockpitTennisEvents.rows" },
   );
 
-  const withTi = await Promise.all(
-    rows.map(async (r) => ({
+  if (rows.length === 0) return [];
+
+  const eventIds = rows.map((r) => r.id);
+
+  // Batched replacement for per-row hasTennisTicketIntelligence() calls —
+  // same gate logic (edition-status match + catalogueRatified + at least one
+  // option row), just evaluated in-memory against two bulk-fetched lookups
+  // instead of 2 queries per event (was causing an N+1 flagged by Sentry on
+  // the homepage, JAVASCRIPT-NEXTJS-90, 10 Dec 2026). Reads still go
+  // straight to Postgres on every call, same as before — no unstable_cache/
+  // revalidateTag introduced here (see getSpokeData.ts's "Uncached 24 Nov
+  // 2026" comment for why that mechanism was abandoned as unreliable).
+  const editionStatusRows = await withReadDbRetry(
+    () =>
+      db
+        .select()
+        .from(tennisTicketIntelligenceEditionStatus)
+        .where(inArray(tennisTicketIntelligenceEditionStatus.sportingEventId, eventIds)),
+    { operation: "getCockpitTennisEvents.editionStatus" },
+  );
+  const editionStatusByEventId = new Map(editionStatusRows.map((s) => [s.sportingEventId, s]));
+
+  const optionRows = await withReadDbRetry(
+    () =>
+      db
+        .selectDistinct({ sportingEventId: tennisTicketIntelligenceOptions.sportingEventId })
+        .from(tennisTicketIntelligenceOptions)
+        .where(inArray(tennisTicketIntelligenceOptions.sportingEventId, eventIds)),
+    { operation: "getCockpitTennisEvents.optionsCheck" },
+  );
+  const eventIdsWithOptions = new Set(optionRows.map((o) => o.sportingEventId));
+
+  return rows.map((r) => {
+    const editionStatus = editionStatusByEventId.get(r.id);
+    const isPubliclyAvailable =
+      !!editionStatus &&
+      editionStatus.reviewedEditionYear === r.editionYear &&
+      editionStatus.activatedAt !== null &&
+      editionStatus.catalogueRatified === true;
+
+    return {
       id: r.id,
       slug: r.slug,
       name: r.name,
@@ -64,11 +106,9 @@ export async function getCockpitTennisEvents(): Promise<CockpitEvent[]> {
       venueName: r.venueName,
       heroImageUrl: r.heroImageUrl,
       eventGuideAvailable: r.packStatus === "built_hidden" || r.packStatus === "live" ? !r.isHidden : false,
-      ticketIntelligenceAvailable: await hasTennisTicketIntelligence(r.id, r.editionYear),
-    }))
-  );
-
-  return withTi;
+      ticketIntelligenceAvailable: isPubliclyAvailable && eventIdsWithOptions.has(r.id),
+    };
+  });
 }
 
 // "Next on the Calendar" shows the next 4 events in chronological order,
