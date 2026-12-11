@@ -6,19 +6,20 @@ const SPOKE_ID = "itinerary";
 
 // Free "Event rhythm" section per skill §1a — the real, confirmed Sprint
 // session order (FP1+Sprint Quali Friday, Sprint+Quali Saturday, Race
-// Sunday), with exact clock times honestly flagged as unpublished (§2a-3).
+// Sunday).
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/japan's Schedule table (Track time
+// toggle): Practice 1 11:30am, Sprint Qualifying 3:30pm (Fri); Sprint
+// 11:00am, Qualifying 3:00pm (Sat); Race 3:00pm (Sun).
 //
 // Paid hour-by-hour rebuilt 30 Sep 2026 to match Brazilian GP's
 // ItinerarySpoke table format (per-day Time/Location/Activity tables),
 // which this spoke was missing entirely — it previously used prose-only
-// ItineraryDay cards. Uses relative time blocks (Morning/Afternoon/Evening)
-// rather than invented clock times, since 2027 session times are genuinely
-// unpublished (confirmed in the Ticket Guide and First-Timer's Guide seed
-// scripts) — inventing specific times here would violate skill §2a-3.
-// Sourced from: japanese-gp-suzuka-first-timer-guide, -ticket-guide,
-// -getting-there, -fan-zones, -nagoya-day-trip, -nagoya-food-scene,
-// -ise-grand-shrine, -suzuka-circuit-park-motopia, -suzuka-city seed
-// scripts — no new claims introduced.
+// ItineraryDay cards. Sourced from: japanese-gp-suzuka-first-timer-guide,
+// -ticket-guide, -getting-there, -fan-zones, -nagoya-day-trip,
+// -nagoya-food-scene, -ise-grand-shrine, -suzuka-circuit-park-motopia,
+// -suzuka-city seed scripts — no new claims introduced.
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -52,17 +53,17 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
 
       <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Event rhythm</p>
       <div className="flex flex-col gap-3 mb-8">
-        <DayRow day="Friday, 9 Apr" sessions="Practice 1, Sprint Qualifying" note="No FP2 or FP3 this year — a lighter on-track day than a classic weekend, with real downtime for the fan zones." />
-        <DayRow day="Saturday, 10 Apr" sessions="Sprint Race, Grand Prix Qualifying" note="Two competitive sessions in one day — the Sprint itself, then qualifying for Sunday's race." />
-        <DayRow day="Sunday, 11 Apr" sessions="Japanese Grand Prix" note="Race day." />
+        <DayRow day="Friday, 9 Apr" sessions="Practice 1 (11:30am), Sprint Qualifying (3:30pm)" note="No FP2 or FP3 this year — a lighter on-track day than a classic weekend, with real downtime for the fan zones." />
+        <DayRow day="Saturday, 10 Apr" sessions="Sprint Race (11:00am), Grand Prix Qualifying (3:00pm)" note="Two competitive sessions in one day — the Sprint itself, then qualifying for Sunday's race." />
+        <DayRow day="Sunday, 11 Apr" sessions="Japanese Grand Prix (3:00pm)" note="Race day." />
       </div>
 
       <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Clock times</p>
         <p className="text-sm text-[#A3A3A3] leading-6">
-          Not yet published for 2027 as of this writing — a genuinely new Sprint format at this circuit means
-          there&apos;s no reliable prior-year pattern to lean on either. Check formula1.com closer to race week
-          for confirmed daily session times.
+          All times above are local track time, confirmed on formula1.com's official 2027 schedule. Friday's
+          Practice 1 runs at 11:30am, Sprint Qualifying at 3:30pm; Saturday's Sprint runs at 11:00am, Qualifying
+          at 3:00pm; Sunday's race starts at 3:00pm.
         </p>
       </div>
 
@@ -91,10 +92,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
             The full itinerary, day by day
           </p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-            Exact 2027 session clock times aren&apos;t published yet — a genuinely new Sprint format at this
-            circuit means there&apos;s no reliable prior-year pattern to lean on either. The blocks below use the
-            confirmed session order and relative time-of-day; check formula1.com closer to race week for exact
-            gate and session times, then slot them in.
+            Session times below are the official 2027 local track times — Friday's Practice 1 at 11:30am and
+            Sprint Qualifying at 3:30pm, Saturday's Sprint at 11:00am and Qualifying at 3:00pm, Sunday's race at
+            3:00pm.
           </p>
 
           <ItineraryTable
@@ -107,30 +107,32 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice 1 + Sprint Qualifying"
+            day="Friday — Practice 1 (11:30am) + Sprint Qualifying (3:30pm)"
             rows={[
               { time: "Morning", location: "Nagoya Station to Suzuka Circuit Ino Station", activity: "Meitetsu/JR/Ise Railway via Yokkaichi (~90 min standard), or direct Kintetsu to Shiroko Station plus shuttle — the recommended race-weekend route. Build in real buffer; trains and shuttles run at capacity." },
-              { time: "On-track", location: "Your booked grandstand", activity: "Practice 1, then Sprint Qualifying — no FP2 or FP3 this year, a lighter on-track day than a classic weekend." },
+              { time: "11:30am — Practice 1", location: "Your booked grandstand", activity: "Practice 1 — no FP2 or FP3 this year, a lighter on-track day than a classic weekend." },
+              { time: "3:30pm — Sprint Qualifying", location: "Your booked grandstand", activity: "Sprint Qualifying — sets Saturday's Sprint grid." },
               { time: "Between sessions", location: "GP Square and the West Fanzone", activity: "Real downtime to fill — driver appearances and the Fan Forum Q&A on GP Square's stage, sim racing and the F1 Pitstop Challenge at the West Fanzone. Check the Fan Forum schedule as soon as it's published; good spots fill before the published start time." },
               { time: "Evening", location: "Sakae or Osu", activity: "Tebasaki at one of the city's many izakaya-style specialists closes out the day well if your energy holds." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Sprint Race + Grand Prix Qualifying"
+            day="Saturday — Sprint Race (11:00am) + Grand Prix Qualifying (3:00pm)"
             rows={[
               { time: "Morning", location: "Nagoya Station to Suzuka Circuit Ino Station", activity: "Same route as Friday — leave with the same buffer, since this is the busiest on-track day of the weekend." },
-              { time: "On-track", location: "Your booked grandstand", activity: "The Sprint race itself — a genuine, competitive race with its own championship points — followed by qualifying for Sunday's Grand Prix. Two real sessions in one day." },
+              { time: "11:00am — Sprint", location: "Your booked grandstand", activity: "The Sprint race itself — a genuine, competitive race with its own championship points." },
+              { time: "3:00pm — Qualifying", location: "Your booked grandstand", activity: "Qualifying for Sunday's Grand Prix. Two real sessions in one day." },
               { time: "Lunch", location: "At the circuit", activity: "Eat at the circuit rather than planning a trip back into Nagoya — save Atsuta Hōraiken's hitsumabushi for a day with more flexibility, since its real lunchtime queue doesn't suit a day built around fixed session times." },
               { time: "Evening", location: "Suzuka Circuit Park or Nagoya", activity: "Motopia and the Honda Racing Gallery run independently of the Grand Prix calendar if you want a wind-down stop before heading back, or return to Nagoya for dinner." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Japanese Grand Prix"
+            day="Sunday — Japanese Grand Prix (3:00pm)"
             rows={[
               { time: "Morning", location: "Nagoya Station to Suzuka Circuit Ino Station", activity: "Leave earlier than feels necessary — every train and shuttle runs at capacity on race day specifically, and a missed connection on a day with a fixed session start is a real risk." },
-              { time: "Race", location: "Your booked grandstand", activity: "The Japanese Grand Prix. Check whether the Suzuka Grand Prix limited express (joint JR/Ise Railway direct service) is running on your travel day — when it is, it cuts the return journey to about an hour with no transfers." },
+              { time: "3:00pm — Race", location: "Your booked grandstand", activity: "The Japanese Grand Prix. Check whether the Suzuka Grand Prix limited express (joint JR/Ise Railway direct service) is running on your travel day — when it is, it cuts the return journey to about an hour with no transfers." },
               { time: "Evening", location: "Nagoya", activity: "A closing dinner back in Nagoya — Sakae or Osu both work, depending on which side of the city your hotel is on." },
             ]}
           />

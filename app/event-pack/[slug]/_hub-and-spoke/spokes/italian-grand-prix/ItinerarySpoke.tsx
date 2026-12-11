@@ -5,15 +5,20 @@ const SPOKE_ID = "itinerary";
 
 // Sprint weekend format for the 2027 Italian Grand Prix, 3-5 September 2027
 // (per project CLAUDE.md calendar). Confirmed as a sprint event by the
-// founder 20 Sep 2026 — provisional session times supplied directly (not
-// independently researched further): FP1 Fri 12:30-13:30 CEST, Sprint
-// Qualifying Fri 16:00-17:00, Sprint Race Sat 12:30-13:30, Qualifying Sat
-// 16:00-17:00, Grand Prix Sun TBA. These replace the old standard-weekend
+// founder 20 Sep 2026. These replace the old standard-weekend
 // FP1/FP2/FP3/Quali/Race shape — sprint format drops FP2/FP3 and adds a
-// Saturday sprint race ahead of Saturday qualifying. A Thursday arrival day
-// and Monday day-trip day still bookend the 3 core session days, sourced
-// from DayTripsSpoke and WhereToEatSpoke's real experiences, matching the
-// sibling-event itinerary pattern.
+// Saturday sprint race ahead of Saturday qualifying.
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/italy's Schedule table (Track time
+// toggle): Practice 1 12:30pm, Sprint Qualifying 4:30pm (Fri); Sprint
+// 12:00pm, Qualifying 4:00pm (Sat); Race 3:00pm (Sun) — corrects this
+// file's earlier provisional times, which did not match the official
+// schedule once published.
+//
+// A Thursday arrival day and Monday day-trip day still bookend the 3 core
+// session days, sourced from DayTripsSpoke and WhereToEatSpoke's real
+// experiences, matching the sibling-event itinerary pattern.
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -39,10 +44,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
         The 2027 Italian Grand Prix runs the sprint weekend format — one practice session instead of three, plus a
-        Saturday sprint race ahead of Saturday qualifying. Provisional timings (CEST, local): Friday FP1
-        12:30-13:30 and Sprint Qualifying 16:00-17:00; Saturday Sprint Race 12:30-13:30 and Qualifying 16:00-17:00;
-        Sunday&apos;s Grand Prix time is still TBA. These are provisional pending official confirmation from F1 —
-        check the official calendar closer to the date.
+        Saturday sprint race ahead of Saturday qualifying. Confirmed local (CEST) times: Friday FP1 at 12:30pm and
+        Sprint Qualifying at 4:30pm; Saturday Sprint at 12:00pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix
+        at 3:00pm local.
       </p>
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
@@ -56,9 +60,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
 
       <div className="flex flex-col gap-3 mb-8">
         <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Milan, then Monza Town & the Royal Villa in the afternoon — a genuine half-day sightseeing stop most GP visitors skip entirely" />
-        <DayCard day="Friday — FP1 & Sprint Qualifying" summary="FP1 (12:30-13:30) and Sprint Qualifying (16:00-17:00), then aperitivo in Milan before dinner at the fourth-generation trattoria or the Michelin-starred pick" />
-        <DayCard day="Saturday — Sprint Race & Qualifying" summary="Sprint Race (12:30-13:30) sets the sprint result, then Qualifying (16:00-17:00) sets Sunday's grid, before a proper Milan dinner — save whichever splurge pick you haven't used yet" />
-        <DayCard day="Sunday — Race day" summary="Grand Prix time still TBA — the race itself, then the track invasion — decide in advance if you want to be part of it" />
+        <DayCard day="Friday — FP1 (12:30pm) & Sprint Qualifying (4:30pm)" summary="FP1 and Sprint Qualifying, then aperitivo in Milan before dinner at the fourth-generation trattoria or the Michelin-starred pick" />
+        <DayCard day="Saturday — Sprint (12:00pm) & Qualifying (4:00pm)" summary="The Sprint sets the sprint result, then Qualifying sets Sunday's grid, before a proper Milan dinner — save whichever splurge pick you haven't used yet" />
+        <DayCard day="Sunday — Race day (3:00pm)" summary="The race itself, then the track invasion — decide in advance if you want to be part of it" />
         <DayCard day="Monday — Lake Como" summary="A full day away from the circuit at a genuinely different pace, before Tuesday's travel day home" />
       </div>
 
@@ -78,29 +82,29 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — FP1 & Sprint Qualifying"
+            day="Friday — FP1 (12:30pm) & Sprint Qualifying (4:30pm)"
             rows={[
               { time: "Morning", location: "Porta Garibaldi to Monza", activity: "S8/S9/S11 suburban train, roughly 20 minutes, then the walk through Parco di Monza — budget real time for this." },
-              { time: "12:30-13:30 (provisional, CEST)", location: "Your booked grandstand or GA section", activity: "FP1 — the sprint format's only practice session, so track time is scarcer than a standard weekend. Worth using to test your seat's sightlines before qualifying and race day." },
-              { time: "16:00-17:00 (provisional, CEST)", location: "Your booked grandstand or GA section", activity: "Sprint Qualifying — sets Saturday's sprint race grid." },
+              { time: "12:30pm — FP1", location: "Your booked grandstand or GA section", activity: "FP1 — the sprint format's only practice session, so track time is scarcer than a standard weekend. Worth using to test your seat's sightlines before qualifying and race day." },
+              { time: "4:30pm — Sprint Qualifying", location: "Your booked grandstand or GA section", activity: "Sprint Qualifying — sets Saturday's sprint race grid." },
               { time: "Evening", location: "Milan", activity: "Aperitivo — the pre-dinner ritual Campari itself was invented for — followed by dinner at the fourth-generation trattoria or the Michelin-starred pick, whichever you haven't booked for Saturday." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Sprint Race & Qualifying"
+            day="Saturday — Sprint (12:00pm) & Qualifying (4:00pm)"
             rows={[
-              { time: "12:30-13:30 (provisional, CEST)", location: "Your booked grandstand or GA section", activity: "Sprint Race — a shorter, standalone points-paying race, run at full intensity from lights to flag." },
-              { time: "16:00-17:00 (provisional, CEST)", location: "Your booked grandstand or GA section", activity: "Qualifying — sets Sunday's starting grid for the Grand Prix itself." },
+              { time: "12:00pm — Sprint", location: "Your booked grandstand or GA section", activity: "Sprint Race — a shorter, standalone points-paying race, run at full intensity from lights to flag." },
+              { time: "4:00pm — Qualifying", location: "Your booked grandstand or GA section", activity: "Qualifying — sets Sunday's starting grid for the Grand Prix itself." },
               { time: "Evening", location: "Milan", activity: "Your other splurge dinner — book both Milan picks ahead, since race weekend is one of the city's highest-demand dining periods of the year." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (3:00pm)"
             rows={[
               { time: "07:00", location: "Circuit gates", activity: "Gates open — arrive close to this time if your seat or a good GA spot matters to you." },
-              { time: "Afternoon (start time TBA)", location: "Your booked grandstand or GA section", activity: "The Grand Prix itself — Ferrari's home race, and the loudest, most red-flag-heavy crowd on the F1 calendar." },
+              { time: "3:00pm — Race", location: "Your booked grandstand or GA section", activity: "The Grand Prix itself — Ferrari's home race, and the loudest, most red-flag-heavy crowd on the F1 calendar." },
               { time: "Post-race", location: "The start/finish straight", activity: "The track invasion, if you're staying for it — tens of thousands of fans flood the tarmac to watch the podium live. Follow marshal directions." },
             ]}
           />

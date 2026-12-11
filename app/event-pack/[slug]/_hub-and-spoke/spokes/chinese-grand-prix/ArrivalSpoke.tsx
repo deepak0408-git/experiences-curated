@@ -6,10 +6,12 @@ const SPOKE_ID = "arrival";
 
 // Real content sourced from the seeded Arrival & Entry Guide and Fan Zone
 // experiences (chinese-gp-arrival-guide-, chinese-gp-fan-zone-), 23 Sep
-// 2026. Per skill §2a-3: 2027 gate times are NOT yet published on any
-// official F1 channel — this spoke leads with the one entry requirement
+// 2026. Per skill §2a-3: 2027 gate-opening times are NOT yet published on
+// any official F1 channel — this spoke leads with the one entry requirement
 // that IS confirmed (passport registration) rather than inventing gate
-// times.
+// times. Session clock times (Practice/Qualifying/Race) ARE confirmed as
+// of 11 Dec 2026 (formula1.com's Track-time schedule) — see the Itinerary
+// spoke for those; gate-opening time specifically remains unpublished.
 //
 // Prohibited-items list added 4 Oct 2026 — the earlier version of this
 // comment said no list was published yet; that was wrong. Formula 1
@@ -55,11 +57,12 @@ export default async function ArrivalSpoke({ eventSlug }: { eventSlug: string })
       <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Gate times: not yet published</p>
         <p className="text-sm text-[#A3A3A3] leading-6">
-          Exact gate opening times for 2027 aren&apos;t confirmed as of this writing — session times across the
-          whole weekend are still marked TBC on Formula 1&apos;s own site. What is confirmed is the weekend&apos;s
-          shape: Friday practice, Saturday qualifying, Sunday race, at a circuit built to handle 200,000 attendees
-          across the full event. A venue at that scale means gates that open well ahead of the first session each
-          day — plan to arrive earlier than you think you need to, especially on race day.
+          Exact gate opening times for 2027 aren&apos;t confirmed as of this writing, though the on-track session
+          schedule now is: Friday brings Practice 1 (1:30pm local) and Practice 2 (5:00pm local), Saturday brings
+          Practice 3 (12:30pm local) and Qualifying (4:00pm local), and Sunday&apos;s race starts at 3:00pm local —
+          all at a circuit built to handle 200,000 attendees across the full event. A venue at that scale means
+          gates that open well ahead of the first session each day — plan to arrive earlier than you think you
+          need to, especially on race day.
         </p>
       </div>
 

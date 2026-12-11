@@ -7,12 +7,13 @@ const SPOKE_ID = "itinerary";
 // "S" sprint marker on F1's official 2027 calendar announcement (Hungary,
 // Round 13, 30 Jul-1 Aug 2027), unlike Austria/Great Britain which ARE
 // marked. Real dates verified day-of-week before writing (30 Jul 2027 =
-// Friday, 31 Jul = Saturday, 1 Aug = Sunday — standard Fri/Sat/Sun). Race
-// start time (15:00 local) carried forward from this event's existing,
-// founder-confirmed 2026 TOURNAMENT_RHYTHM content (classic pack) — same
-// Sunday 15:00 local slot F1's European rounds use by convention; re-verify
-// against the official 2027 calendar closer to the date since exact FP/
-// Quali times aren't yet published this far out.
+// Friday, 31 Jul = Saturday, 1 Aug = Sunday — standard Fri/Sat/Sun).
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/hungary's Schedule table (Track time
+// toggle): Practice 1 1:30pm, Practice 2 5:00pm (Fri); Practice 3 12:30pm,
+// Qualifying 4:00pm (Sat); Race 3:00pm (Sun) — matches this event's prior
+// 15:00 local Sunday slot exactly.
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -38,10 +39,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
         The 2027 Hungarian Grand Prix runs the standard weekend format — no sprint, two practice sessions Friday,
-        final practice and qualifying Saturday, race Sunday. Provisional timings (CEST, local, carried forward from
-        this event&apos;s confirmed prior-year pattern — re-verify closer to the date): Friday FP1 and FP2;
-        Saturday FP3 and Qualifying; Sunday&apos;s Grand Prix at 15:00 local, the same slot this event has used in
-        recent seasons.
+        final practice and qualifying Saturday, race Sunday. Confirmed local (CEST) times: Friday FP1 at 1:30pm
+        and FP2 at 5:00pm; Saturday FP3 at 12:30pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix at 3:00pm
+        local, the same slot this event has used in recent seasons.
       </p>
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
@@ -54,9 +54,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
 
       <div className="flex flex-col gap-3 mb-8">
         <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Budapest, then Castle Hill in the afternoon — a genuine full day of sightseeing most GP visitors underestimate" />
-        <DayCard day="Friday — FP1 & FP2" summary="Two practice sessions, the quietest day on circuit, then goulash in the Jewish Quarter for an easy first evening" />
-        <DayCard day="Saturday — FP3 & Qualifying" summary="Final practice in the morning, Qualifying in the afternoon sets Sunday's grid, then Szimpla Kert for a proper Saturday night" />
-        <DayCard day="Sunday — Race day" summary="Gates open 7:30am, race at 15:00 local — Turn 1 decides most of the real action early on a circuit that's hard to pass on" />
+        <DayCard day="Friday — FP1 (1:30pm) & FP2 (5:00pm)" summary="Two practice sessions, the quietest day on circuit, then goulash in the Jewish Quarter for an easy first evening" />
+        <DayCard day="Saturday — FP3 (12:30pm) & Qualifying (4:00pm)" summary="Final practice midday, Qualifying in the afternoon sets Sunday's grid, then Szimpla Kert for a proper Saturday night" />
+        <DayCard day="Sunday — Race day (3:00pm)" summary="Gates open 7:30am, race at 3:00pm local — Turn 1 decides most of the real action early on a circuit that's hard to pass on" />
         <DayCard day="Monday — Széchenyi Thermal Bath" summary="A slower day at Europe's largest medicinal bath before Tuesday's travel day home" />
       </div>
 
@@ -76,29 +76,29 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday 30 Jul — FP1 & FP2"
+            day="Friday 30 Jul — FP1 (1:30pm) & FP2 (5:00pm)"
             rows={[
               { time: "Morning", location: "Örs vezér tere to the Hungaroring", activity: "M2 metro to Örs vezér tere, HÉV suburban rail toward Kerepes, then the free shuttle to Gate 3 — budget real time for this, three legs end to end." },
-              { time: "FP1 (provisional, CEST)", location: "Your booked grandstand or General Admission section", activity: "First practice — worth using to test your seat's sightlines before qualifying and race day, especially if you're on a hillside GA spot." },
-              { time: "FP2 (provisional, CEST)", location: "Your booked grandstand or General Admission section", activity: "Second practice." },
+              { time: "1:30pm — FP1", location: "Your booked grandstand or General Admission section", activity: "First practice — worth using to test your seat's sightlines before qualifying and race day, especially if you're on a hillside GA spot." },
+              { time: "5:00pm — FP2", location: "Your booked grandstand or General Admission section", activity: "Second practice." },
               { time: "Evening", location: "Jewish Quarter", activity: "Gettó Gulyás for real Hungarian goulash — call ahead rather than walking in, especially on a weekend evening during race week." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday 31 Jul — FP3 & Qualifying"
+            day="Saturday 31 Jul — FP3 (12:30pm) & Qualifying (4:00pm)"
             rows={[
-              { time: "FP3 (provisional, CEST)", location: "Your booked grandstand or General Admission section", activity: "Final practice — the last real setup window before parc fermé rules apply." },
-              { time: "Qualifying (provisional, CEST)", location: "Your booked grandstand or General Admission section", activity: "Sets Sunday's grid — single-lap efforts expose the technical differences between drivers through the chicane and Turn 1 far more clearly than race laps with traffic." },
+              { time: "12:30pm — FP3", location: "Your booked grandstand or General Admission section", activity: "Final practice — the last real setup window before parc fermé rules apply." },
+              { time: "4:00pm — Qualifying", location: "Your booked grandstand or General Admission section", activity: "Sets Sunday's grid — single-lap efforts expose the technical differences between drivers through the chicane and Turn 1 far more clearly than race laps with traffic." },
               { time: "Evening", location: "Buda, across the river", activity: "Stand25 Bisztró for the Bib Gourmand pick, or Szimpla Kert in the Jewish Quarter if a proper night out matters more than a destination meal." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday 1 Aug — Race day"
+            day="Sunday 1 Aug — Race day (3:00pm)"
             rows={[
               { time: "07:30", location: "Circuit gates", activity: "Gates open — arrive close to this time if your seat or a good General Admission spot matters to you." },
-              { time: "15:00 (provisional, CEST)", location: "Your booked grandstand or General Admission section", activity: "The Grand Prix itself — watch Turn 1 closely; most of this circuit's real action happens there in the opening laps, with little else changing hands until pit strategy reshuffles the order." },
+              { time: "3:00pm — Race", location: "Your booked grandstand or General Admission section", activity: "The Grand Prix itself — watch Turn 1 closely; most of this circuit's real action happens there in the opening laps, with little else changing hands until pit strategy reshuffles the order." },
               { time: "Post-race", location: "Gate 3 shuttle", activity: "Return shuttle runs to Gödöllő station, not Kerepes — a genuinely different route from the morning. Build in real time for the queue; the whole crowd is leaving at once." },
             ]}
           />

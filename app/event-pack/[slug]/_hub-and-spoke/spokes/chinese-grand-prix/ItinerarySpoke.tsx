@@ -5,24 +5,22 @@ const SPOKE_ID = "itinerary";
 
 // Free "Event rhythm" section per skill §1a — the real, founder-confirmed
 // regular (non-sprint) weekend format (Friday practice, Saturday
-// qualifying, Sunday race), with exact clock times honestly flagged as
-// unpublished (§2a-3) — matches Japanese GP's ItinerarySpoke pattern, the
-// closest sibling with the same TBC-times gap. No dedicated source
-// experience exists for this spoke (matches Italian GP/Japanese GP's
-// pattern) — renders real general content without a linked
-// SpokeExperienceCard.
+// qualifying, Sunday race). No dedicated source experience exists for this
+// spoke (matches Italian GP/Japanese GP's pattern) — renders real general
+// content without a linked SpokeExperienceCard.
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/china's Schedule table (Track time
+// toggle): Practice 1 1:30pm, Practice 2 5:00pm (Fri); Practice 3 12:30pm,
+// Qualifying 4:00pm (Sat); Race 3:00pm (Sun).
 //
 // Full hour-by-hour ItineraryTable (Wed/Thu arrival through Monday
 // excursion) added 4 Oct 2026, matching Brazilian GP's ItinerarySpoke
 // structure — the CTA already promised "the full hour-by-hour itinerary"
 // but the gated section only had two prose paragraphs, no actual table.
-// Uses relative dayparts and session names (Practice 1/2/3, Qualifying,
-// Race) instead of invented clock times, since 2027's exact session times
-// aren't published yet (see the free "Clock times" box above) — the same
-// honesty bar this file already applies elsewhere. Activities pulled from
-// content already established in this pack (Anting Old Street, Nanxiang,
-// downtown Shanghai, the Jiangnan day trips, Amap/Alipay setup, Metro
-// Daduhui/Suishenxing), not invented for this pass.
+// Activities pulled from content already established in this pack (Anting
+// Old Street, Nanxiang, downtown Shanghai, the Jiangnan day trips,
+// Amap/Alipay setup, Metro Daduhui/Suishenxing), not invented for this pass.
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -40,7 +38,7 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       justPurchased={justPurchased}
       eventName="Chinese Grand Prix"
       status="teaser"
-      h1="A standard three-day weekend — regular format confirmed, exact times still TBC"
+      h1="A standard three-day weekend — regular format, all sessions confirmed"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
@@ -53,16 +51,17 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
 
       <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Event rhythm</p>
       <div className="flex flex-col gap-3 mb-8">
-        <DayRow day="Friday, 16 Apr" sessions="Practice 1, Practice 2" note="The first look at the cars on track — a lighter day than qualifying or the race, and a good window to explore the circuit's non-track offerings (karting, the museum tour) if you're staying nearby." />
-        <DayRow day="Saturday, 17 Apr" sessions="Practice 3, Qualifying" note="Qualifying sets Sunday's grid — the session most likely to decide where the real overtaking battles happen the next day." />
-        <DayRow day="Sunday, 18 Apr" sessions="Chinese Grand Prix" note="Race day." />
+        <DayRow day="Friday, 16 Apr" sessions="Practice 1 (1:30pm), Practice 2 (5:00pm)" note="The first look at the cars on track — a lighter day than qualifying or the race, and a good window to explore the circuit's non-track offerings (karting, the museum tour) if you're staying nearby." />
+        <DayRow day="Saturday, 17 Apr" sessions="Practice 3 (12:30pm), Qualifying (4:00pm)" note="Qualifying sets Sunday's grid — the session most likely to decide where the real overtaking battles happen the next day." />
+        <DayRow day="Sunday, 18 Apr" sessions="Chinese Grand Prix (3:00pm)" note="Race day." />
       </div>
 
       <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Clock times</p>
         <p className="text-sm text-[#A3A3A3] leading-6">
-          Not yet published for 2027 as of this writing — Formula 1&apos;s own event page still marks every session
-          time TBC. Check formula1.com closer to race week for the confirmed daily schedule.
+          All times above are local track time, confirmed on formula1.com's official 2027 schedule. Friday's
+          Practice 1 runs at 1:30pm, Practice 2 at 5:00pm; Saturday's Practice 3 runs at 12:30pm, Qualifying at
+          4:00pm; Sunday's race starts at 3:00pm.
         </p>
       </div>
 
@@ -101,9 +100,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
             The full itinerary, day by day
           </p>
           <p className="text-sm text-[#A3A3A3] leading-6 mb-6">
-            2027&apos;s exact session clock times aren&apos;t published yet, so the blocks below use the session
-            order and real daypart structure rather than invented times — swap in the confirmed clock times from
-            formula1.com once they land, closer to race week.
+            Session times below are the official 2027 local track times — Friday's Practice 1 at 1:30pm and
+            Practice 2 at 5:00pm, Saturday's Practice 3 at 12:30pm and Qualifying at 4:00pm, Sunday's race at
+            3:00pm.
           </p>
 
           <ItineraryTable
@@ -116,29 +115,29 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice day"
+            day="Friday — Practice 1 (1:30pm) & Practice 2 (5:00pm)"
             rows={[
               { time: "Morning", location: "Shanghai Metro Line 11 to the circuit", activity: "Make your way to the circuit well ahead of the first session — a lighter day than qualifying or the race, and a good window to use Metro Daduhui or Suishenxing at the gate for the first time before race-day crowds test it." },
-              { time: "Practice 1", location: "Your booked grandstand or GA zone", activity: "The first look at the cars on track — worth using to test your seat's sightlines and the walk time from your gate before qualifying and race day matter more." },
-              { time: "Practice 2", location: "Your booked grandstand or GA zone", activity: "The gap before and after this session is the natural window for lunch and a slower midday break, rather than staying at the circuit all day." },
+              { time: "1:30pm — Practice 1", location: "Your booked grandstand or GA zone", activity: "The first look at the cars on track — worth using to test your seat's sightlines and the walk time from your gate before qualifying and race day matter more." },
+              { time: "5:00pm — Practice 2", location: "Your booked grandstand or GA zone", activity: "The gap before and after this session is the natural window for lunch and a slower midday break, rather than staying at the circuit all day." },
               { time: "Evening", location: "Anting or Jiading", activity: "Stay local and keep the night light — this is deliberately the lowest-key evening of the weekend, saving any bigger night out for after qualifying." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Qualifying day"
+            day="Saturday — Practice 3 (12:30pm) & Qualifying (4:00pm)"
             rows={[
-              { time: "Practice 3", location: "Your booked grandstand or GA zone", activity: "The final tuning session before qualifying, and the last chance to check your seat's sightline before it matters most." },
-              { time: "Qualifying", location: "Your booked grandstand or GA zone", activity: "Sets Sunday's starting grid — the session most likely to decide where the real overtaking battles happen the next day." },
+              { time: "12:30pm — Practice 3", location: "Your booked grandstand or GA zone", activity: "The final tuning session before qualifying, and the last chance to check your seat's sightline before it matters most." },
+              { time: "4:00pm — Qualifying", location: "Your booked grandstand or GA zone", activity: "Sets Sunday's starting grid — the session most likely to decide where the real overtaking battles happen the next day." },
               { time: "Evening", location: "Downtown Shanghai (the Bund, Yu Garden, French Concession) or back in Jiading", activity: "Once qualifying's crowds have thinned, this is the better evening of the two session nights for a longer downtown excursion if you're doing one — keep in mind the ~60-minute Metro Line 11 commute each way." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (3:00pm)"
             rows={[
               { time: "Morning", location: "Shanghai International Circuit gates", activity: "Arrive early given the circuit's roughly 200,000 capacity — security lines build fast, and there's no realistic way to beat the crowd by arriving close to lights-out." },
-              { time: "Race", location: "Your booked grandstand or GA zone", activity: "The Chinese Grand Prix itself." },
+              { time: "3:00pm — Race", location: "Your booked grandstand or GA zone", activity: "The Chinese Grand Prix itself." },
               { time: "Evening", location: "Jiading or your hotel", activity: "Treat the evening after the race as recovery, not a night out — zero other plans should be layered onto race day itself." },
             ]}
           />

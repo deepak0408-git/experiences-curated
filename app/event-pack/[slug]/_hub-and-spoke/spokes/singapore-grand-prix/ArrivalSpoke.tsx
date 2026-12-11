@@ -71,11 +71,11 @@ export default async function ArrivalSpoke({ eventSlug }: { eventSlug: string })
       <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
         <p className="text-sm text-[#A3A3A3] leading-6">
           2027 is a classic three-day weekend, not a Sprint round — Singapore isn&apos;t on F1&apos;s published list
-          of 2027 Sprint venues (confirmed against the official 2027 calendar announcement). Expect the standard
-          format: Free Practice 1 and 2 on Friday, Free Practice 3 and Qualifying on Saturday, the Grand Prix itself
-          on Sunday evening. Exact session times for 2027 haven&apos;t been published yet — check formula1.com&apos;s
-          session calendar once it&apos;s released, and arrive 60-90 minutes before whichever session you&apos;re
-          there for in the meantime, building in the buffer rather than cutting it close on an unconfirmed time.
+          of 2027 Sprint venues (confirmed against the official 2027 calendar announcement). The standard format
+          runs: Free Practice 1 (5:30pm local) and Free Practice 2 (9:00pm local) on Friday, Free Practice 3
+          (5:30pm local) and Qualifying (9:00pm local) on Saturday, the Grand Prix itself at 8:00pm local on
+          Sunday evening. Arrive 60-90 minutes before whichever session you&apos;re there for, building in real
+          buffer rather than cutting it close.
         </p>
       </div>
 

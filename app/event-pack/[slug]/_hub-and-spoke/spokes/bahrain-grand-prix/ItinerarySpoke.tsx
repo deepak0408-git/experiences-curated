@@ -7,21 +7,23 @@ const SPOKE_ID = "itinerary";
 // Rebuilt from scratch 3 Dec 2026 — the previous content was entirely stale
 // Malaysia (KLIA, Petronas Towers, Batu Caves, Jalan Alor, fabricated 2026
 // session clock times for a race that was never actually at Sepang for
-// 2027). Per the skill's session-times BLOCKER, no 2027 clock times exist
-// yet (confirmed via WebSearch, 3 Dec 2026 — F1 announced dates and Sprint
-// format in Sep 2026, no detailed timetable published) — this itinerary
-// uses the confirmed Sprint weekend STRUCTURE (Friday Sprint Qualifying,
-// Saturday Sprint + Qualifying, Sunday Race) without inventing clock
-// times, and routes every day through real Bahrain experiences built
+// 2027). Per the skill's session-times BLOCKER, no 2027 clock times existed
+// at build time (confirmed via WebSearch, 3 Dec 2026 — F1 announced dates
+// and Sprint format in Sep 2026, no detailed timetable published) — this
+// itinerary used the confirmed Sprint weekend STRUCTURE (Friday Sprint
+// Qualifying, Saturday Sprint + Qualifying, Sunday Race) without inventing
+// clock times, and routes every day through real Bahrain experiences built
 // elsewhere in this pack via links, never a duplicate SpokeExperienceCard.
 //
 // Gated section rebuilt 8 Dec 2026 into the Time/Location/Activity
 // ItineraryTable format (matching Miami GP's sibling spoke) — the previous
 // version was 2-3 loose paragraphs per day, not an actual hour-by-hour
-// itinerary. Only the specific clock times are marked TBA, per the
-// session-times BLOCKER above; every other field is real, sourced detail
-// already established elsewhere in this pack (Day Trips, Getting There,
-// Where to Eat).
+// itinerary.
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/bahrain's Schedule table (Track time
+// toggle): Practice 1 14:30, Sprint Qualifying 18:30 (Fri); Sprint 15:00,
+// Qualifying 19:00 (Sat); Race 18:00 (Sun).
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -50,16 +52,16 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
         Bahrain&apos;s 2027 weekend runs as a Sprint — Friday carries a practice session and Sprint Qualifying,
         Saturday runs the Sprint race itself plus the main qualifying session, and Sunday is the Grand Prix.
         That's an extra competitive session versus a standard weekend, which changes how much free time each
-        day actually has. Exact session clock times for 2027 are set by F1 closer to the event — check
-        formula1.com&apos;s Bahrain race hub for the published timetable once it&apos;s out, and build your
-        day trips and city time around whichever gaps that timetable leaves.
+        day actually has. Friday carries Practice 1 at 2:30pm local and Sprint Qualifying at 6:30pm local,
+        Saturday&apos;s Sprint goes off at 3:00pm local with the main Qualifying session at 7:00pm local that
+        same evening, and Sunday&apos;s race starts at 6:00pm local.
       </p>
 
       <div className="flex flex-col gap-3 mb-8">
         <DayCard day="Thursday — Arrival" summary="Land, settle into your base — Manama or the Zallaq circuit resorts — and use the evening for an easy first night, Block 338 or a hotel restaurant." />
-        <DayCard day="Friday — Practice & Sprint Qualifying" summary="A day-trip morning (Manama Souq, Bahrain Fort, or Al Fateh Grand Mosque), then track time in the afternoon/evening session." />
-        <DayCard day="Saturday — Sprint & Qualifying" summary="The busiest on-track day of the weekend — two real sessions. Less room for a full excursion; keep plans close to the circuit or in Manama." />
-        <DayCard day="Sunday — Race" summary="Arrival timing by grandstand, the race itself, Fan Village post-race concerts if you're staying for them, then departure planning." />
+        <DayCard day="Friday — Practice (2:30pm) & Sprint Qualifying (6:30pm)" summary="A day-trip morning (Manama Souq, Bahrain Fort, or Al Fateh Grand Mosque), then track time in the afternoon/evening session." />
+        <DayCard day="Saturday — Sprint (3:00pm) & Qualifying (7:00pm)" summary="The busiest on-track day of the weekend — two real sessions. Less room for a full excursion; keep plans close to the circuit or in Manama." />
+        <DayCard day="Sunday — Race (6:00pm)" summary="Arrival timing by grandstand, the race itself, Fan Village post-race concerts if you're staying for them, then departure planning." />
         <DayCard day="Monday — Optional" summary="If you've stayed the extra day, a full, unhurried Tree of Life trip or a proper Manama food day before flying home." />
       </div>
 
@@ -79,28 +81,28 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice & Sprint Qualifying (times TBA)"
+            day="Friday — Practice (2:30pm) & Sprint Qualifying (6:30pm)"
             rows={[
               { time: "Morning", location: "Manama Souq, Bab Al Bahrain, or Bahrain Fort", activity: "A day trip fits best today, before the afternoon/evening session takes over. Manama Souq and Bab Al Bahrain reward an unhurried wander with no real planning needed; Bahrain Fort is the richer half-day if you want a genuine archaeological site — and it's closed Mondays, so today is a real opportunity, not just a convenient one." },
-              { time: "Practice (time TBA)", location: "Your booked grandstand", activity: "First practice session of the weekend — a good first look at your sightlines before Sprint Qualifying." },
-              { time: "Sprint Qualifying (time TBA)", location: "Your booked grandstand", activity: "Sets the Sprint grid — the lowest-pressure viewing of the weekend, worth using to settle into your stand before the Sprint and race proper." },
+              { time: "2:30pm — Practice 1", location: "Your booked grandstand", activity: "First practice session of the weekend — a good first look at your sightlines before Sprint Qualifying." },
+              { time: "6:30pm — Sprint Qualifying", location: "Your booked grandstand", activity: "Sets the Sprint grid — the lowest-pressure viewing of the weekend, worth using to settle into your stand before the Sprint and race proper." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Sprint & Qualifying (times TBA)"
+            day="Saturday — Sprint (3:00pm) & Qualifying (7:00pm)"
             rows={[
-              { time: "Sprint (time TBA)", location: "Your booked grandstand", activity: "The day with the least free time of the whole weekend — a Sprint race and a full qualifying session both run today. Keep any plans outside the circuit close and brief; Manama Souq is about the only day-trip option short enough to fit around today's schedule." },
-              { time: "Qualifying (time TBA)", location: "Your booked grandstand", activity: "Sets Sunday's grid — worth prioritizing if who starts where matters to you." },
+              { time: "3:00pm — Sprint", location: "Your booked grandstand", activity: "The day with the least free time of the whole weekend — a Sprint race and a full qualifying session both run today. Keep any plans outside the circuit close and brief; Manama Souq is about the only day-trip option short enough to fit around today's schedule." },
+              { time: "7:00pm — Qualifying", location: "Your booked grandstand", activity: "Sets Sunday's grid — worth prioritizing if who starts where matters to you." },
               { time: "Evening", location: "Manama or your hotel", activity: "Keep tonight low-key — tomorrow is race day, and today's two sessions make for a genuinely long day already." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (6:00pm)"
             rows={[
               { time: "Well before lights-out", location: "Your booked grandstand", activity: "Build in real buffer time before the gates — this is the day queues have genuinely lengthened in past editions, and it's the one day you don't want to be rushing." },
-              { time: "Race (time TBA)", location: "Your booked grandstand", activity: "The Grand Prix itself." },
+              { time: "6:00pm — Race", location: "Your booked grandstand", activity: "The Grand Prix itself." },
               { time: "Post-race", location: "Fan Village, or your departure route", activity: "Decide early whether you're staying for a post-race concert or the Adliya street-festival side of race week — if you are, build that into your departure planning rather than deciding on the day. Expect exit crowds to take real time to clear regardless of which grandstand you're in." },
             ]}
           />

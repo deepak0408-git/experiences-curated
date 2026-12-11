@@ -5,8 +5,13 @@ const SPOKE_ID = "itinerary";
 
 // Standard weekend format confirmed for the 2027 Belgian Grand Prix (23-25
 // Jul), verified directly against Formula1.com and spagrandprix.com, 12 Oct
-// 2026 — no sprint session listed in either official schedule. Exact
-// session clock times not yet published as of this build; stated honestly.
+// 2026 — no sprint session listed in either official schedule.
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/belgium's Schedule table (Track time
+// toggle): Practice 1 1:30pm, Practice 2 5:00pm (Fri); Practice 3 12:30pm,
+// Qualifying 4:00pm (Sat); Race 3:00pm (Sun).
+//
 // A Thursday arrival day and Monday day-trip day bookend the 3 core session
 // days, matching the sibling-event itinerary pattern (Italian GP).
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
@@ -33,9 +38,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       ctaCopy="The weekend shape above is free. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's Ardennes day trip — real sequencing across Spa's scale, a genuine evening out in Spa town, and the one outward excursion that actually fits, not a generic race-weekend template."
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The 2027 Belgian Grand Prix runs the standard weekend format — two practice sessions Friday, final
-        practice and qualifying Saturday, the race Sunday. Confirmed dates: 23–25 July 2027. Exact session clock
-        times aren&apos;t published yet — check the official calendar closer to the date.
+        The 2027 Belgian Grand Prix runs the standard weekend format — two practice sessions Friday (1:30pm and
+        5:00pm local), final practice and qualifying Saturday (12:30pm and 4:00pm local), the race Sunday at
+        3:00pm local. Confirmed dates: 23–25 July 2027.
       </p>
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Arriving Thursday, the day before track action starts, is worth building in deliberately — the one day
@@ -48,9 +53,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
 
       <div className="flex flex-col gap-3 mb-8">
         <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Spa or Stavelot, then Stavelot's abbey and circuit museum in the afternoon — a genuine half-day stop most GP visitors have time for on arrival day" />
-        <DayCard day="Friday — Practice 1 & 2" summary="Both practice sessions, then an evening in Spa town — frites and stoofvlees trackside, or a proper restaurant booking if you're planning ahead" />
-        <DayCard day="Saturday — Final Practice & Qualifying" summary="Qualifying sets Sunday's grid, then a proper Spa-town dinner — save your splurge pick for whichever evening you haven't used yet" />
-        <DayCard day="Sunday — Race day" summary="Gates from 06:00, race start mid-afternoon, then the historically slow exit — stay for the podium or plan your early walk to Stavelot" />
+        <DayCard day="Friday — Practice 1 (1:30pm) & 2 (5:00pm)" summary="Both practice sessions, then an evening in Spa town — frites and stoofvlees trackside, or a proper restaurant booking if you're planning ahead" />
+        <DayCard day="Saturday — Final Practice (12:30pm) & Qualifying (4:00pm)" summary="Qualifying sets Sunday's grid, then a proper Spa-town dinner — save your splurge pick for whichever evening you haven't used yet" />
+        <DayCard day="Sunday — Race day (3:00pm)" summary="Gates from 06:00, race start at 3:00pm, then the historically slow exit — stay for the podium or plan your early walk to Stavelot" />
         <DayCard day="Monday — The wider Ardennes" summary="A full day away from the circuit, at a genuinely different pace, before Tuesday's travel day home" />
       </div>
 
@@ -70,29 +75,30 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice 1 & 2"
+            day="Friday — Practice 1 (1:30pm) & 2 (5:00pm)"
             rows={[
               { time: "Morning", location: "Day-return shuttle or drive to the circuit", activity: "Arrive via your booked shuttle, or drive with pre-booked parking — allow real time given Spa's scale." },
-              { time: "Both practice sessions", location: "Your booked grandstand or GA section", activity: "Use the day to test your seat's sightlines, or roam on Bronze GA to find your preferred spots for qualifying and race day." },
+              { time: "1:30pm — Practice 1", location: "Your booked grandstand or GA section", activity: "Use the session to test your seat's sightlines, or roam on Bronze GA to find your preferred spots for qualifying and race day." },
+              { time: "5:00pm — Practice 2", location: "Your booked grandstand or GA section", activity: "The second practice session of the day." },
               { time: "Evening", location: "Spa town", activity: "Trackside frites and stoofvlees at the Fan Zone, or an early dinner in Spa town before the Saturday-night rush." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Final Practice & Qualifying"
+            day="Saturday — Final Practice (12:30pm) & Qualifying (4:00pm)"
             rows={[
-              { time: "Morning", location: "Your booked grandstand or GA section", activity: "Final practice — the last real setup window before qualifying." },
-              { time: "Afternoon", location: "Your booked grandstand or GA section", activity: "Qualifying — sets Sunday's starting grid. Gold 3 at Raidillon and Pouhon's Silver 3 both show real driver differences on single-lap pace." },
+              { time: "12:30pm — Practice 3", location: "Your booked grandstand or GA section", activity: "Final practice — the last real setup window before qualifying." },
+              { time: "4:00pm — Qualifying", location: "Your booked grandstand or GA section", activity: "Qualifying — sets Sunday's starting grid. Gold 3 at Raidillon and Pouhon's Silver 3 both show real driver differences on single-lap pace." },
               { time: "Evening", location: "Spa town", activity: "Your proper dinner booking — Spa town fills on qualifying Saturday, so a reservation matters more tonight than any other evening." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (3:00pm)"
             rows={[
               { time: "06:00", location: "Circuit gates", activity: "Gates open — arrive close to this time if a specific grandstand seat or fence-side GA spot matters to you." },
               { time: "09:30", location: "Kemmel Straight and other popular GA spots", activity: "Fence-side positions are typically gone by this time — build your morning around this cutoff if you're on General Admission." },
-              { time: "Mid-afternoon", location: "Your booked grandstand or GA section", activity: "The Belgian Grand Prix itself — 44 laps of the longest circuit on the calendar, opening with Eau Rouge/Raidillon seconds into the race." },
+              { time: "3:00pm — Race", location: "Your booked grandstand or GA section", activity: "The Belgian Grand Prix itself — 44 laps of the longest circuit on the calendar, opening with Eau Rouge/Raidillon seconds into the race." },
               { time: "Post-race", location: "The circuit's exit roads", activity: "Historically a two-hour exit queue on the single-carriageway roads — stay for the podium ceremony, or walk to Stavelot and let the worst of it clear." },
             ]}
           />

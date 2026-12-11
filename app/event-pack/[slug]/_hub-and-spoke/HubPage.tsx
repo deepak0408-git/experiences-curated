@@ -112,7 +112,7 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // Ticket Intelligence build (gate/bag policy), and hungaroring.hu's
   // official 2026 FAQ.
   "hungarian-grand-prix": [
-    { label: "Weekend format", value: "2027 runs the standard weekend format, confirmed — no sprint session on F1's official 2027 calendar for Hungary. Two practice sessions Friday, final practice and qualifying Saturday, race Sunday. Confirmed dates: 30 July - 1 August 2027. Exact session clock times not yet published, check formula1.com closer to race week." },
+    { label: "Weekend format", value: "2027 runs the standard weekend format, confirmed — no sprint session on F1's official 2027 calendar for Hungary. Two practice sessions Friday (1:30pm and 5:00pm local), final practice (12:30pm local) and qualifying (4:00pm local) Saturday, race Sunday (3:00pm local). Confirmed dates: 30 July - 1 August 2027." },
     { label: "Gate times", value: "Gates open 7:30am on Friday, Saturday, and Sunday. Closing times run later Friday/Saturday (19:30) than Sunday (20:00)." },
     { label: "Bag policy", value: "20 litres maximum per bag, including any camera and its accessories. Glass items, cool boxes, and cooking/camping chairs are banned. No bag storage at the gates." },
     { label: "Payment", value: "Fully cashless — load cash onto a Festipay card at the gate if you don't want to use a bank card directly; unused balance refunds fee-free at the end of the weekend." },
@@ -121,7 +121,7 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
     { label: "Emergencies", value: "Emergency services: 112 · Nearest major hospital: Péterfy Sándor Utcai Hospital and Trauma Center, Péterfy Sándor utca 8-20, Budapest" },
   ],
   "belgian-grand-prix": [
-    { label: "Weekend format", value: "2027 runs the standard weekend format, confirmed, no sprint session, two practice sessions Friday, final practice and qualifying Saturday, race Sunday. Confirmed dates: 23-25 July 2027. Exact session clock times not yet published, check formula1.com closer to race week." },
+    { label: "Weekend format", value: "2027 runs the standard weekend format, confirmed, no sprint session, two practice sessions Friday (1:30pm and 5:00pm local), final practice (12:30pm local) and qualifying (4:00pm local) Saturday, race Sunday (3:00pm local). Confirmed dates: 23-25 July 2027." },
     { label: "Gate times", value: "Gates from around 06:00 on each race day. Check the official Formula 1 app for confirmed daily timings, these can shift session to session." },
     { label: "Weather", value: "July in the Ardennes typically runs 18-26 degrees Celsius, with genuine micro-climate variation, one part of the circuit can be dry while another is wet. Pack a waterproof regardless of the forecast.", href: "https://www.accuweather.com/en/be/spa/29281/weather-forecast/29281", linkLabel: "AccuWeather forecast" },
     { label: "Shuttles", value: "Day return coaches from 14 cities including Brussels, Liege, Namur and Antwerp, approx. EUR65-75 per day. Sales typically close around 26 June, book early. Book via spagrandprix.com.", href: "https://www.spagrandprix.com/en/tickets-city-shuttle", linkLabel: "Book shuttles" },
@@ -143,7 +143,7 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
     { label: "Emergencies", value: "US-wide emergency number: 911. NYC non-emergency: 311. Nearest major hospital to the grounds: NewYork-Presbyterian Queens, 56-45 Main St, Flushing." },
   ],
   "singapore-grand-prix": [
-    { label: "Gates open", value: "F1 hasn't published exact 2027 gate-opening times or session schedule yet. 2027 is a classic three-day weekend, not Sprint format (Singapore isn't on F1's published 2027 Sprint-venue list) — expect gates to open roughly 2-3 hours before each day's first session, based on the pattern from recent race weekends. Confirm exact times closer to race week via the official F1 app." },
+    { label: "Gates open", value: "F1 hasn't published exact 2027 gate-opening times yet, but the session schedule is confirmed: Friday brings Free Practice 1 (5:30pm local) and Free Practice 2 (9:00pm local), Saturday brings Free Practice 3 (5:30pm local) and Qualifying (9:00pm local), and the Grand Prix starts at 8:00pm local on Sunday. 2027 is a classic three-day weekend, not Sprint format (Singapore isn't on F1's published 2027 Sprint-venue list). Expect gates to open roughly 2-3 hours before each day's first session, based on the pattern from recent race weekends — confirm exact gate times closer to race week via the official F1 app." },
     { label: "Emergencies", value: "Police: 999. Fire/ambulance (SCDF): 995 — the same number covers both. Non-emergency ambulance: 1777. Nearest 24-hour A&E to the circuit: Raffles Hospital, 585 North Bridge Road, Singapore 188770." },
     { label: "Tourism Infoline", value: "Singapore Tourism Board visitor hotline (info, not emergency dispatch): 1800-736 2000 (Mon-Fri, 9am-6pm), or +65 6736 2000 from overseas." },
   ],
@@ -216,7 +216,7 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   "las-vegas-grand-prix": [
     { label: "Road closures", value: "Soft closures typically from 3pm, full closures from 5pm, each day Thu 18–Sat 20 Nov 2027 (exact 2027 timings not yet published), lifting into the early hours the next morning. Walking or the Monorail (running 24/7 race week) is far more reliable than driving or rideshare once closures begin." },
     { label: "Cashless event", value: "Every food, drink, and merchandise purchase on-site is card or mobile payment only — there's no cash fallback anywhere at the circuit." },
-    { label: "Session times", value: "Exact 2027 session times not yet published. 2026 ran Practice 1 Thu 4:30-5:30pm PT, Practice 2 Thu 8:00-9:00pm PT, Practice 3 Fri 4:30-5:30pm PT, Qualifying Fri 8:00-9:00pm PT, Race Sat 8:00pm PT. Specific gate-opening times aren't published separately — plan around beating the road closures above, well ahead of that day's first session." },
+    { label: "Session times", value: "Confirmed 2027 local (Pacific) track times: Practice 1 Thu 4:30pm, Practice 2 Thu 8:00pm, Practice 3 Fri 4:30pm, Qualifying Fri 8:00pm, Race Sat 10:00pm. Specific gate-opening times aren't published separately — plan around beating the road closures above, well ahead of that day's first session." },
     { label: "Emergencies", value: "US-wide emergency number: 911. Closest 24-hour ER to the circuit: Elite Medical Center, 150 E Harmon Ave, Las Vegas, NV — right on the East Harmon Zone, tel (702) 546-0911." },
   ],
   // Real, sourced facts from experience research (twilight-race history,
@@ -267,7 +267,7 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   "brazilian-grand-prix": [
     { label: "Grandstand-only", value: "Interlagos has no General Admission tier — every ticket is a reserved grandstand seat. See the Ticket Guide for the full grandstand-by-grandstand breakdown." },
     { label: "Gate times", value: "Not yet published for the 2027 race — expect gates 2-3 hours before each day's first session, based on the pattern from recent race weekends. Confirm exact times via formula1.com closer to race week." },
-    { label: "Sprint format", value: "Interlagos returns to the Sprint calendar for 2027 after a classic weekend in 2026 — expect Friday Practice 1 and Sprint Qualifying, Saturday the Sprint race and Qualifying, Sunday the Grand Prix, confirmed against F1's official 2027 calendar." },
+    { label: "Sprint format", value: "Interlagos returns to the Sprint calendar for 2027 after a classic weekend in 2026 — Friday Practice 1 (11:30am local) and Sprint Qualifying (3:30pm local), Saturday the Sprint (11:00am local) and Qualifying (3:00pm local), Sunday the Grand Prix (2:00pm local), confirmed against F1's official 2027 calendar." },
     { label: "Weather", value: "Late spring in São Paulo — variable, rain likely at some point across the weekend. Bring a light rain layer regardless of the forecast." },
     { label: "Emergencies", value: "Brazil-wide emergency numbers: 190 (police), 192 (ambulance/SAMU), 193 (fire). English-speaking operators aren't guaranteed — having your hotel call on your behalf is more reliable." },
   ],
@@ -283,13 +283,11 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
     { label: "Emergencies", value: "Qatar-wide emergency number: 999. Hamad International Airport and major hotels have English-speaking staff on call; Hamad Medical Corporation runs the country's main public hospitals." },
   ],
   // Real, sourced facts from experience research (free tram/train travel,
-  // the seven-gate numbering, the Sprint format). Session times are NOT yet
-  // officially published for 2027 (grandprix.com.au's own schedule page
-  // says "released closer to the Grand Prix" as of 20 Sep 2026) — stated
-  // honestly per skill §2a-3, see project_australian_gp_2027_sprint_format
-  // memory.
+  // the seven-gate numbering, the Sprint format). Session times confirmed
+  // 11 Dec 2026 directly from formula1.com/en/racing/2027/australia's
+  // Schedule table (Track time toggle).
   "australian-grand-prix": [
-    { label: "Sprint weekend", value: "2027 is a Sprint format: Friday is Practice 1 + Sprint Qualifying, Saturday is the Sprint Race + Qualifying, Sunday is the Grand Prix. Exact session clock times haven't been published yet — check formula1.com or grandprix.com.au closer to race week." },
+    { label: "Sprint weekend", value: "2027 is a Sprint format: Friday is Practice 1 (12:30pm local) + Sprint Qualifying (4:30pm local), Saturday is the Sprint Race (12:00pm local) + Qualifying (4:00pm local), Sunday is the Grand Prix (3:00pm local)." },
     { label: "Free transit", value: "Tram and train travel to Albert Park is free on race day with a valid ticket — around 5,000 extra tram services run across the weekend. The nearest free-travel train stop is Anzac Station, an 8-minute walk from Gate 5." },
     { label: "Gates", value: "Seven entry gates, numbered 1, 2, 3, 5, 8, 9, and 10 (not sequential — there's no Gate 4 or 6). Gates typically open 8:30am Friday through Sunday; Thursday's practice day opens later, around 9:30am." },
     { label: "Emergencies", value: "Australia-wide emergency number: 000. Victoria's public hospital system and Melbourne's tourism information line (13 28 42) both operate in English." },
@@ -309,18 +307,16 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // (Phase B, 20 Sep 2026) shipped without an entry here — see
   // migrate-from-classic-to-hub-spoke skill §4d.
   // Real, sourced facts from experience research, 17 Oct 2026 — session
-  // clock times not yet published as of build date (stated honestly per
-  // skill §2a-3, and per the explicit §0 session-times BLOCKER, which
-  // could not be confirmed with the founder during this unattended build —
-  // flagged in the final status report).
+  // clock times confirmed 11 Dec 2026 directly from
+  // formula1.com/en/racing/2027/miami's Schedule table (Track time toggle).
   "miami-grand-prix": [
-    { label: "Weekend structure", value: "Friday: 2 practice sessions. Saturday: practice + qualifying. Sunday: the race. Exact 2027 session clock times haven't been published yet — check formula1.com/en/racing/2027/miami closer to race week." },
+    { label: "Weekend structure", value: "Friday: 2 practice sessions (1:30pm and 5:00pm local). Saturday: practice (12:30pm local) + qualifying (4:00pm local). Sunday: the race (4:00pm local)." },
     { label: "Weather", value: "Late April into early May sits right on Miami's dry-to-wet season seam — daytime highs typically 83-88°F (28-31°C), high humidity, and a real possibility of a brief, sharp afternoon thunderstorm on any of the three days even after a clear morning." },
     { label: "Cashless venue", value: "The circuit runs fully cashless — every on-site purchase is card or mobile payment, with no cash fallback anywhere on the grounds." },
     { label: "Emergencies", value: "US nationwide emergency number: 911. Nearest major hospital to the circuit: HCA Florida Aventura Hospital, 20900 Biscayne Blvd, Aventura, FL 33180 — 24-hour emergency department, Level II trauma center." },
   ],
   "italian-grand-prix": [
-    { label: "Sprint weekend", value: "2027 is Monza's first Sprint weekend since 2021, and the first of a new three-year deal running through 2029: Friday is Practice 1 + Sprint Qualifying, Saturday is the Sprint Race + Grand Prix Qualifying, Sunday is the Italian Grand Prix. Exact session clock times haven't been published yet — check formula1.com closer to race week." },
+    { label: "Sprint weekend", value: "2027 is Monza's first Sprint weekend since 2021, and the first of a new three-year deal running through 2029: Friday is Practice 1 (12:30pm local) + Sprint Qualifying (4:30pm local), Saturday is the Sprint Race (12:00pm local) + Grand Prix Qualifying (4:00pm local), Sunday is the Italian Grand Prix (3:00pm local)." },
     { label: "Gate times", value: "Not yet published for 2027 — in recent years gates have opened around 07:30 on Friday and 07:00 on Saturday and Sunday. Confirm exact times via monzanet.it closer to race week." },
     { label: "Weather", value: "Early September at Monza is late-summer Italian weather — average highs in the mid-20s°C (75-82°F), with some years spiking into the low 30s. Rain is genuinely unlikely: Milan averages only about 5 wet days across the whole month. Sun protection matters more than rain gear." },
     { label: "Tourism Infoline", value: "Monza Infopoint (Piazza Carducci): +39 039 323222 — city and event visitor information, not emergency dispatch." },
@@ -332,10 +328,11 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // secondary). Added retroactively 29 Sep 2026 — this entry was never
   // added during the japanese-grand-prix-2027 -> japanese-grand-prix slug
   // correction (22 Sep 2026), matching the same gap found in
-  // PACK_PRICING_CONFIG. Session clock times not yet published as of build
-  // date, stated honestly per skill §2a-3.
+  // PACK_PRICING_CONFIG. Session clock times confirmed 11 Dec 2026 directly
+  // from formula1.com/en/racing/2027/japan's Schedule table (Track time
+  // toggle).
   "japanese-grand-prix": [
-    { label: "Sprint weekend", value: "2027 is Suzuka's first-ever Sprint format: Friday is Practice 1 + Sprint Qualifying, Saturday is the Sprint Race + Grand Prix Qualifying, Sunday is the Japanese Grand Prix. Exact session clock times haven't been published yet — check formula1.com closer to race week." },
+    { label: "Sprint weekend", value: "2027 is Suzuka's first-ever Sprint format: Friday is Practice 1 (11:30am local) + Sprint Qualifying (3:30pm local), Saturday is the Sprint Race (11:00am local) + Grand Prix Qualifying (3:00pm local), Sunday is the Japanese Grand Prix (3:00pm local)." },
     { label: "Getting there", value: "Chubu Centrair (NGO) is the closest major airport, roughly 40km from the circuit. Narita (NRT) plus a Shinkansen connection is the practical alternative for most international routings." },
     { label: "Gate times", value: "Not yet published for 2027 — confirm exact times via the official Suzuka Circuit site (suzukacircuit.jp) or formula1.com closer to race week." },
     { label: "Weather", value: "Early April at Suzuka is Japan's spring — mild, changeable, with rain a real possibility across the weekend. Bring a light rain layer regardless of the forecast." },
@@ -346,10 +343,10 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // retroactively 29 Sep 2026 — this entry was never actually added during
   // the 23 Sep 2026 build session despite the build-status memory claiming
   // it was (see project_chinese_gp_2027_build_status memory correction).
-  // Exact session/gate times still TBC on official F1 channels as of build
-  // date, stated honestly per skill §2a-3.
+  // Session clock times confirmed 11 Dec 2026 directly from
+  // formula1.com/en/racing/2027/china's Schedule table (Track time toggle).
   "chinese-grand-prix": [
-    { label: "Regular weekend", value: "2027 is a standard (non-Sprint) format: Friday Practice 1 and 2, Saturday Practice 3 and Qualifying, Sunday the Chinese Grand Prix. Exact session clock times haven't been published yet — check formula1.com closer to race week." },
+    { label: "Regular weekend", value: "2027 is a standard (non-Sprint) format: Friday Practice 1 (1:30pm local) and Practice 2 (5:00pm local), Saturday Practice 3 (12:30pm local) and Qualifying (4:00pm local), Sunday the Chinese Grand Prix (3:00pm local)." },
     { label: "Getting there", value: "Shanghai Hongqiao (SHA) is closer to Jiading district and the circuit; Shanghai Pudong (PVG) handles most long-haul international arrivals. See the Getting There spoke for the full routing comparison." },
     { label: "Weather", value: "Mid-April in Shanghai is mild spring weather — variable, with rain a real possibility across the weekend. Bring a light rain layer regardless of the forecast." },
     { label: "Emergencies", value: "China-wide emergency numbers: 110 (police), 120 (ambulance), 119 (fire). English-speaking operator support is not guaranteed — having your hotel call on your behalf is more reliable." },

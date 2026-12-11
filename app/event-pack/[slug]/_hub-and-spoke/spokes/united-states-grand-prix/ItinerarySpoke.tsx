@@ -4,6 +4,10 @@ import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
 
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/united-states's Schedule table (Track
+// time toggle): Practice 1 12:30pm, Practice 2 4:00pm (Fri); Practice 3
+// 12:30pm, Qualifying 4:00pm (Sat); Race 3:00pm (Sun).
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -56,9 +60,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Thursday — Optional Grand PrixView Thursday" summary="F1 Academy track action and early Fan Zone access — a separate ticket from the main weekend (2026 pricing started from $20; 2027 not yet released)" />
-          <DayCard day="Friday — Practice" summary="Circuit sessions in the afternoon, a Super Stage headline set in the evening (2027 line-up not yet announced)" />
-          <DayCard day="Saturday — Qualifying" summary="Qualifying session, then the weekend's biggest concert night at the Super Stage" />
-          <DayCard day="Sunday — Race" summary="Arrival timing by grandstand, the race itself, a closing set after the chequered flag" />
+          <DayCard day="Friday — Practice (12:30pm & 4:00pm)" summary="Circuit sessions in the afternoon, a Super Stage headline set in the evening (2027 line-up not yet announced)" />
+          <DayCard day="Saturday — Qualifying (4:00pm)" summary="Practice at 12:30pm, Qualifying at 4:00pm, then the weekend's biggest concert night at the Super Stage" />
+          <DayCard day="Sunday — Race (3:00pm)" summary="Arrival timing by grandstand, the race itself, a closing set after the chequered flag" />
           <DayCard day="Optional extra day" summary="Texas Hill Country/Fredericksburg or San Antonio — either works well as a bookend day before or after the core weekend" />
         </div>
       )}
@@ -79,28 +83,28 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice day"
+            day="Friday — Practice 1 (12:30pm) & Practice 2 (4:00pm)"
             rows={[
               { time: "Morning", location: "Franklin Barbecue", activity: "If the line matters to you, this is the day to do it — Friday's queue is typically shorter than the weekend rush that follows." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Practice sessions (FP1 and FP2) — the lowest-pressure viewing of the weekend, worth using to test your seat's sightlines." },
+              { time: "12:30pm & 4:00pm", location: "Your booked grandstand", activity: "Practice sessions (FP1 and FP2) — the lowest-pressure viewing of the weekend, worth using to test your seat's sightlines." },
               { time: "Evening", location: "Germania Insurance Super Stage", activity: "Friday's headline act hadn't been announced as of this writing — check circuitoftheamericas.com closer to race week. Included on every ticket tier, GA included." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Qualifying day"
+            day="Saturday — Practice 3 (12:30pm) & Qualifying (4:00pm)"
             rows={[
               { time: "Morning", location: "Lady Bird Lake or Zilker Park", activity: "A daytime outdoor activity before the afternoon session — kayaking on the lake, or a swim at Barton Springs Pool." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Qualifying — shorter than the race, and it sets Sunday's grid." },
+              { time: "4:00pm — Qualifying", location: "Your booked grandstand", activity: "Qualifying — shorter than the race, and it sets Sunday's grid." },
               { time: "Evening", location: "Germania Insurance Super Stage", activity: "Saturday's headline act hadn't been announced as of this writing — historically the single biggest concert draw of the weekend. Plan your exit route in advance regardless of who's playing." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (3:00pm)"
             rows={[
               { time: "Several hours before gates", location: "Your booked grandstand or GA zone", activity: "Race day carries the heaviest traffic and shuttle demand of the weekend — arrive well ahead of the session, not just before it." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "The race itself." },
+              { time: "3:00pm — Race", location: "Your booked grandstand", activity: "The race itself." },
               { time: "After the chequered flag", location: "Germania Insurance Super Stage", activity: "Sunday's closing act hadn't been announced as of this writing. Expect the heaviest post-event traffic of the whole trip regardless — build real slack into any same-day flight, and consider the 30-min-early or 45-min-late exit tactic from the Getting There guide." },
             ]}
           />

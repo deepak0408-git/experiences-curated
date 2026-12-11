@@ -6,6 +6,10 @@ import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
 const SPOKE_ID = "itinerary";
 
+// Official 2027 session local (track/Pacific) times confirmed 11 Dec 2026
+// directly from formula1.com/en/racing/2027/las-vegas's Schedule table
+// (Track time toggle): Practice 1 4:30pm, Practice 2 8:00pm (Thu); Practice
+// 3 4:30pm, Qualifying 8:00pm (Fri); Race 10:00pm (Sat).
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -74,15 +78,15 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Wednesday 17 Nov — optional arrival day" summary="No sessions run yet, and the Strip hasn't started closing — the one genuinely free day of the trip. This is the day for sightseeing and a day trip, not Thursday or Friday, since both of those already run into a night session with real road closures beforehand." />
-          <DayCard day="Thursday 18 Nov" summary="Practice 1 and Practice 2 (exact 2027 times not yet published — 2026 ran 4:30-5:30pm and 8:00-9:00pm PT). Soft Strip closures typically begin mid-afternoon, full closures by early evening. Lightest session-day crowds of the weekend — good for the free Boulevard fan activations and merchandise before Saturday's rush, but the afternoon is genuinely tight once you factor in closures." />
-          <DayCard day="Friday 19 Nov" summary="Practice 3 and Qualifying (exact 2027 times not yet published — 2026 ran 4:30-5:30pm and 8:00-9:00pm PT). Qualifying is genuinely competitive — real intensity for roughly a quarter of race day's ticket price." />
-          <DayCard day="Saturday 20 Nov" summary="Race (exact 2027 start time not yet published — 2026 started 8:00pm PT). Road closures begin earliest and hit hardest this day — treat the whole afternoon as arrival time, not just the hour before the session." />
+          <DayCard day="Thursday 18 Nov" summary="Practice 1 (4:30pm) and Practice 2 (8:00pm). Soft Strip closures typically begin mid-afternoon, full closures by early evening. Lightest session-day crowds of the weekend — good for the free Boulevard fan activations and merchandise before Saturday's rush, but the afternoon is genuinely tight once you factor in closures." />
+          <DayCard day="Friday 19 Nov" summary="Practice 3 (4:30pm) and Qualifying (8:00pm). Qualifying is genuinely competitive — real intensity for roughly a quarter of race day's ticket price." />
+          <DayCard day="Saturday 20 Nov" summary="Race (10:00pm). Road closures begin earliest and hit hardest this day — treat the whole afternoon as arrival time, not just the hour before the session." />
         </div>
       )}
 
       {isUnlocked && (
         <>
-          <p className="text-xs text-[#6A6A6A] mb-8">All times Pacific. Specific times shown below are the 2026 schedule, as a reference point — exact 2027 session times hadn&apos;t been published as of this writing.</p>
+          <p className="text-xs text-[#6A6A6A] mb-8">All times Pacific, confirmed on formula1.com's official 2027 schedule.</p>
 
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The circuit&apos;s own landmarks</p>
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
@@ -105,30 +109,30 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
             />
 
             <ItineraryTable
-              day="Thursday 18 Nov — Practice day"
+              day="Thursday 18 Nov — Practice 1 (4:30pm) & Practice 2 (8:00pm)"
               rows={[
                 { time: "Early morning", location: "Red Rock Canyon", activity: <>The shorter of the two day trips — less than 30 minutes from the Strip. Do the 13-mile Scenic Drive (book the Recreation.gov timed-entry slot ahead if visiting between 8am-5pm) and be back on the Strip by early afternoon, well clear of the soft closures. Full guide: {expLink(redRock, "Red Rock Canyon")}.</> },
                 { time: "Early afternoon", location: "The Strip", activity: "Buy official F1 merchandise and catch the free Boulevard Fan Experience before soft closures begin — today has the lightest session-day crowds of the weekend." },
-                { time: "Afternoon", location: "Your booked zone", activity: "Practice 1 (exact 2027 time not yet published — 2026 ran 4:30-5:30pm PT)." },
-                { time: "Evening", location: "Your booked zone", activity: "Practice 2 (exact 2027 time not yet published — 2026 ran 8:00-9:00pm PT)." },
+                { time: "4:30pm — Practice 1", location: "Your booked zone", activity: "First practice session of the weekend." },
+                { time: "8:00pm — Practice 2", location: "Your booked zone", activity: "Second practice session of the day." },
               ]}
             />
 
             <ItineraryTable
-              day="Friday 19 Nov — Qualifying day"
+              day="Friday 19 Nov — Practice 3 (4:30pm) & Qualifying (8:00pm)"
               rows={[
-                { time: "Afternoon", location: "Your booked zone", activity: "Practice 3 (exact 2027 time not yet published — 2026 ran 4:30-5:30pm PT)." },
-                { time: "Gap before Qualifying", location: "Near your booked zone", activity: "In 2026 there was a roughly 2.5-hour gap before Qualifying — enough time to rest or grab a quick meal near your zone; confirm the 2027 gap once published." },
-                { time: "Evening", location: "Your booked zone", activity: "Qualifying (exact 2027 time not yet published — 2026 ran 8:00-9:00pm PT) — genuine competitive intensity under the same night lights as the race, for roughly a quarter of race day's ticket price." },
+                { time: "4:30pm — Practice 3", location: "Your booked zone", activity: "Final practice session before qualifying." },
+                { time: "Gap before Qualifying", location: "Near your booked zone", activity: "A roughly 3.5-hour gap before Qualifying — enough time to rest or grab a quick meal near your zone." },
+                { time: "8:00pm — Qualifying", location: "Your booked zone", activity: "Genuine competitive intensity under the same night lights as the race, for roughly a quarter of race day's ticket price." },
               ]}
             />
 
             <ItineraryTable
-              day="Saturday 20 Nov — Race day"
+              day="Saturday 20 Nov — Race day (10:00pm)"
               rows={[
                 { time: "Mid-afternoon", location: "En route to your zone", activity: "Soft closures typically begin mid-afternoon — head to your zone rather than planning anything else for the afternoon." },
                 { time: "Before the race", location: "Sphere Exosphere / Strip", activity: <>The Sphere&apos;s Exosphere display runs roughly dusk to midnight nightly — visible from most East Harmon/Koval/T-Mobile zone approaches on the walk in. Full guide: {expLink(stripAtNight, "The Strip at Night")}.</> },
-                { time: "Evening", location: "Your booked zone", activity: "The Race (exact 2027 start time not yet published — 2026 started 8:00pm PT)." },
+                { time: "10:00pm — Race", location: "Your booked zone", activity: "The Grand Prix itself." },
                 { time: "After the chequered flag", location: "Circa Resort & Casino, downtown", activity: <>If you want to keep the night going without another circuit ticket, Circa&apos;s free Stadium Swim watch-party infrastructure and sportsbook scene are built for exactly this. Full guide: {expLink(sportsbook, "Watching from a Sportsbook")}.</> },
               ]}
             />

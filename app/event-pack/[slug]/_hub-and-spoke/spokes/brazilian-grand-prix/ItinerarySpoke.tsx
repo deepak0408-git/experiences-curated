@@ -7,10 +7,16 @@ const SPOKE_ID = "itinerary";
 // 2026 ran a standard 3-day FP1/FP2/FP3/Quali/Race format (no Sprint at
 // Interlagos that season). 2027 brings Sprint back to Interlagos, confirmed
 // against F1's official 2027 calendar announcement (16 Sep 2026) —
-// rollover-event-into-next-year skill §3/§4a, 24 Nov 2026. Exact 2027
-// session times not yet published; standard Sprint-weekend structure is
-// Friday FP1 + Sprint Qualifying, Saturday Sprint + Qualifying, Sunday
-// Race. Bookended with a Thursday arrival day (GRU landing + one in-city
+// rollover-event-into-next-year skill §3/§4a, 24 Nov 2026. Standard
+// Sprint-weekend structure is Friday FP1 + Sprint Qualifying, Saturday
+// Sprint + Qualifying, Sunday Race.
+//
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/brazil's Schedule table (Track time
+// toggle): Practice 1 11:30am, Sprint Qualifying 3:30pm (Fri); Sprint
+// 11:00am, Qualifying 3:00pm (Sat); Race 2:00pm (Sun).
+//
+// Bookended with a Thursday arrival day (GRU landing + one in-city
 // half-day stop) and a Monday day trip (São Roque / Santos & Guarujá /
 // Campos do Jordão, all sourced from DayTripsSpoke) so the full itinerary
 // runs Thu-Mon, not just the 3 core session days. Friday and Saturday
@@ -55,10 +61,10 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           mini-pack). */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Interlagos returns to the Sprint calendar for 2027 after running a standard weekend in 2026 — confirmed
-        against F1's official 2027 calendar. Expect Friday Practice 1 and Sprint Qualifying, Saturday the Sprint
-        race and full Qualifying, Sunday the Grand Prix itself. A Thursday arrival day and a Monday day trip round
-        the full trip out to five days, Thursday through Monday, with Tuesday left as a genuine travel day home.
-        Exact 2027 session times hadn't been published as of this writing.
+        against F1's official 2027 calendar. Friday brings Practice 1 (11:30am local) and Sprint Qualifying
+        (3:30pm local), Saturday the Sprint (11:00am local) and full Qualifying (3:00pm local), Sunday the Grand
+        Prix itself at 2:00pm local. A Thursday arrival day and a Monday day trip round the full trip out to five
+        days, Thursday through Monday, with Tuesday left as a genuine travel day home.
       </p>
 
       {!isUnlocked && (
@@ -74,9 +80,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Thursday — Arrival & first orientation" summary="Settle in, then Ibirapuera Park or Beco do Batman in the afternoon before an early night ahead of Friday's sessions" />
-          <DayCard day="Friday — Practice & Sprint Qualifying" summary="Practice 1 then Sprint Qualifying (exact 2027 times not yet published), then an evening walk down Avenida Paulista before dinner in Liberdade's Japantown streets" />
-          <DayCard day="Saturday — Sprint, Qualifying & a real São Paulo night out" summary="The Sprint race then Qualifying sets Sunday's grid, then Figueira Rubaiyat or Maní for dinner, followed by live samba at Bar Brahma" />
-          <DayCard day="Sunday — Race day" summary="Gates well before the race, the Grand Prix itself, then Vila Madalena for a night out" />
+          <DayCard day="Friday — Practice (11:30am) & Sprint Qualifying (3:30pm)" summary="Practice 1 then Sprint Qualifying, then an evening walk down Avenida Paulista before dinner in Liberdade's Japantown streets" />
+          <DayCard day="Saturday — Sprint (11:00am), Qualifying (3:00pm) & a real São Paulo night out" summary="The Sprint race then Qualifying sets Sunday's grid, then Figueira Rubaiyat or Maní for dinner, followed by live samba at Bar Brahma" />
+          <DayCard day="Sunday — Race day (2:00pm)" summary="Gates well before the race, the Grand Prix itself, then Vila Madalena for a night out" />
           <DayCard day="Monday — one real day trip" summary="São Roque, Santos & Guarujá, or Campos do Jordão — pick one, don't try to pair it with a session day" />
         </div>
       )}
@@ -97,30 +103,30 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice & Sprint Qualifying"
+            day="Friday — Practice (11:30am) & Sprint Qualifying (3:30pm)"
             rows={[
               { time: "Morning", location: "Metrô Line 9 to Autódromo", activity: "Buy your Bilhete Único at a quiet station the day before if you haven't already — race-morning ticket queues at Autódromo build fast." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Practice 1 — the only practice session before Sprint Qualifying under the 2027 Sprint format, worth using to test your seat's sightlines. Exact 2027 session times not yet published." },
-              { time: "Afternoon/Evening", location: "Your booked grandstand", activity: "Sprint Qualifying — sets Saturday's Sprint grid. Exact 2027 session times not yet published." },
+              { time: "11:30am — Practice 1", location: "Your booked grandstand", activity: "The only practice session before Sprint Qualifying under the 2027 Sprint format, worth using to test your seat's sightlines." },
+              { time: "3:30pm — Sprint Qualifying", location: "Your booked grandstand", activity: "Sets Saturday's Sprint grid." },
               { time: "Evening", location: "Avenida Paulista, then Liberdade", activity: "Walk the avenue and MASP's exterior once the day's sessions wrap — the car-free closure and museum's own opening hours are both weekend/daytime-only, so this is the street and its architecture, not the pedestrian shutdown. Finish with dinner in Liberdade's Japantown streets — real neighborhood ramen shops, open evenings regardless of the weekend market." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Sprint & Qualifying"
+            day="Saturday — Sprint (11:00am) & Qualifying (3:00pm)"
             rows={[
-              { time: "Afternoon", location: "Your booked grandstand", activity: "The Sprint race — a shorter, standalone race with its own points, run separately from Sunday's Grand Prix. Exact 2027 session times not yet published." },
-              { time: "Afternoon/Evening", location: "Your booked grandstand", activity: "Qualifying — this is what sets Sunday's Grand Prix grid, not Friday's Sprint Qualifying. Exact 2027 session times not yet published." },
+              { time: "11:00am — Sprint", location: "Your booked grandstand", activity: "The Sprint race — a shorter, standalone race with its own points, run separately from Sunday's Grand Prix." },
+              { time: "3:00pm — Qualifying", location: "Your booked grandstand", activity: "This is what sets Sunday's Grand Prix grid, not Friday's Sprint Qualifying." },
               { time: "Evening — dinner", location: "Figueira Rubaiyat or Maní", activity: "Book whichever splurge dinner you haven't already reserved — both fill up on weekend evenings, so this is the night to use the reservation you made weeks ahead." },
               { time: "Evening — after dinner", location: "Bar Brahma, downtown", activity: "Live samba downtown rather than just heading back to the hotel — a real, different night-out option to Sunday's Vila Madalena wander, and a better fit for a night that already started with a formal dinner." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (2:00pm)"
             rows={[
               { time: "Several hours before gates close", location: "Interlagos gates", activity: "Gates typically open around 08:00 in recent editions (2027 confirmation pending) — arrive close to opening if your grandstand or sightline matters to you, since there's no re-entry once you're in and security lines build fast." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Lights out — the Grand Prix itself. Interlagos' bowl-shaped layout puts fans in stands like A and M genuinely close to the on-track action. Exact 2027 start time not yet published." },
+              { time: "2:00pm — Race", location: "Your booked grandstand", activity: "Lights out — the Grand Prix itself. Interlagos' bowl-shaped layout puts fans in stands like A and M genuinely close to the on-track action." },
               { time: "Evening", location: "Vila Madalena", activity: "Bar-to-bar wandering to close out the trip — Mercearia São Pedro gets packed early on a night like this, so head over sooner rather than later." },
             ]}
           />

@@ -4,6 +4,12 @@ import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
 
+// Official 2027 session local (track) times confirmed 11 Dec 2026 directly
+// from formula1.com/en/racing/2027/mexico's Schedule table (Track time
+// toggle): Practice 1 11:30am, Practice 2 starting ~3:00pm (Fri); Practice
+// 3 11:30am, Qualifying 3:00pm (Sat); Race 2:00pm (Sun) — these differ by
+// about an hour from the 2026 times previously cited inline below; replace
+// those references with the confirmed 2027 figures.
 export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string }) {
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
@@ -58,9 +64,9 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Thursday — Teotihuacán day trip" summary="An early start to beat the heat and crowds, back in the city by evening with time to spare" />
-          <DayCard day="Friday — Practice, Zócalo & historic center" summary="Circuit sessions, then the Zócalo/Cathedral/Templo Mayor loop in the afternoon or evening" />
-          <DayCard day="Saturday — Practice, qualifying & possible parade overlap" summary="Practice 3, qualifying, plus catching part of the Día de Muertos parade if the current year's dates overlap — check before you plan this day" />
-          <DayCard day="Sunday — Race day" summary="Arrival timing by grandstand, the race itself, the Foro Sol podium ceremony" />
+          <DayCard day="Friday — Practice (11:30am & 3:00pm), Zócalo & historic center" summary="Circuit sessions, then the Zócalo/Cathedral/Templo Mayor loop in the afternoon or evening" />
+          <DayCard day="Saturday — Practice (11:30am), Qualifying (3:00pm) & possible parade overlap" summary="Practice 3, qualifying, plus catching part of the Día de Muertos parade if the current year's dates overlap — check before you plan this day" />
+          <DayCard day="Sunday — Race day (2:00pm)" summary="Arrival timing by grandstand, the race itself, the Foro Sol podium ceremony" />
           <DayCard day="Monday (optional) — More of the city" summary="If your trip extends a day further, Chapultepec, the Frida Kahlo Museum, or Xochimilco round out the sightseeing without competing with track sessions" />
         </div>
       )}
@@ -81,28 +87,28 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           />
 
           <ItineraryTable
-            day="Friday — Practice day"
+            day="Friday — Practice 1 (11:30am) & Practice 2 (3:00pm)"
             rows={[
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Practice 1 — the lowest-pressure viewing of the weekend, worth using to test your seat's sightlines before qualifying and race day. Exact 2027 session times not yet published; in 2026 this ran 12:30–1:30 PM." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Practice 2 — the second and final practice session of the weekend. Exact 2027 session times not yet published; in 2026 this ran 4:00–5:00 PM." },
+              { time: "11:30am — Practice 1", location: "Your booked grandstand", activity: "The lowest-pressure viewing of the weekend, worth using to test your seat's sightlines before qualifying and race day." },
+              { time: "3:00pm — Practice 2", location: "Your booked grandstand", activity: "The second and final practice session of the weekend." },
               { time: "Evening", location: "The Zócalo, Metropolitan Cathedral & Templo Mayor", activity: "A genuinely walkable half-day loop through the historic center — the cathedral is free, Templo Mayor's museum takes 60-90 minutes." },
             ]}
           />
 
           <ItineraryTable
-            day="Saturday — Practice, qualifying & possible parade overlap"
+            day="Saturday — Practice 3 (11:30am) & Qualifying (3:00pm)"
             rows={[
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Practice 3 — the final tuning session before qualifying. Exact 2027 session times not yet published; in 2026 this ran 11:30 AM–12:30 PM." },
-              { time: "Afternoon/Evening", location: "Your booked grandstand", activity: "Qualifying — sets Sunday's starting grid. Exact 2027 session times not yet published; in 2026 this ran 3:00–4:00 PM." },
+              { time: "11:30am — Practice 3", location: "Your booked grandstand", activity: "The final tuning session before qualifying." },
+              { time: "3:00pm — Qualifying", location: "Your booked grandstand", activity: "Sets Sunday's starting grid." },
               { time: "Evening (if dates overlap)", location: "Along the parade route (Chapultepec to the Zócalo)", activity: "If the confirmed Día de Muertos Grand Parade date falls on this Saturday, head over after qualifying to catch part of it — the stretch between the Angel of Independence and Alameda Central is repeatedly named as where the atmosphere peaks. Confirm the current year's route and date first." },
             ]}
           />
 
           <ItineraryTable
-            day="Sunday — Race day"
+            day="Sunday — Race day (2:00pm)"
             rows={[
               { time: "Several hours before gates", location: "Your booked grandstand or GA zone", activity: "Race day carries the heaviest Metro and foot traffic of the weekend, and several Metro stations close specifically on race day — head to Velódromo if your usual station is affected." },
-              { time: "Afternoon", location: "Your booked grandstand", activity: "Lights out — the Grand Prix itself (exact 2027 start time not yet published; 2026 started at 2:00 PM). Foro Sol grandstands specifically get the podium ceremony at ground level after the checkered flag." },
+              { time: "2:00pm — Race", location: "Your booked grandstand", activity: "Lights out — the Grand Prix itself. Foro Sol grandstands specifically get the podium ceremony at ground level after the checkered flag." },
               { time: "After the race", location: "Foro Sol / around the circuit", activity: "If you're in or near Foro Sol, stay for the podium ceremony — fans remain in their seats as the celebration happens right there, a genuine Mexico City signature no other race replicates." },
             ]}
           />

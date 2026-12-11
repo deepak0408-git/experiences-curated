@@ -49,9 +49,10 @@ export default async function WeatherSpoke({ eventSlug }: { eventSlug: string })
           anything approaching summer conditions. Nights cool significantly once the sun goes down, with typical
           lows in the high teens Celsius — the circuit itself has recorded genuinely cold nights that beat nearby
           airport readings, with one March reading at the circuit coming in at 12.9°C. With Bahrain running as a
-          Sprint weekend, that&apos;s a Friday evening qualifying session, a Saturday morning Sprint, and a Sunday
-          race that could run into cooler evening hours depending on the final published start time — pack for a
-          genuinely wide temperature range across a single day, not one "Bahrain is hot" assumption.
+          Sprint weekend, that&apos;s a Saturday afternoon Sprint (3:00pm local) followed by Qualifying that same
+          evening (7:00pm local), and a Sunday race starting at 6:00pm local that will run well into the cooler
+          evening hours — pack for a genuinely wide temperature range across a single day, not one "Bahrain is
+          hot" assumption.
         </p>
       </div>
 
