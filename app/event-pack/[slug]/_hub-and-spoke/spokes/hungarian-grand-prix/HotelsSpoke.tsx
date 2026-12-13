@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isRealAffiliateLink } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isRealAffiliateLink, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -27,8 +28,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const gresham = linkedExperiences.find((e) => e.slug.includes("four-seasons-gresham-palace-"));
   const godollo = linkedExperiences.find((e) => e.slug.includes("godollo-near-circuit-stay-"));
@@ -43,14 +48,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Hungarian Grand Prix"
       status="teaser"
       h1="Budapest for the range, Gödöllő for the shorter commute"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="Every real option above is free. The pack adds direct booking links for every real pick — 5 Pest hotels, the Four Seasons, and the Gödöllő near-circuit stay — plus our direct verdict on which Pest district actually suits your race weekend, our honest read on whether Gödöllő is worth the trade for a shorter commute, and the booking window before the covered grandstand crowd locks up Budapest's best-located hotel stock."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks, direct booking links for every pick — 5 Pest hotels, the Four Seasons, and the Gödöllő near-circuit stay — and our direct verdict on which Pest district actually suits your race weekend."
     >
+      {/* Free teaser — the two-base decision framed, no hotel cards, no
+          booking links. Everything else in this spoke is gated behind
+          isUnlocked (full pack or the Where to Stay Guide mini-pack) —
+          whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Where to stay for the Hungarian Grand Prix is a genuinely simple choice compared to most F1 weekends:
         Budapest, a real capital city 25 minutes from the circuit by metro and suburban rail, or Gödöllő, a small
@@ -58,42 +69,60 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         wider hotel and dining range, and a city worth the evening commute back to.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Budapest — the city base most fans actually use</p>
-      {stayingInPest && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={stayingInPest} isPro={isPro} hideProCtas />
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Budapest:</span>{" "}the city base most fans actually use — a far wider hotel and dining range
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Gödöllő:</span>{" "}10km from the circuit, a shorter commute
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Camping:</span>{" "}the fourth option, right behind the final corner
+          </p>
         </div>
       )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Four Seasons Gresham Palace — the Danube-front splurge</p>
-      {gresham && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={gresham} isPro={isPro} hideProCtas />
-        </div>
-      )}
+      {isUnlocked && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Budapest — the city base most fans actually use</p>
+          {stayingInPest && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={stayingInPest} isPro={isPro} hideProCtas />
+            </div>
+          )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Gödöllő — 10km from the circuit, a shorter commute</p>
-      {godollo && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={godollo} isPro={isPro} hideProCtas />
-        </div>
-      )}
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Four Seasons Gresham Palace — the Danube-front splurge</p>
+          {gresham && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={gresham} isPro={isPro} hideProCtas />
+            </div>
+          )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Camping — the fourth option, right behind the final corner</p>
-      {camping && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={camping} isPro={isPro} hideProCtas />
-        </div>
-      )}
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Gödöllő — 10km from the circuit, a shorter commute</p>
+          {godollo && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={godollo} isPro={isPro} hideProCtas />
+            </div>
+          )}
 
-      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early</p>
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          Race weekend is one of Budapest&apos;s higher-demand hotel periods of the year — hotels near an M2 metro
-          stop in particular come under real pressure well ahead of the date, since that single transit filter
-          does more for your race-day mornings than almost any other accommodation decision.
-        </p>
-      </div>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Camping — the fourth option, right behind the final corner</p>
+          {camping && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={camping} isPro={isPro} hideProCtas />
+            </div>
+          )}
+
+          <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early</p>
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              Race weekend is one of Budapest&apos;s higher-demand hotel periods of the year — hotels near an M2 metro
+              stop in particular come under real pressure well ahead of the date, since that single transit filter
+              does more for your race-day mornings than almost any other accommodation decision.
+            </p>
+          </div>
+        </>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

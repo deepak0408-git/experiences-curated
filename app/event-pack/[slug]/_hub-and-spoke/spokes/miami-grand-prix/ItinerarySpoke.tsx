@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
@@ -23,8 +24,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
 
   return (
     <SpokeShell
@@ -34,30 +39,56 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Miami Grand Prix"
       status="teaser"
       h1="A standard 3-day weekend, with a parallel entertainment schedule running the whole time"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The weekend shape above is free. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's departure — real sequencing between circuit sessions, the Everglades, and the city's neighborhoods and dining scene, not a generic race-weekend template."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the full hour-by-hour itinerary from Thursday's arrival to Monday's departure — real sequencing between circuit sessions, the Everglades, and the city's neighborhoods and dining scene."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        Miami runs a standard 3-day Grand Prix weekend structure: Friday brings two practice sessions (1:30pm and
-        5:00pm local), Saturday adds a third practice session plus qualifying (12:30pm and 4:00pm local), and
-        Sunday&apos;s race starts at 4:00pm local.
-      </p>
-
-      <div className="flex flex-col gap-2 mb-8">
-        <DayCard day="Thursday — Arrival & orientation" summary="Settle into your base, confirm your gate/campus assignment for the weekend, and consider an evening at Fan Fest if it's already running" />
-        <DayCard day="Friday — FP1 (1:30pm) & FP2 (5:00pm)" summary="Two practice sessions. The lighter track day of the weekend — a good day for Little Havana or Wynwood if you want city time between sessions rather than after them" />
-        <DayCard day="Saturday — FP3 (12:30pm) & Qualifying (4:00pm)" summary="Final practice plus qualifying, which sets Sunday's grid — genuinely worth prioritizing if who starts where matters to you" />
-        <DayCard day="Sunday — Race day (4:00pm)" summary="Arrive well before lights-out — the grid formation and pre-race ceremony are part of the real experience, not just filler before the start" />
-      </div>
+      {/* Free teaser — the weekend's basic 4-day shape only (day names, no
+          specific activities/times). Everything with real planning value
+          (the rhythm essay, session times, day-by-day summaries,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — see
+          add-mini-guides-to-existing-event-pack skill §3. */}
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">Miami runs a standard 3-day weekend, with a parallel entertainment schedule running the whole time.</p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Thursday:</span>{" "}Arrival &amp; Orientation
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Final Practice &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Race Day
+          </p>
+        </div>
+      )}
 
       {isUnlocked && (
-        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4">
+        <div className="mt-2">
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
+            Miami runs a standard 3-day Grand Prix weekend structure: Friday brings two practice sessions (1:30pm and
+            5:00pm local), Saturday adds a third practice session plus qualifying (12:30pm and 4:00pm local), and
+            Sunday&apos;s race starts at 4:00pm local.
+          </p>
+
+          <div className="flex flex-col gap-2 mb-8">
+            <DayCard day="Thursday — Arrival & orientation" summary="Settle into your base, confirm your gate/campus assignment for the weekend, and consider an evening at Fan Fest if it's already running" />
+            <DayCard day="Friday — FP1 (1:30pm) & FP2 (5:00pm)" summary="Two practice sessions. The lighter track day of the weekend — a good day for Little Havana or Wynwood if you want city time between sessions rather than after them" />
+            <DayCard day="Saturday — FP3 (12:30pm) & Qualifying (4:00pm)" summary="Final practice plus qualifying, which sets Sunday's grid — genuinely worth prioritizing if who starts where matters to you" />
+            <DayCard day="Sunday — Race day (4:00pm)" summary="Arrive well before lights-out — the grid formation and pre-race ceremony are part of the real experience, not just filler before the start" />
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4 pt-10 border-t border-[#2A2A2A]">
             The full itinerary, day by day
           </p>
 

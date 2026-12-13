@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -28,8 +29,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
   const fanVillage = linkedExperiences.find((e) => e.slug.includes("fan-village-post-race-concerts-bahrain-gp-"));
 
   return (
@@ -40,34 +45,63 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Bahrain Grand Prix"
       status="teaser"
       h1="A sample Sprint weekend, day by day"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The basic weekend shape is free above. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's departure — real sequencing between circuit sessions, day trips, and dining, not just which day is busiest."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the full hour-by-hour itinerary for all five days — exact session times, real day-trip sequencing, and the transit move to make next, so you're never guessing what to do between sessions."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        Bahrain&apos;s 2027 weekend runs as a Sprint — Friday carries a practice session and Sprint Qualifying,
-        Saturday runs the Sprint race itself plus the main qualifying session, and Sunday is the Grand Prix.
-        That's an extra competitive session versus a standard weekend, which changes how much free time each
-        day actually has. Friday carries Practice 1 at 2:30pm local and Sprint Qualifying at 6:30pm local,
-        Saturday&apos;s Sprint goes off at 3:00pm local with the main Qualifying session at 7:00pm local that
-        same evening, and Sunday&apos;s race starts at 6:00pm local.
-      </p>
-
-      <div className="flex flex-col gap-3 mb-8">
-        <DayCard day="Thursday — Arrival" summary="Land, settle into your base — Manama or the Zallaq circuit resorts — and use the evening for an easy first night, Block 338 or a hotel restaurant." />
-        <DayCard day="Friday — Practice (2:30pm) & Sprint Qualifying (6:30pm)" summary="A day-trip morning (Manama Souq, Bahrain Fort, or Al Fateh Grand Mosque), then track time in the afternoon/evening session." />
-        <DayCard day="Saturday — Sprint (3:00pm) & Qualifying (7:00pm)" summary="The busiest on-track day of the weekend — two real sessions. Less room for a full excursion; keep plans close to the circuit or in Manama." />
-        <DayCard day="Sunday — Race (6:00pm)" summary="Arrival timing by grandstand, the race itself, Fan Village post-race concerts if you're staying for them, then departure planning." />
-        <DayCard day="Monday — Optional" summary="If you've stayed the extra day, a full, unhurried Tree of Life trip or a proper Manama food day before flying home." />
-      </div>
+      {/* Free teaser — the weekend's basic 5-day shape only (day names, no
+          specific activities/times). Everything with real planning value
+          (the rhythm essay, session times, day-by-day summaries,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — same fix as Singapore GP's Itinerary
+          spoke; see add-mini-guides-to-existing-event-pack skill §3. */}
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">Bahrain&apos;s 2027 weekend runs as a Sprint, with an extra competitive session on Saturday.</p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Thursday:</span>{" "}Arrival
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice &amp; Sprint Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Sprint &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Race Day
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Monday:</span>{" "}Optional
+          </p>
+        </div>
+      )}
 
       {isUnlocked && (
-        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4">
+        <div className="mt-2">
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
+            Bahrain&apos;s 2027 weekend runs as a Sprint — Friday carries a practice session and Sprint Qualifying,
+            Saturday runs the Sprint race itself plus the main qualifying session, and Sunday is the Grand Prix.
+            That's an extra competitive session versus a standard weekend, which changes how much free time each
+            day actually has. Friday carries Practice 1 at 2:30pm local and Sprint Qualifying at 6:30pm local,
+            Saturday&apos;s Sprint goes off at 3:00pm local with the main Qualifying session at 7:00pm local that
+            same evening, and Sunday&apos;s race starts at 6:00pm local.
+          </p>
+
+          <div className="flex flex-col gap-3 mb-8">
+            <DayCard day="Thursday — Arrival" summary="Land, settle into your base — Manama or the Zallaq circuit resorts — and use the evening for an easy first night, Block 338 or a hotel restaurant." />
+            <DayCard day="Friday — Practice (2:30pm) & Sprint Qualifying (6:30pm)" summary="A day-trip morning (Manama Souq, Bahrain Fort, or Al Fateh Grand Mosque), then track time in the afternoon/evening session." />
+            <DayCard day="Saturday — Sprint (3:00pm) & Qualifying (7:00pm)" summary="The busiest on-track day of the weekend — two real sessions. Less room for a full excursion; keep plans close to the circuit or in Manama." />
+            <DayCard day="Sunday — Race (6:00pm)" summary="Arrival timing by grandstand, the race itself, Fan Village post-race concerts if you're staying for them, then departure planning." />
+            <DayCard day="Monday — Optional" summary="If you've stayed the extra day, a full, unhurried Tree of Life trip or a proper Manama food day before flying home." />
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4 pt-10 border-t border-[#2A2A2A]">
             The day-by-day plan
           </p>
 

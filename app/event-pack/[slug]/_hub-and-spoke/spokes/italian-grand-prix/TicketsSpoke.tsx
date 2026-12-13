@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import { formatMoneyRange } from "@/app/planner/_lib/mockEvents";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
@@ -66,8 +67,12 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
   const { event, linkedExperiences, tickets } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.tickets;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "tickets_guide" as const, owned: purchasedProductTypes.has("tickets_guide") }
+    : undefined;
 
   const grandstand1 = linkedExperiences.find((e) => e.slug.includes("italian-gp-grandstand-1-centrale-"));
   const grandstand5 = linkedExperiences.find((e) => e.slug.includes("italian-gp-grandstand-5-piscina-"));
@@ -89,14 +94,21 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Italian Grand Prix"
       status="teaser"
-      h1="Six real seats, from a US$280 weekend park pass to Monza's priciest grandstand"
+      h1="Six real seats, from a weekend park pass to Monza's priciest grandstand"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The six real options and what each one shows you are free above. The pack adds our direct verdict on GA vs. grandstand for a first Monza trip, the exact seats within Grandstand 1 worth paying extra for, and which stand to move on first before it sells out — this is Ferrari's home race, and demand here outpaces most of the calendar."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Ticket Guide alone, or the full Event Guide, to unlock the full side-by-side comparison, real 2027 pricing for every tier, where to actually buy, and our direct verdict on GA vs. grandstand for a first Monza trip."
     >
+      {/* Free teaser — stand names + what each shows only, no seating/
+          weather/pricing detail, no buy links, no verdict. Everything else
+          in this spoke is gated behind isUnlocked (full pack or the Ticket
+          Guide mini-pack) — whole-spoke gating per the mini-packs pilot
+          design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Monza sells both structures most F1 fans have experienced somewhere else on the calendar: a General
         Admission (Prato) day pass that gets you into the park to roam between viewing spots, and reserved
@@ -106,115 +118,143 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
         every numbered grandstand at the circuit.
       </p>
 
-      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where to actually buy your ticket</p>
-        <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          Buy directly from monzanet.it, the circuit&apos;s own official ticketing platform, and be ready early —
-          this is Ferrari&apos;s home race, and several stands have historically sold out well ahead of race
-          weekend given the Tifosi turnout. Every F1 ticket ultimately traces back to the promoter, and buying
-          direct means no markup and no risk of a fraudulent listing.
-        </p>
-        <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          If official tickets are sold out, or you want a package with hospitality, hotel, or shuttle bundled in, P1
-          Travel is a genuine authorized F1 ticket partner — named directly on multiple circuits&apos; own official
-          reseller lists, rated 4.7 from over 10,000 reviews on Trustpilot, and in business since 2007.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a
-            href="https://www.monzanet.it/en/tickets/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 rounded-sm bg-[#AAFF00] text-black text-xs font-black hover:bg-[#BBFF33] transition-colors"
-          >
-            Official Monza tickets →
-          </a>
-          <a
-            href="https://www.p1travel.com/en/series/formula-1-2027?organizers=grand-prix-italy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
-          >
-            P1 Travel — Italian GP →
-          </a>
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          {TIER_META.map((t) => (
+            <p key={t.name} className="text-sm text-[#A3A3A3]">
+              <span className="text-white font-bold">{t.name}:</span>{" "}{t.shows}
+            </p>
+          ))}
         </div>
-      </div>
+      )}
 
-      <p className="hidden md:block text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Side by side</p>
-      <p className="md:hidden text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Options compared</p>
-      <div className="hidden md:block overflow-x-auto mb-4">
-        <table className="w-full text-sm border-collapse table-fixed">
-          <thead>
-            <tr className="border-b border-[#2A2A2A]">
-              <th className="w-1/4 text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Tier</th>
-              <th className="w-2/5 text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">What it shows</th>
-              <th className="w-[17.5%] text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Seating</th>
-              <th className="w-[17.5%] text-left py-2 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Weather cover</th>
-            </tr>
-          </thead>
-          <tbody>
-            {TIER_META.map((t) => (
-              <tr key={t.name} className="border-b border-[#2A2A2A] last:border-0">
-                <td className="py-3 pr-4 text-white font-bold align-top">{t.name}</td>
-                <td className="py-3 pr-4 text-[#A3A3A3] align-top">{t.shows}</td>
-                <td className="py-3 pr-4 text-[#A3A3A3] align-top">{t.seating}</td>
-                <td className="py-3 text-[#A3A3A3] align-top">{t.exposure}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="md:hidden flex flex-col gap-3 mb-4">
-        {TIER_META.map((t) => (
-          <div key={t.name} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-            <p className="text-sm font-bold text-white mb-2">{t.name}</p>
-            <div className="flex flex-col gap-1.5">
-              <p className="text-sm text-[#A3A3A3] leading-6">
-                <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">What it shows: </span>
-                {t.shows}
-              </p>
-              <p className="text-sm text-[#A3A3A3] leading-6">
-                <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Seating: </span>
-                {t.seating}
-              </p>
-              <p className="text-sm text-[#A3A3A3] leading-6">
-                <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Weather cover: </span>
-                {t.exposure}
-              </p>
+      {isUnlocked && (
+        <>
+          <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where to actually buy your ticket</p>
+            <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
+              Buy directly from monzanet.it, the circuit&apos;s own official ticketing platform, and be ready early —
+              this is Ferrari&apos;s home race, and several stands have historically sold out well ahead of race
+              weekend given the Tifosi turnout. Every F1 ticket ultimately traces back to the promoter, and buying
+              direct means no markup and no risk of a fraudulent listing.
+            </p>
+            <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
+              If official tickets are sold out, or you want a package with hospitality, hotel, or shuttle bundled in, P1
+              Travel is a genuine authorized F1 ticket partner — named directly on multiple circuits&apos; own official
+              reseller lists, rated 4.7 from over 10,000 reviews on Trustpilot, and in business since 2007.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="https://www.monzanet.it/en/tickets/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 rounded-sm bg-[#AAFF00] text-black text-xs font-black hover:bg-[#BBFF33] transition-colors"
+              >
+                Official Monza tickets →
+              </a>
+              <a
+                href="https://www.p1travel.com/en/series/formula-1-2027?organizers=grand-prix-italy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+              >
+                P1 Travel — Italian GP →
+              </a>
             </div>
           </div>
-        ))}
-      </div>
 
-      {tier1 || tier2 || tier3 || tier4 ? (
-        <div className="mb-4">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">2027 ticket prices</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-            {[
-              { t: tier1, title: "General Admission (Prato)", unit: "3-day, Friday–Sunday" },
-              { t: tier2, title: "Grandstands — Ascari, Parabolica, Laterale Destra, Lesmo", unit: "3-day reserved seat" },
-              { t: tier3, title: "Hospitality lounges", unit: "Fan's Garden Lounge, Fans Club, Ultimate Hospitality, F1 Experiences Lounge" },
-              { t: tier4, title: "Top hospitality", unit: "Schumacher Lounge, Ferrari GP Club, 3-day" },
-            ]
-              .filter((x) => x.t)
-              .map((x) => (
-                <div key={x.title} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
-                  <p className="text-xs font-black tracking-widest uppercase text-white mb-1">{x.title}</p>
-                  <p className="text-lg font-black text-[#AAFF00]">
-                    {Math.round(Number(x.t!.costLow)) === Math.round(Number(x.t!.costHigh))
-                      ? `US$${Math.round(Number(x.t!.costLow)).toLocaleString("en-US")}`
-                      : formatMoneyRange(Math.round(Number(x.t!.costLow)), Math.round(Number(x.t!.costHigh)))}
-                  </p>
-                  <p className="text-xs text-[#6A6A6A] mt-1">{x.unit}</p>
-                </div>
-              ))}
+          <p className="hidden md:block text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Side by side</p>
+          <p className="md:hidden text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Options compared</p>
+          <div className="hidden md:block overflow-x-auto mb-4">
+            <table className="w-full text-sm border-collapse table-fixed">
+              <thead>
+                <tr className="border-b border-[#2A2A2A]">
+                  <th className="w-1/4 text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Tier</th>
+                  <th className="w-2/5 text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">What it shows</th>
+                  <th className="w-[17.5%] text-left py-2 pr-4 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Seating</th>
+                  <th className="w-[17.5%] text-left py-2 text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Weather cover</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TIER_META.map((t) => (
+                  <tr key={t.name} className="border-b border-[#2A2A2A] last:border-0">
+                    <td className="py-3 pr-4 text-white font-bold align-top">{t.name}</td>
+                    <td className="py-3 pr-4 text-[#A3A3A3] align-top">{t.shows}</td>
+                    <td className="py-3 pr-4 text-[#A3A3A3] align-top">{t.seating}</td>
+                    <td className="py-3 text-[#A3A3A3] align-top">{t.exposure}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="text-xs text-[#6A6A6A]">
-            Grandstand 1 (Centrale) sits above these bands at US$2,103 for the 3-day weekend. Grandstand 5 (Piscina)
-            isn&apos;t part of them either; its exact 2027 price is on the official price list at monzanet.it.
-          </p>
-        </div>
-      ) : null}
+
+          <div className="md:hidden flex flex-col gap-3 mb-4">
+            {TIER_META.map((t) => (
+              <div key={t.name} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
+                <p className="text-sm font-bold text-white mb-2">{t.name}</p>
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-sm text-[#A3A3A3] leading-6">
+                    <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">What it shows: </span>
+                    {t.shows}
+                  </p>
+                  <p className="text-sm text-[#A3A3A3] leading-6">
+                    <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Seating: </span>
+                    {t.seating}
+                  </p>
+                  <p className="text-sm text-[#A3A3A3] leading-6">
+                    <span className="text-xs font-black tracking-widest uppercase text-[#6A6A6A]">Weather cover: </span>
+                    {t.exposure}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {tier1 || tier2 || tier3 || tier4 ? (
+            <div className="mb-4">
+              <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">2027 ticket prices</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                {[
+                  { t: tier1, title: "General Admission (Prato)", unit: "3-day, Friday–Sunday" },
+                  { t: tier2, title: "Grandstands — Ascari, Parabolica, Laterale Destra, Lesmo", unit: "3-day reserved seat" },
+                  { t: tier3, title: "Hospitality lounges", unit: "Fan's Garden Lounge, Fans Club, Ultimate Hospitality, F1 Experiences Lounge" },
+                  { t: tier4, title: "Top hospitality", unit: "Schumacher Lounge, Ferrari GP Club, 3-day" },
+                ]
+                  .filter((x) => x.t)
+                  .map((x) => (
+                    <div key={x.title} className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-4">
+                      <p className="text-xs font-black tracking-widest uppercase text-white mb-1">{x.title}</p>
+                      <p className="text-lg font-black text-[#AAFF00]">
+                        {Math.round(Number(x.t!.costLow)) === Math.round(Number(x.t!.costHigh))
+                          ? `US$${Math.round(Number(x.t!.costLow)).toLocaleString("en-US")}`
+                          : formatMoneyRange(Math.round(Number(x.t!.costLow)), Math.round(Number(x.t!.costHigh)))}
+                      </p>
+                      <p className="text-xs text-[#6A6A6A] mt-1">{x.unit}</p>
+                    </div>
+                  ))}
+              </div>
+              <p className="text-xs text-[#6A6A6A]">
+                Grandstand 1 (Centrale) sits above these bands at US$2,103 for the 3-day weekend. Grandstand 5 (Piscina)
+                isn&apos;t part of them either; its exact 2027 price is on the official price list at monzanet.it.
+              </p>
+            </div>
+          ) : null}
+        </>
+      )}
+
+      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mt-4">
+        <p className="text-sm font-bold text-white mb-1.5">Not sure which seat fits you?</p>
+        <p className="text-sm text-[#A3A3A3] leading-6 mb-2">
+          Our Ticket Intelligence tool scores every real seat at Monza against what you actually want to watch —
+          a 6-question quiz, a few minutes, a genuine recommendation.
+        </p>
+        <a
+          href={`/ticket-intelligence/${eventSlug}`}
+          className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+        >
+          Find your seat →
+        </a>
+      </div>
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

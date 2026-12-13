@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
@@ -25,8 +26,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
 
   return (
     <SpokeShell
@@ -36,44 +41,70 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Chinese Grand Prix"
       status="teaser"
       h1="A standard three-day weekend — regular format, all sessions confirmed"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The real weekend rhythm is free above. The pack adds the full hour-by-hour itinerary — which day to fit Nanxiang or a downtown Shanghai day around your session times, when to eat at Anting Old Street to dodge the busiest hours, and the one combination of day trips that genuinely doesn't fit into a single Shanghai weekend."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the real weekend rhythm and the full hour-by-hour itinerary — which day to fit Nanxiang or a downtown Shanghai day around your session times, when to eat at Anting Old Street to dodge the busiest hours, and the one combination of day trips that genuinely doesn't fit into a single Shanghai weekend."
     >
+      {/* Free teaser — the weekend's basic 3-day shape only (day names, no
+          session times/specific activities). Everything with real planning
+          value (the rhythm rows, clock times, trip-shape guidance,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — see
+          add-mini-guides-to-existing-event-pack skill §3. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         2027 is a standard, regular-format weekend at Shanghai International Circuit — no Sprint session, confirmed
         directly by the event organizers. That&apos;s the familiar three-day rhythm: practice, qualifying, race.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Event rhythm</p>
-      <div className="flex flex-col gap-3 mb-8">
-        <DayRow day="Friday, 16 Apr" sessions="Practice 1 (1:30pm), Practice 2 (5:00pm)" note="The first look at the cars on track — a lighter day than qualifying or the race, and a good window to explore the circuit's non-track offerings (karting, the museum tour) if you're staying nearby." />
-        <DayRow day="Saturday, 17 Apr" sessions="Practice 3 (12:30pm), Qualifying (4:00pm)" note="Qualifying sets Sunday's grid — the session most likely to decide where the real overtaking battles happen the next day." />
-        <DayRow day="Sunday, 18 Apr" sessions="Chinese Grand Prix (3:00pm)" note="Race day." />
-      </div>
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Final Practice &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Chinese Grand Prix
+          </p>
+        </div>
+      )}
 
-      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Clock times</p>
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          All times above are local track time, confirmed on formula1.com's official 2027 schedule. Friday's
-          Practice 1 runs at 1:30pm, Practice 2 at 5:00pm; Saturday's Practice 3 runs at 12:30pm, Qualifying at
-          4:00pm; Sunday's race starts at 3:00pm.
-        </p>
-      </div>
+      {isUnlocked && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Event rhythm</p>
+          <div className="flex flex-col gap-3 mb-8">
+            <DayRow day="Friday, 16 Apr" sessions="Practice 1 (1:30pm), Practice 2 (5:00pm)" note="The first look at the cars on track — a lighter day than qualifying or the race, and a good window to explore the circuit's non-track offerings (karting, the museum tour) if you're staying nearby." />
+            <DayRow day="Saturday, 17 Apr" sessions="Practice 3 (12:30pm), Qualifying (4:00pm)" note="Qualifying sets Sunday's grid — the session most likely to decide where the real overtaking battles happen the next day." />
+            <DayRow day="Sunday, 18 Apr" sessions="Chinese Grand Prix (3:00pm)" note="Race day." />
+          </div>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The shape of a real trip</p>
-      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          Given the real ~60-minute Metro Line 11 distance between Jiading and downtown Shanghai, this trip works
-          best as more than just three session days. Arriving a day early, or staying a day after, gives you room
-          for a genuine downtown Shanghai day (the Bund, Yu Garden, the French Concession) or one of the Jiangnan
-          day trips (Hangzhou, Suzhou, Zhujiajiao) without cutting into rest before a session day.
-        </p>
-      </div>
+          <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Clock times</p>
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              All times above are local track time, confirmed on formula1.com's official 2027 schedule. Friday's
+              Practice 1 runs at 1:30pm, Practice 2 at 5:00pm; Saturday's Practice 3 runs at 12:30pm, Qualifying at
+              4:00pm; Sunday's race starts at 3:00pm.
+            </p>
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">The shape of a real trip</p>
+          <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              Given the real ~60-minute Metro Line 11 distance between Jiading and downtown Shanghai, this trip works
+              best as more than just three session days. Arriving a day early, or staying a day after, gives you room
+              for a genuine downtown Shanghai day (the Bund, Yu Garden, the French Concession) or one of the Jiangnan
+              day trips (Hangzhou, Suzhou, Zhujiajiao) without cutting into rest before a session day.
+            </p>
+          </div>
+        </>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

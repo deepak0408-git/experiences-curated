@@ -209,6 +209,20 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
         </>
       )}
 
+      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mt-4">
+        <p className="text-sm font-bold text-white mb-1.5">Not sure which seat fits you?</p>
+        <p className="text-sm text-[#A3A3A3] leading-6 mb-2">
+          Our Ticket Intelligence tool scores every real seat at Marina Bay Street Circuit against what you
+          actually want to watch — a 6-question quiz, a few minutes, a genuine recommendation.
+        </p>
+        <a
+          href={`/ticket-intelligence/${eventSlug}`}
+          className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+        >
+          Find your seat →
+        </a>
+      </div>
+
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Which stand we&apos;d pick</p>

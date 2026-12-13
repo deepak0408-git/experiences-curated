@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -19,8 +20,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const whereToStay = linkedExperiences.find((e) => e.slug.includes("japanese-gp-suzuka-where-to-stay"));
 
@@ -32,14 +37,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Japanese Grand Prix"
       status="teaser"
       h1="Suzuka's own hotel stock goes to F1 teams and media first — Nagoya is the real base"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="You've got the real hotel picks and the honest Nagoya-vs-Suzuka call above — what you don't have yet is our direct verdict on which specific stay to book once the Marriott sells out, plus our read on self-catered and budget formats near Nagoya Station, a gap most guides skip entirely for a genuinely new race weekend here. The pack adds both, plus this same level of tactical detail across all 12 guides."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks, direct booking links, and our direct verdict on which specific stay to book once the Marriott sells out."
     >
+      {/* Free teaser — the Nagoya-vs-Suzuka framing only, no hotel cards,
+          no booking detail. Everything else in this spoke is gated behind
+          isUnlocked (full pack or the Where to Stay Guide mini-pack) —
+          whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Suzuka is a small city with genuinely limited hotel stock, and what exists there — along with nearby Tsu
         and Yokkaichi — is routinely absorbed by F1 teams and media before public sale even opens. That&apos;s not
@@ -49,23 +60,38 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         all start from the same station.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Where to stay for Suzuka</p>
-      {whereToStay && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={whereToStay} isPro={isPro} hideProCtas />
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Suzuka:</span>{" "}own hotel stock is genuinely small and gets absorbed by F1 teams and media first
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Nagoya:</span>{" "}the real base — a hotel market at every price point, connected to the circuit by rail
+          </p>
         </div>
       )}
 
-      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early — and expect a real race-weekend premium</p>
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          Nagoya&apos;s own flagship hotels near the station have historically quoted GP-weekend rates well above
-          double their normal price once the Grand Prix dates are widely known — and this is Suzuka&apos;s
-          first-ever Sprint weekend, a genuine first that could draw stronger-than-usual demand. Hotel stock near
-          Nagoya Station fills 6-12 months ahead of a major Suzuka race weekend at the properties closest to the
-          platforms.
-        </p>
-      </div>
+      {isUnlocked && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Where to stay for Suzuka</p>
+          {whereToStay && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={whereToStay} isPro={isPro} hideProCtas />
+            </div>
+          )}
+
+          <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early — and expect a real race-weekend premium</p>
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              Nagoya&apos;s own flagship hotels near the station have historically quoted GP-weekend rates well above
+              double their normal price once the Grand Prix dates are widely known — and this is Suzuka&apos;s
+              first-ever Sprint weekend, a genuine first that could draw stronger-than-usual demand. Hotel stock near
+              Nagoya Station fills 6-12 months ahead of a major Suzuka race weekend at the properties closest to the
+              platforms.
+            </p>
+          </div>
+        </>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

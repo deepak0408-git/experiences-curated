@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
@@ -18,8 +19,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
 
   return (
     <SpokeShell
@@ -29,40 +34,69 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Hungarian Grand Prix"
       status="teaser"
       h1="A standard weekend, Budapest on the side, and a race that's decided early"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The weekend shape above is free. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's day trip — real sequencing across the three session days, which evening to spend in the Jewish Quarter, and the one Budapest excursion that actually fits without cutting into session time."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the full hour-by-hour itinerary from Thursday's arrival to Monday's day trip — real sequencing across the three session days, which evening to spend in the Jewish Quarter, and the one Budapest excursion that actually fits."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The 2027 Hungarian Grand Prix runs the standard weekend format — no sprint, two practice sessions Friday,
-        final practice and qualifying Saturday, race Sunday. Confirmed local (CEST) times: Friday FP1 at 1:30pm
-        and FP2 at 5:00pm; Saturday FP3 at 12:30pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix at 3:00pm
-        local, the same slot this event has used in recent seasons.
-      </p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
-        one day with zero session-time pressure, the natural slot for a full day on Castle Hill. Friday and
-        Saturday are both genuine track days, with real evenings free in Budapest once each session wraps. Sunday
-        is race day, capped by a circuit that&apos;s historically one of the hardest to pass on — most of the real
-        action compresses into Turn 1 and the opening laps. Monday, the day after, is the right window for
-        Széchenyi Thermal Bath or a slower farewell to the city, leaving Tuesday as your genuine travel day home.
-      </p>
-
-      <div className="flex flex-col gap-3 mb-8">
-        <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Budapest, then Castle Hill in the afternoon — a genuine full day of sightseeing most GP visitors underestimate" />
-        <DayCard day="Friday — FP1 (1:30pm) & FP2 (5:00pm)" summary="Two practice sessions, the quietest day on circuit, then goulash in the Jewish Quarter for an easy first evening" />
-        <DayCard day="Saturday — FP3 (12:30pm) & Qualifying (4:00pm)" summary="Final practice midday, Qualifying in the afternoon sets Sunday's grid, then Szimpla Kert for a proper Saturday night" />
-        <DayCard day="Sunday — Race day (3:00pm)" summary="Gates open 7:30am, race at 3:00pm local — Turn 1 decides most of the real action early on a circuit that's hard to pass on" />
-        <DayCard day="Monday — Széchenyi Thermal Bath" summary="A slower day at Europe's largest medicinal bath before Tuesday's travel day home" />
-      </div>
+      {/* Free teaser — the weekend's basic 5-day shape only (day names, no
+          specific activities/times). Everything with real planning value
+          (the rhythm essay, session times, day-by-day summaries,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — see
+          add-mini-guides-to-existing-event-pack skill §3. */}
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">The 2027 Hungarian Grand Prix runs the standard weekend format, with Budapest on the side.</p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Thursday:</span>{" "}Arrival
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Final Practice &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Race Day
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Monday:</span>{" "}Széchenyi Thermal Bath
+          </p>
+        </div>
+      )}
 
       {isUnlocked && (
-        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4">
+        <div className="mt-2">
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
+            The 2027 Hungarian Grand Prix runs the standard weekend format — no sprint, two practice sessions Friday,
+            final practice and qualifying Saturday, race Sunday. Confirmed local (CEST) times: Friday FP1 at 1:30pm
+            and FP2 at 5:00pm; Saturday FP3 at 12:30pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix at 3:00pm
+            local, the same slot this event has used in recent seasons.
+          </p>
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+            Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
+            one day with zero session-time pressure, the natural slot for a full day on Castle Hill. Friday and
+            Saturday are both genuine track days, with real evenings free in Budapest once each session wraps. Sunday
+            is race day, capped by a circuit that&apos;s historically one of the hardest to pass on — most of the real
+            action compresses into Turn 1 and the opening laps. Monday, the day after, is the right window for
+            Széchenyi Thermal Bath or a slower farewell to the city, leaving Tuesday as your genuine travel day home.
+          </p>
+
+          <div className="flex flex-col gap-3 mb-8">
+            <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Budapest, then Castle Hill in the afternoon — a genuine full day of sightseeing most GP visitors underestimate" />
+            <DayCard day="Friday — FP1 (1:30pm) & FP2 (5:00pm)" summary="Two practice sessions, the quietest day on circuit, then goulash in the Jewish Quarter for an easy first evening" />
+            <DayCard day="Saturday — FP3 (12:30pm) & Qualifying (4:00pm)" summary="Final practice midday, Qualifying in the afternoon sets Sunday's grid, then Szimpla Kert for a proper Saturday night" />
+            <DayCard day="Sunday — Race day (3:00pm)" summary="Gates open 7:30am, race at 3:00pm local — Turn 1 decides most of the real action early on a circuit that's hard to pass on" />
+            <DayCard day="Monday — Széchenyi Thermal Bath" summary="A slower day at Europe's largest medicinal bath before Tuesday's travel day home" />
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4 pt-10 border-t border-[#2A2A2A]">
             The full itinerary, day by day
           </p>
 

@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -61,8 +62,12 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.tickets;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "tickets_guide" as const, owned: purchasedProductTypes.has("tickets_guide") }
+    : undefined;
 
   const ticketGuide = linkedExperiences.find((e) => e.slug.includes("chinese-gp-ticket-guide-"));
   const grandstandA = linkedExperiences.find((e) => e.slug.includes("chinese-gp-grandstand-a-"));
@@ -80,14 +85,21 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Chinese Grand Prix"
       status="teaser"
       h1="Five grandstands, one roaming ticket — priced here at 2026's real rates, pending 2027"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The five tiers and what each one actually shows you are free above. The pack unlocks seating and weather detail plus 2026's real proxy pricing for every tier, our full written guide to each grandstand and General Admission, the F1 Paddock Club breakdown, and our direct verdict on which grandstand to book for a first Shanghai weekend, including the real trade-off between H and K."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Ticket Guide alone, or the full Event Guide, to unlock seating and weather detail plus 2026's real proxy pricing for every tier, where to actually buy, and our direct verdict on which grandstand to book for a first Shanghai weekend."
     >
+      {/* Free teaser — tier names + what each shows only, no seating/
+          weather/pricing detail, no buy links, no verdict. Everything else
+          in this spoke is gated behind isUnlocked (full pack or the Ticket
+          Guide mini-pack) — whole-spoke gating per the mini-packs pilot
+          design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Shanghai International Circuit sells both a roaming General Admission ticket and named reserved
         grandstands — A, B, E, H, and K — each with a genuinely different view. Formula 1 hasn&apos;t published 2027
@@ -96,55 +108,59 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
         estimate for what 2027 will likely cost — not confirmed 2027 numbers.
       </p>
 
-      <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where to actually buy your ticket</p>
-        <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          Buy directly from the official source first. Every 2027 ticket type, from General Admission through the
-          F1 Paddock Club, is currently a pre-sale waitlist on Formula 1&apos;s own ticketing site — registering now
-          means priority access once tickets actually go on sale, at no cost or commitment.
-        </p>
-        <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          For hospitality packages specifically, F1 Experiences — the sport&apos;s official hospitality and travel
-          partner — is already taking deposits for 2027&apos;s Starter, Hero, and Podium | A tiers ahead of full
-          pricing.
-        </p>
-        <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-          If official tickets are sold out, or you want a package with hospitality, hotel, or shuttle bundled in, P1
-          Travel is a genuine authorized F1 ticket partner — named directly on multiple circuits&apos; own official
-          reseller lists, rated 4.7 from over 10,000 reviews on Trustpilot, and in business since 2007.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a
-            href="https://ticketing.formula1.com/china/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 rounded-sm bg-[#AAFF00] text-black text-xs font-black hover:bg-[#BBFF33] transition-colors"
-          >
-            Official Chinese GP ticket waitlist →
-          </a>
-          <a
-            href="https://f1experiences.com/2027-chinese-grand-prix"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
-          >
-            F1 Experiences — Chinese GP packages →
-          </a>
-          <a
-            href="https://www.p1travel.com/en-GB/motorsports/formula-1/chinese-gp-2027-fri-sat-sun"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
-          >
-            P1 Travel — Chinese GP packages →
-          </a>
-        </div>
-      </div>
+      {isUnlocked && (
+        <>
+          <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where to actually buy your ticket</p>
+            <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
+              Buy directly from the official source first. Every 2027 ticket type, from General Admission through the
+              F1 Paddock Club, is currently a pre-sale waitlist on Formula 1&apos;s own ticketing site — registering now
+              means priority access once tickets actually go on sale, at no cost or commitment.
+            </p>
+            <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
+              For hospitality packages specifically, F1 Experiences — the sport&apos;s official hospitality and travel
+              partner — is already taking deposits for 2027&apos;s Starter, Hero, and Podium | A tiers ahead of full
+              pricing.
+            </p>
+            <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
+              If official tickets are sold out, or you want a package with hospitality, hotel, or shuttle bundled in, P1
+              Travel is a genuine authorized F1 ticket partner — named directly on multiple circuits&apos; own official
+              reseller lists, rated 4.7 from over 10,000 reviews on Trustpilot, and in business since 2007.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="https://ticketing.formula1.com/china/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 rounded-sm bg-[#AAFF00] text-black text-xs font-black hover:bg-[#BBFF33] transition-colors"
+              >
+                Official Chinese GP ticket waitlist →
+              </a>
+              <a
+                href="https://f1experiences.com/2027-chinese-grand-prix"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+              >
+                F1 Experiences — Chinese GP packages →
+              </a>
+              <a
+                href="https://www.p1travel.com/en-GB/motorsports/formula-1/chinese-gp-2027-fri-sat-sun"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+              >
+                P1 Travel — Chinese GP packages →
+              </a>
+            </div>
+          </div>
 
-      {ticketGuide && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={ticketGuide} isPro={isPro} />
-        </div>
+          {ticketGuide && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={ticketGuide} isPro={isPro} />
+            </div>
+          )}
+        </>
       )}
 
       <p className="hidden md:block text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Side by side</p>
@@ -210,6 +226,20 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mt-4 mb-4">
+        <p className="text-sm font-bold text-white mb-1.5">Not sure which seat fits you?</p>
+        <p className="text-sm text-[#A3A3A3] leading-6 mb-2">
+          Our Ticket Intelligence tool scores every real seat at Shanghai International Circuit against what you
+          actually want to watch — a 6-question quiz, a few minutes, a genuine recommendation.
+        </p>
+        <a
+          href={`/ticket-intelligence/${eventSlug}`}
+          className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"
+        >
+          Find your seat →
+        </a>
       </div>
 
       {isUnlocked && (

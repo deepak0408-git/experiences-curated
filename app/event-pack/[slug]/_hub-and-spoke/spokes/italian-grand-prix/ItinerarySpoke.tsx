@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
@@ -23,8 +24,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
 
   return (
     <SpokeShell
@@ -34,41 +39,70 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Italian Grand Prix"
       status="teaser"
       h1="A sprint weekend, plus Ferrari's biggest crowd of the year"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The weekend shape above is free. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's day trip — real sequencing across the sprint format's compressed track days, a genuine night out, and the one out-of-city excursion that actually fits, not a generic race-weekend template."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the full hour-by-hour itinerary from Thursday's arrival to Monday's day trip — real sequencing across the sprint format's compressed track days, a genuine night out, and the one out-of-city excursion that actually fits."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The 2027 Italian Grand Prix runs the sprint weekend format — one practice session instead of three, plus a
-        Saturday sprint race ahead of Saturday qualifying. Confirmed local (CEST) times: Friday FP1 at 12:30pm and
-        Sprint Qualifying at 4:30pm; Saturday Sprint at 12:00pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix
-        at 3:00pm local.
-      </p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
-        one day with zero session-time pressure, the natural slot for Monza Town or an Alfa Romeo Museum half-day.
-        Friday is a shorter track day than a standard weekend, but a busier one — FP1 and Sprint Qualifying both
-        happen. Saturday adds the sprint race itself ahead of qualifying, which sets Sunday&apos;s grid, then
-        leaves an evening free for one of Milan&apos;s real dining picks. Sunday is race day, capped by the track
-        invasion — decide in advance whether you want to be part of it. Monday, the day after, is the right window
-        for the Lake Como day trip, leaving Tuesday as your genuine travel day home.
-      </p>
-
-      <div className="flex flex-col gap-3 mb-8">
-        <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Milan, then Monza Town & the Royal Villa in the afternoon — a genuine half-day sightseeing stop most GP visitors skip entirely" />
-        <DayCard day="Friday — FP1 (12:30pm) & Sprint Qualifying (4:30pm)" summary="FP1 and Sprint Qualifying, then aperitivo in Milan before dinner at the fourth-generation trattoria or the Michelin-starred pick" />
-        <DayCard day="Saturday — Sprint (12:00pm) & Qualifying (4:00pm)" summary="The Sprint sets the sprint result, then Qualifying sets Sunday's grid, before a proper Milan dinner — save whichever splurge pick you haven't used yet" />
-        <DayCard day="Sunday — Race day (3:00pm)" summary="The race itself, then the track invasion — decide in advance if you want to be part of it" />
-        <DayCard day="Monday — Lake Como" summary="A full day away from the circuit at a genuinely different pace, before Tuesday's travel day home" />
-      </div>
+      {/* Free teaser — the weekend's basic 5-day shape only (day names, no
+          specific activities/times). Everything with real planning value
+          (the rhythm essay, session times, day-by-day summaries,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — see
+          add-mini-guides-to-existing-event-pack skill §3. */}
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">The 2027 Italian Grand Prix runs the sprint weekend format, with Ferrari's biggest crowd of the year.</p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Thursday:</span>{" "}Arrival
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice &amp; Sprint Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Sprint &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Race Day
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Monday:</span>{" "}Lake Como
+          </p>
+        </div>
+      )}
 
       {isUnlocked && (
-        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4">
+        <div className="mt-2">
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
+            The 2027 Italian Grand Prix runs the sprint weekend format — one practice session instead of three, plus a
+            Saturday sprint race ahead of Saturday qualifying. Confirmed local (CEST) times: Friday FP1 at 12:30pm and
+            Sprint Qualifying at 4:30pm; Saturday Sprint at 12:00pm and Qualifying at 4:00pm; Sunday&apos;s Grand Prix
+            at 3:00pm local.
+          </p>
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+            Arriving Thursday, the day before track action starts, is worth building in deliberately — it&apos;s the
+            one day with zero session-time pressure, the natural slot for Monza Town or an Alfa Romeo Museum half-day.
+            Friday is a shorter track day than a standard weekend, but a busier one — FP1 and Sprint Qualifying both
+            happen. Saturday adds the sprint race itself ahead of qualifying, which sets Sunday&apos;s grid, then
+            leaves an evening free for one of Milan&apos;s real dining picks. Sunday is race day, capped by the track
+            invasion — decide in advance whether you want to be part of it. Monday, the day after, is the right window
+            for the Lake Como day trip, leaving Tuesday as your genuine travel day home.
+          </p>
+
+          <div className="flex flex-col gap-3 mb-8">
+            <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Milan, then Monza Town & the Royal Villa in the afternoon — a genuine half-day sightseeing stop most GP visitors skip entirely" />
+            <DayCard day="Friday — FP1 (12:30pm) & Sprint Qualifying (4:30pm)" summary="FP1 and Sprint Qualifying, then aperitivo in Milan before dinner at the fourth-generation trattoria or the Michelin-starred pick" />
+            <DayCard day="Saturday — Sprint (12:00pm) & Qualifying (4:00pm)" summary="The Sprint sets the sprint result, then Qualifying sets Sunday's grid, before a proper Milan dinner — save whichever splurge pick you haven't used yet" />
+            <DayCard day="Sunday — Race day (3:00pm)" summary="The race itself, then the track invasion — decide in advance if you want to be part of it" />
+            <DayCard day="Monday — Lake Como" summary="A full day away from the circuit at a genuinely different pace, before Tuesday's travel day home" />
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4 pt-10 border-t border-[#2A2A2A]">
             The full itinerary, day by day
           </p>
 

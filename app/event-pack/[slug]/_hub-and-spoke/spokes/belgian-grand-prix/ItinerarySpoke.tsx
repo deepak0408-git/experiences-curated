@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
@@ -18,8 +19,12 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.itinerary;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "itinerary_guide" as const, owned: purchasedProductTypes.has("itinerary_guide") }
+    : undefined;
 
   return (
     <SpokeShell
@@ -29,39 +34,68 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Belgian Grand Prix"
       status="teaser"
       h1="A standard weekend, across the longest circuit on the calendar"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The weekend shape above is free. The pack adds the full hour-by-hour itinerary from Thursday's arrival to Monday's Ardennes day trip — real sequencing across Spa's scale, a genuine evening out in Spa town, and the one outward excursion that actually fits, not a generic race-weekend template."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Itinerary Guide alone, or the full Event Guide, to unlock the full hour-by-hour itinerary from Thursday's arrival to Monday's Ardennes day trip — real sequencing across Spa's scale, a genuine evening out in Spa town, and the one outward excursion that actually fits."
     >
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The 2027 Belgian Grand Prix runs the standard weekend format — two practice sessions Friday (1:30pm and
-        5:00pm local), final practice and qualifying Saturday (12:30pm and 4:00pm local), the race Sunday at
-        3:00pm local. Confirmed dates: 23–25 July 2027.
-      </p>
-      <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Arriving Thursday, the day before track action starts, is worth building in deliberately — the one day
-        with zero session-time pressure, the natural slot for Stavelot&apos;s abbey and circuit museum. Friday and
-        Saturday are the two practice/qualifying days, with Spa-town evenings in between. Sunday is race day,
-        capped by what&apos;s historically a two-hour exit queue — decide in advance whether to stay for the
-        podium or beat the worst of the traffic. Monday is the right window for the wider Ardennes day trip,
-        leaving Tuesday as your genuine travel day home.
-      </p>
-
-      <div className="flex flex-col gap-3 mb-8">
-        <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Spa or Stavelot, then Stavelot's abbey and circuit museum in the afternoon — a genuine half-day stop most GP visitors have time for on arrival day" />
-        <DayCard day="Friday — Practice 1 (1:30pm) & 2 (5:00pm)" summary="Both practice sessions, then an evening in Spa town — frites and stoofvlees trackside, or a proper restaurant booking if you're planning ahead" />
-        <DayCard day="Saturday — Final Practice (12:30pm) & Qualifying (4:00pm)" summary="Qualifying sets Sunday's grid, then a proper Spa-town dinner — save your splurge pick for whichever evening you haven't used yet" />
-        <DayCard day="Sunday — Race day (3:00pm)" summary="Gates from 06:00, race start at 3:00pm, then the historically slow exit — stay for the podium or plan your early walk to Stavelot" />
-        <DayCard day="Monday — The wider Ardennes" summary="A full day away from the circuit, at a genuinely different pace, before Tuesday's travel day home" />
-      </div>
+      {/* Free teaser — the weekend's basic 5-day shape only (day names, no
+          specific activities/times). Everything with real planning value
+          (the rhythm essay, session times, day-by-day summaries,
+          hour-by-hour tables) is gated behind isUnlocked (full pack or the
+          Itinerary Guide mini-pack) — see
+          add-mini-guides-to-existing-event-pack skill §3. */}
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">The 2027 Belgian Grand Prix runs the standard weekend format across the longest circuit on the calendar.</p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Thursday:</span>{" "}Arrival
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Friday:</span>{" "}Practice
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Saturday:</span>{" "}Final Practice &amp; Qualifying
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Sunday:</span>{" "}Race Day
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Monday:</span>{" "}The Wider Ardennes
+          </p>
+        </div>
+      )}
 
       {isUnlocked && (
-        <div className="mt-2 pt-10 border-t border-[#2A2A2A]">
-          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4">
+        <div className="mt-2">
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
+            The 2027 Belgian Grand Prix runs the standard weekend format — two practice sessions Friday (1:30pm and
+            5:00pm local), final practice and qualifying Saturday (12:30pm and 4:00pm local), the race Sunday at
+            3:00pm local. Confirmed dates: 23–25 July 2027.
+          </p>
+          <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
+            Arriving Thursday, the day before track action starts, is worth building in deliberately — the one day
+            with zero session-time pressure, the natural slot for Stavelot&apos;s abbey and circuit museum. Friday and
+            Saturday are the two practice/qualifying days, with Spa-town evenings in between. Sunday is race day,
+            capped by what&apos;s historically a two-hour exit queue — decide in advance whether to stay for the
+            podium or beat the worst of the traffic. Monday is the right window for the wider Ardennes day trip,
+            leaving Tuesday as your genuine travel day home.
+          </p>
+
+          <div className="flex flex-col gap-3 mb-8">
+            <DayCard day="Thursday — Arrival & first orientation" summary="Settle into Spa or Stavelot, then Stavelot's abbey and circuit museum in the afternoon — a genuine half-day stop most GP visitors have time for on arrival day" />
+            <DayCard day="Friday — Practice 1 (1:30pm) & 2 (5:00pm)" summary="Both practice sessions, then an evening in Spa town — frites and stoofvlees trackside, or a proper restaurant booking if you're planning ahead" />
+            <DayCard day="Saturday — Final Practice (12:30pm) & Qualifying (4:00pm)" summary="Qualifying sets Sunday's grid, then a proper Spa-town dinner — save your splurge pick for whichever evening you haven't used yet" />
+            <DayCard day="Sunday — Race day (3:00pm)" summary="Gates from 06:00, race start at 3:00pm, then the historically slow exit — stay for the podium or plan your early walk to Stavelot" />
+            <DayCard day="Monday — The wider Ardennes" summary="A full day away from the circuit, at a genuinely different pace, before Tuesday's travel day home" />
+          </div>
+
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-4 pt-10 border-t border-[#2A2A2A]">
             The full itinerary, day by day
           </p>
 

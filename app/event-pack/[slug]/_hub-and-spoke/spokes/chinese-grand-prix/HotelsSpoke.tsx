@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isRealAffiliateLink } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isRealAffiliateLink, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -28,8 +29,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const whereToStay = linkedExperiences.find((e) => e.slug.includes("chinese-gp-where-to-stay-"));
 
@@ -41,14 +46,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Chinese Grand Prix"
       status="teaser"
       h1="An hour each way, twice a day — the real cost of staying downtown"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="The real trade-off and the two Jiading hotel picks are free above. The pack adds our direct verdict on which one to book, a third named backup if both sell out, exactly how to sequence a downtown stay around race days without losing sleep on a day that matters, how early to actually book in this genuinely small hotel market, and a real bookable short-term-rental pick plus the two domestic apps to search yourself."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks for Jiading and downtown, a third named backup if both sell out, and our direct verdict on which one to book."
     >
+      {/* Free teaser — the Jiading-vs-downtown trade-off framed, no hotel
+          cards, no booking detail. Everything else in this spoke is gated
+          behind isUnlocked (full pack or the Where to Stay Guide
+          mini-pack) — whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Where to stay for the Chinese Grand Prix comes down to one real number: roughly 60 minutes each way on
         Shanghai Metro Line 11 between central Shanghai and the circuit, confirmed directly on Formula 1&apos;s own
@@ -57,22 +68,37 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         a rest day instead.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Jiading vs. downtown Shanghai</p>
-      {whereToStay && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={whereToStay} isPro={isPro} hideProCtas />
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Jiading:</span>{" "}closest to the circuit, cuts the commute friction out entirely
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Downtown Shanghai:</span>{" "}the real city, at the cost of an hour each way, twice a day
+          </p>
         </div>
       )}
 
-      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">There's no wrong answer, but there is a wrong assumption</p>
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          Don&apos;t book downtown assuming the circuit is a quick hop away — an hour each way, twice a day, across
-          three session days, adds up to real fatigue by Sunday. If the race is the priority, Jiading cuts that
-          friction out entirely. If Shanghai as a city is the real point of the trip, downtown makes genuine sense
-          and the commute is a reasonable price to pay.
-        </p>
-      </div>
+      {isUnlocked && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Jiading vs. downtown Shanghai</p>
+          {whereToStay && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={whereToStay} isPro={isPro} hideProCtas />
+            </div>
+          )}
+
+          <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">There's no wrong answer, but there is a wrong assumption</p>
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              Don&apos;t book downtown assuming the circuit is a quick hop away — an hour each way, twice a day, across
+              three session days, adds up to real fatigue by Sunday. If the race is the priority, Jiading cuts that
+              friction out entirely. If Shanghai as a city is the real point of the trip, downtown makes genuine sense
+              and the commute is a reasonable price to pay.
+            </p>
+          </div>
+        </>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

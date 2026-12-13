@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -12,8 +13,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const southBeach = linkedExperiences.find((e) => e.slug.includes("miami-gp-south-beach-stay-"));
   const brickell = linkedExperiences.find((e) => e.slug.includes("miami-gp-brickell-stay-"));
@@ -27,14 +32,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Miami Grand Prix"
       status="teaser"
       h1="South Beach's energy, Brickell's calm, or Key Biscayne's retreat — none of them close to the circuit"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="All three real neighborhoods are free above. The pack adds our direct verdict on which one to actually pick and the specific hotel to book within it — with a direct booking link for every named pick, hotels and hostels alike — plus real named hostel and Airbnb options for a tighter budget, a gap most guides skip entirely, and the further-out, cheaper bases worth considering if even the budget formats run over. The pack adds all of this, plus this same level of tactical detail across all 12 guides — tickets, food, transit, the whole trip planned out."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks for all three neighborhoods, direct booking links, real hostel and Airbnb options, and our direct verdict on which one to actually pick."
     >
+      {/* Free teaser — the three-way neighborhood decision framed, no
+          hotel cards, no booking detail. Everything else in this spoke is
+          gated behind isUnlocked (full pack or the Where to Stay Guide
+          mini-pack) — whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Miami's circuit sits in Miami Gardens, a part of the city with limited evening life of its own — so unlike
         most Grand Prix weekends, "where to stay" here isn't really a proximity question. Every genuine base is a
@@ -42,15 +53,31 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         tradeoff suits your trip. South Beach, Brickell, and Key Biscayne each answer that differently.
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-4 mb-8">
-        {southBeach && <SpokeExperienceCard eventSlug={eventSlug} experience={southBeach} isPro={isPro} />}
-        {brickell && <SpokeExperienceCard eventSlug={eventSlug} experience={brickell} isPro={isPro} />}
-        {keyBiscayne && (
-          <div className="sm:col-span-2">
-            <SpokeExperienceCard eventSlug={eventSlug} experience={keyBiscayne} isPro={isPro} />
-          </div>
-        )}
-      </div>
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">South Beach:</span>{" "}race week&apos;s main address — the energy, the dining scene, the furthest commute
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Brickell:</span>{" "}a calmer downtown base at a similar commute distance
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Key Biscayne:</span>{" "}an oceanfront retreat with single-causeway access
+          </p>
+        </div>
+      )}
+
+      {isUnlocked && (
+        <div className="grid sm:grid-cols-2 gap-4 mb-8">
+          {southBeach && <SpokeExperienceCard eventSlug={eventSlug} experience={southBeach} isPro={isPro} />}
+          {brickell && <SpokeExperienceCard eventSlug={eventSlug} experience={brickell} isPro={isPro} />}
+          {keyBiscayne && (
+            <div className="sm:col-span-2">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={keyBiscayne} isPro={isPro} />
+            </div>
+          )}
+        </div>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

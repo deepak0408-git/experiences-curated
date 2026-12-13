@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -13,8 +14,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const manama = linkedExperiences.find((e) => e.slug.includes("staying-in-manama-city-base-bahrain-gp-"));
   const circuitResorts = linkedExperiences.find((e) => e.slug.includes("staying-at-circuit-resorts-bahrain-gp-"));
@@ -28,14 +33,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Bahrain Grand Prix"
       status="teaser"
       h1="Circuit-side resort, Manama city base, or budget — the real tradeoff isn't proximity"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="All three real bases are free above. The pack adds our direct verdict on which to actually pick for a first Bahrain GP, direct booking links for every hotel we recommend, the best areas for an Airbnb or homestay if you'd rather have your own space, plus this same level of tactical detail across all 12 guides — tickets, food, transit, the whole trip planned out."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks, real ratings, direct booking links, and our actual verdict on which base to pick for a first Bahrain GP."
     >
+      {/* Free teaser — the three-way decision framed, no hotel cards, no
+          ratings, no booking detail. Everything else in this spoke is gated
+          behind isUnlocked (full pack or the Where to Stay Guide mini-pack)
+          — whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Bahrain International Circuit sits on the Zallaq coast, roughly 30-40 minutes from Manama — so unlike a
         circuit embedded in a city, "where to stay" here is a genuine choice between two different trips, not just
@@ -43,15 +54,31 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         buys the actual country.
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-4 mb-8">
-        {circuitResorts && <SpokeExperienceCard eventSlug={eventSlug} experience={circuitResorts} isPro={isPro} />}
-        {manama && <SpokeExperienceCard eventSlug={eventSlug} experience={manama} isPro={isPro} />}
-        {budget && (
-          <div className="sm:col-span-2">
-            <SpokeExperienceCard eventSlug={eventSlug} experience={budget} isPro={isPro} />
-          </div>
-        )}
-      </div>
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Circuit resorts (Zallaq):</span>{" "}genuine luxury a short drive from the gates, with zero commute on race morning
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Manama city base:</span>{" "}the actual country — souq, skyline, real neighbourhood life — a 30-40 minute drive each way
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Budget:</span>{" "}a well-rated, central option that puts the money into tickets instead of the room
+          </p>
+        </div>
+      )}
+
+      {isUnlocked && (
+        <div className="grid sm:grid-cols-2 gap-4 mb-8">
+          {circuitResorts && <SpokeExperienceCard eventSlug={eventSlug} experience={circuitResorts} isPro={isPro} />}
+          {manama && <SpokeExperienceCard eventSlug={eventSlug} experience={manama} isPro={isPro} />}
+          {budget && (
+            <div className="sm:col-span-2">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={budget} isPro={isPro} />
+            </div>
+          )}
+        </div>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">

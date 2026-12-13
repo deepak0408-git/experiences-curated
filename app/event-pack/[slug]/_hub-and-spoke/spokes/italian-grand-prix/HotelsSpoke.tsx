@@ -1,4 +1,5 @@
-import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus } from "../../_lib/getSpokeData";
+import { getSpokeData, getSpokeImage, getSpokesForEvent, getPurchaseStatus, isSpokeUnlocked } from "../../_lib/getSpokeData";
+import { getMiniPackPricing } from "@/lib/packPricing";
 import SpokeShell from "../../_components/SpokeShell";
 import SpokeExperienceCard from "../../_components/SpokeExperienceCard";
 
@@ -12,8 +13,12 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
   const { event, linkedExperiences } = await getSpokeData(eventSlug);
   const spoke = getSpokesForEvent(eventSlug).find((s) => s.id === SPOKE_ID)!;
   const heroImageUrl = spoke.imageOverride ?? getSpokeImage(linkedExperiences, spoke.imageSlug);
-  const { hasPurchased, justPurchased, isPro } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
-  const isUnlocked = hasPurchased;
+  const { hasPurchased, justPurchased, justPurchasedProductType, isPro, purchasedProductTypes } = await getPurchaseStatus(eventSlug, event.id, event.isHidden);
+  const isUnlocked = isSpokeUnlocked(SPOKE_ID, { hasPurchased, purchasedProductTypes });
+  const miniPack = getMiniPackPricing(eventSlug)?.hotels;
+  const miniPackOption = miniPack
+    ? { ...miniPack, productType: "hotels_guide" as const, owned: purchasedProductTypes.has("hotels_guide") }
+    : undefined;
 
   const hotelDeLaVille = linkedExperiences.find((e) => e.slug.includes("hotel-de-la-ville-monza-"));
   const stayingInMilan = linkedExperiences.find((e) => e.slug.includes("staying-in-milan-city-base-strategy-"));
@@ -26,14 +31,20 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
       eventSport={event.sport}
       spokeId={SPOKE_ID}
       justPurchased={justPurchased}
+      justPurchasedProductType={justPurchasedProductType}
       eventName="Italian Grand Prix"
       status="teaser"
       h1="Milan as a 9-minute city base, or Monza's one luxury hotel"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
-      ctaCopy="Both real options are free above. The pack adds our direct verdict on which Milan neighborhood to actually book, which specific hotel to pick within it, our honest read on whether Hotel de la Ville is worth booking over a Milan base, plus real hostel and Airbnb options for a race weekend on a tighter budget — a gap most guides skip entirely. The pack adds all of this, plus this same level of tactical detail across all 12 guides — tickets, food, transit, the whole trip planned out."
+      miniPackOption={miniPackOption}
+      ctaCopy="Buy the Where to Stay Guide alone, or the full Event Guide, to unlock our named hotel picks for both Milan and Monza, real hostel and Airbnb options, and our direct verdict on which Milan neighborhood to actually book."
     >
+      {/* Free teaser — the two-base decision framed, no hotel cards, no
+          booking detail. Everything else in this spoke is gated behind
+          isUnlocked (full pack or the Where to Stay Guide mini-pack) —
+          whole-spoke gating per the mini-packs pilot design. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Where to stay for the Italian Grand Prix is a genuinely simple choice compared to most F1 weekends: Milan,
         a real city with everything a race weekend needs, a 9-minute train ride from Monza; or Monza itself, a
@@ -41,28 +52,43 @@ export default async function HotelsSpoke({ eventSlug }: { eventSlug: string }) 
         for good reason.
       </p>
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Milan — the city base most fans actually use</p>
-      {stayingInMilan && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={stayingInMilan} isPro={isPro} hideProCtas />
+      {!isUnlocked && (
+        <div className="flex flex-col gap-2 mb-8">
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Milan:</span>{" "}the city base most fans actually use — a 9-minute train ride from Monza
+          </p>
+          <p className="text-sm text-[#A3A3A3]">
+            <span className="text-white font-bold">Monza:</span>{" "}Hotel de la Ville, Monza&apos;s only luxury hotel, 2km from the circuit
+          </p>
         </div>
       )}
 
-      <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Hotel de la Ville — Monza's only luxury hotel</p>
-      {hotelDeLaVille && (
-        <div className="mb-8">
-          <SpokeExperienceCard eventSlug={eventSlug} experience={hotelDeLaVille} isPro={isPro} hideProCtas />
-        </div>
-      )}
+      {isUnlocked && (
+        <>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Milan — the city base most fans actually use</p>
+          {stayingInMilan && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={stayingInMilan} isPro={isPro} hideProCtas />
+            </div>
+          )}
 
-      <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
-        <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early</p>
-        <p className="text-sm text-[#A3A3A3] leading-6">
-          Race weekend is one of Milan and Monza&apos;s highest-demand hotel periods of the year — this is
-          Ferrari&apos;s home race, and both Milan hotel stock and Hotel de la Ville&apos;s limited room count come
-          under real pressure well ahead of the date.
-        </p>
-      </div>
+          <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Hotel de la Ville — Monza's only luxury hotel</p>
+          {hotelDeLaVille && (
+            <div className="mb-8">
+              <SpokeExperienceCard eventSlug={eventSlug} experience={hotelDeLaVille} isPro={isPro} hideProCtas />
+            </div>
+          )}
+
+          <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
+            <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Book early</p>
+            <p className="text-sm text-[#A3A3A3] leading-6">
+              Race weekend is one of Milan and Monza&apos;s highest-demand hotel periods of the year — this is
+              Ferrari&apos;s home race, and both Milan hotel stock and Hotel de la Ville&apos;s limited room count come
+              under real pressure well ahead of the date.
+            </p>
+          </div>
+        </>
+      )}
 
       {isUnlocked && (
         <div className="mt-10 pt-10 border-t border-[#2A2A2A]">
