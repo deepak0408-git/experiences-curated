@@ -59,6 +59,31 @@ const CIRCUIT_MAP_BY_EVENT: Record<
     // frameColorClassName prop, added for this exact case.
     frameColorClassName: "bg-white",
   },
+  "saudi-arabian-grand-prix": {
+    url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/saudi-arabian-grand-prix-circuit-map.png",
+    alt: "Jeddah Corniche Circuit layout with Main Grandstand A/B, Central Grandstand A/B/C/D, General Admission, Premium Hospitality, and Paddock Club marked",
+    aspectClassName: "aspect-[3520/1980]",
+    // White-background line art, same opaque-pure-white issue as Bahrain's
+    // map directly above (not transparent — needs frameColorClassName, not
+    // just lightFrame, or the shared #F5F5F0 default creates a visible
+    // color seam). Founder-supplied file (Images/Saudi - Corniche_Circuit_F1
+    // Map.png), 9 Dec 2026, updated same day with a corrected hospitality
+    // split. Confirms the seed script's own "Central Grandstand bundles 4
+    // sub-stands (A/B/C/D)" detail directly — this map labels all 4 on the
+    // circuit itself, upgrading that detail from MEDIUM (single secondary
+    // source) to HIGH confidence. The updated map also splits the
+    // originally-generic "Hospitality" zone (Turns 21-22) into two:
+    // "Premium Hospitality" (confirmed NOT a purchasable product — not
+    // seeded) and "Paddock Club" (its own distinct zone trackside near Turn
+    // 25, past the finish straight) — circuit_seating_profile's Paddock
+    // Club zoneLabel updated to match. No MapSpoke.tsx/event-pack content
+    // exists yet for this event (hub-and-spoke spokes deliberately
+    // deferred), so built directly rather than reused from an existing
+    // spoke — same situation as the Austrian GP / Bahrain GP Ticket
+    // Intelligence builds.
+    lightFrame: true,
+    frameColorClassName: "bg-white",
+  },
   "austrian-grand-prix": {
     url: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/austrian-grand-prix-circuit-map.svg",
     alt: "Red Bull Ring circuit layout with all 10 numbered turns and every circuit_seating_profile grandstand/hospitality seat marked",
@@ -335,6 +360,19 @@ const RESELLER_LINKS_BY_EVENT: Record<
     p1Url: "https://www.p1travel.com/en-GB/motorsports/formula-1/miami-gp-2027-fri-sat-sun",
     soldOutNote: "tickets went on sale September 2026 — check current availability before booking",
   },
+  // No TicketsSpoke.tsx exists yet for this event (no hub-and-spoke content
+  // built as of 9 Dec 2026, Ticket Intelligence built standalone ahead of
+  // the rest of the pack) — officialUrl/soldOutNote below are placeholder
+  // copy, NOT copied from a curator-reviewed spoke per this map's own rule,
+  // same honest-placeholder pattern as Miami GP's entry above. Replace both
+  // once a real Tickets spoke is built for Saudi Arabian GP 2027.
+  "saudi-arabian-grand-prix": {
+    officialLabel: "Official Saudi Arabian GP tickets →",
+    officialUrl: "https://ticketing.formula1.com/saudi-arabia/",
+    p1Label: "P1 Travel — Saudi Arabian GP →",
+    p1Url: "https://www.p1travel.com/en-GB/motorsports/formula-1/saudi-arabian-gp-2027-fri-sat-sun",
+    soldOutNote: "tickets went on sale with a Super Early Bird discount — check current availability and pricing before booking",
+  },
   "qatar-grand-prix": {
     officialLabel: "Official Qatar GP tickets →",
     officialUrl: "https://tickets.formula1.com/en/f1-56257-qatar",
@@ -528,6 +566,13 @@ const TIER_STARS: Record<string, number> = { tier1: 1, tier2: 2, tier3: 3, tier4
 const STAR_OVERRIDE_BY_SEAT_NAME: Record<string, number> = {
   "Paddock Club": 5,
   "House 44 at F1 Paddock Club": 5,
+  // Saudi Arabian GP 2027, 9 Dec 2026 — "Premium Hospitality" (Premium
+  // Lounge, tickets.saudiarabiangp.com) shares tier4 with Paddock Club but
+  // is real-priced considerably lower ($3,141 vs $10,579) — 4-star display,
+  // not 5, consistent with how Champions Club/Race Club etc. are handled
+  // elsewhere on this map. Paddock Club still wins the tier4 tiebreaker per
+  // skill §6 and scoreSeats.ts's PRESTIGE_SEAT_NAMES.
+  "Premium Hospitality": 4,
   "Grandstand 1 — Centrale": 3,
   "Grandstand 5 — Piscina": 3,
   "Champions Club": 4,

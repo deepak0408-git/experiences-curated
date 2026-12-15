@@ -250,6 +250,20 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
     { label: "Cashless venue", value: "COTA is entirely cashless — bring a card (Visa, Discover, Mastercard) for all food, drink, and merchandise on-site." },
     { label: "Emergencies", value: "US-wide emergency number: 911. Austin's own general non-emergency line: 311." },
   ],
+  // Real, sourced facts from experience research this same session (dress
+  // code sourced directly from Alieia's own official site, dry-country
+  // status cross-referenced against this pack's Where to Eat/Luxury spokes,
+  // non-Sprint session times confirmed via the FIA's 2027 start-time
+  // announcement — see ItinerarySpoke's own comment for sourcing detail).
+  // Gate times genuinely not yet locked on the circuit's own page at build
+  // time, stated honestly per skill §2a-3.
+  "saudi-arabian-grand-prix": [
+    { label: "Weekend format", value: "A standard weekend, not a Sprint — Practice 1 & 2 Friday, Practice 3 & Qualifying Saturday, Race Sunday at 9:00pm local, the latest start on the 2027 calendar. Confirm exact times via the official site closer to race week." },
+    { label: "Alcohol", value: "Saudi Arabia is a dry country nationwide — no exceptions for hospitality tiers including Paddock Club, restaurants, or hotels." },
+    { label: "Dress code", value: "Dress expectations have genuinely relaxed for foreign visitors in recent years — shoulders and knees covered in public is the general guidance; modest dress is expected approaching mosques specifically." },
+    { label: "Visa", value: "Most eligible nationalities apply for a tourist eVisa online in advance via visa.visitsaudi.com — not a visa-on-arrival process for most visitors.", href: "https://visa.visitsaudi.com", linkLabel: "Official eVisa portal" },
+    { label: "Emergencies", value: "Ambulance (Saudi Red Crescent): 997 · Police: 999 · Civil Defence (fire/rescue): 998. Nearest major hospital: King Fahad Hospital-Jeddah." },
+  ],
   // Real, sourced facts from experience research (altitude, Día de Muertos
   // overlap, race-day Metro closures). Gate times genuinely not yet
   // published for 2026, stated honestly per skill §2a-3.
@@ -650,6 +664,13 @@ export const INTRO_BY_EVENT: Record<string, { displayName: string; venueLine: st
     heroFallbackImageSlug: "monza-inside-the-venue-mu7cm8il",
     introText:
       "Monza opened in 1922, built in just 110 days specifically to combine a road course with a banked oval — the banking is still standing inside the park today, unused by F1 since a fatal 1961 accident but never demolished. Nobody calls it by its full name. It's the Temple of Speed, and the title is earned: this is still the fastest circuit on the calendar, with Max Verstappen's 2025 pole lap averaging over 164mph and Rubens Barrichello's 2003 race win still standing as the fastest Grand Prix ever run, over two decades later.\n\nItaly is one of only two countries — alongside Britain — that has had a round on every single F1 calendar since the World Championship started in 1950, and Monza has hosted every one of them but a single year at Imola. The result is a crowd unlike any other stop on the calendar: this is Ferrari's home race, and the tifosi's red takes over the grandstands and the forest around them in a way no other venue replicates.\n\n2027 adds a genuine first in Monza's modern era — its return to the Sprint format for the first time since 2021, as part of a three-year deal running through 2029. Everything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
+  },
+  "saudi-arabian-grand-prix": {
+    displayName: "Saudi Arabian Grand Prix",
+    venueLine: "Held at Jeddah Corniche Circuit — the fastest street circuit in the world, run entirely after dark directly on the Red Sea waterfront.",
+    heroFallbackImageSlug: "saudi-gp-circuit-overview-",
+    introText:
+      "Jeddah Corniche Circuit is 6.174km with 27 corners, threaded along the Corniche waterfront — the fastest street circuit on the entire calendar, run on concrete pillars where the surrounding water genuinely shapes the view from several vantage points around the lap. A night race under floodlights isn't just spectacle here; it's a practical response to the region's daytime heat, and it reshapes everything from gate times to what you pack for the weekend.\n\nFor most international visitors, this will be a first trip to Saudi Arabia, which only opened fully to tourism in recent years. That makes the basics worth sorting before you land, not during: a tourist eVisa applied for in advance, the reality of a nationwide dry country with no hospitality-tier exception, and a dress code that's genuinely relaxed for foreign visitors but still calls for modest coverage in public. None of it is difficult once you know about it ahead of time.\n\nThe circuit sits directly inside Jeddah itself, not out in the desert — the Corniche waterfront corridor also holds the Floating Mosque, an open-air sculpture promenade, and Al-Balad's UNESCO-listed old town, all genuinely reachable on foot or a short ride from the gates. Everything you need to plan the trip: costs, tickets, where to stay, where to eat, and the detail that only matters once you're actually going.",
   },
 };
 

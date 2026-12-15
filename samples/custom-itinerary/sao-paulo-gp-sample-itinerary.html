@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Oliveira Family — Trip to São Paulo GP</title>
+<style>
+:root{
+  --bg:#0A0A0A; --surface:#141414; --surface-2:#1A1A1A; --border:#2A2A2A;
+  --muted:#A3A3A3; --fg:#FFFFFF; --accent:#AAFF00; --accent-hover:#BBFF33; --dim:#6A6A6A;
+}
+*{box-sizing:border-box;}
+html,body{margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:'Inter',-apple-system,sans-serif; font-size:15px; line-height:1.6;
+}
+.page{max-width:760px; margin:0 auto; padding:0 0 60px;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:-0.01em;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace; font-weight:700; font-size:11px;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:0 0 10px;
+}
+.hero{width:100%; height:230px; object-fit:cover; display:block; border-bottom:1px solid var(--border);}
+.masthead{border-bottom:1px solid var(--border); padding:28px 32px 28px; margin-bottom:36px;}
+.masthead .brand{font-size:12px; color:var(--dim); letter-spacing:0.1em; text-transform:uppercase; font-weight:700; margin-bottom:22px;}
+.masthead h1{font-size:28px; margin:0 0 10px; line-height:1.25;}
+.masthead .sub{color:var(--muted); font-size:14px; margin:0;}
+.meta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+.chip{
+  background:var(--surface-2); border:1px solid var(--border); border-radius:2px;
+  padding:5px 11px; font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace;
+}
+.chip strong{color:var(--fg); font-weight:600;}
+.body-pad{padding:0 32px;}
+section{margin-bottom:44px;}
+section > h2{font-size:19px; margin:0 0 6px;}
+section > .section-sub{color:var(--dim); font-size:13px; margin:0 0 20px;}
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:2px;
+  padding:20px 22px; margin-bottom:14px;
+}
+.card h3{font-size:15px; margin:0 0 8px; color:var(--fg); display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.card h3 .price{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); font-weight:700; white-space:nowrap;}
+.card p{margin:0 0 10px; color:var(--muted); font-size:14px; line-height:1.6;}
+.card p:last-child{margin-bottom:0;}
+.card .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--dim); margin:0 0 4px;}
+.why-box{
+  border-left:2px solid var(--accent); padding:4px 0 4px 14px; margin-top:12px;
+  font-size:13.5px; color:var(--muted);
+}
+.why-box strong{color:var(--fg);}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.day{border-top:1px solid var(--border); padding:22px 0;}
+.day:last-child{border-bottom:1px solid var(--border);}
+.day-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:4px; flex-wrap:wrap;}
+.day-num{font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:700; font-size:13px;}
+.day-date{color:var(--dim); font-size:12px; font-family:'JetBrains Mono',monospace;}
+.day h3{font-size:16px; margin:4px 0 12px;}
+.timeline{display:flex; flex-direction:column; gap:10px;}
+.tl-row{display:grid; grid-template-columns:100px 1fr; gap:14px; font-size:13.5px;}
+.tl-time{font-family:'JetBrains Mono',monospace; color:var(--muted); font-weight:600; white-space:nowrap;}
+.tl-desc{color:var(--muted); line-height:1.55;}
+.tl-desc strong{color:var(--fg); font-weight:600;}
+.budget-table{width:100%; border-collapse:collapse; font-size:13.5px; table-layout:fixed;}
+.budget-table th{
+  text-align:left; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.08em;
+  text-transform:uppercase; color:var(--dim); border-bottom:1px solid var(--border); padding:8px 10px 10px 0; font-weight:600;
+}
+.budget-table col.c1{width:30%;}
+.budget-table col.c2{width:45%;}
+.budget-table col.c3{width:25%;}
+.budget-table td{padding:11px 10px 11px 0; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top;}
+.budget-table td:first-child{color:var(--fg); font-weight:600;}
+.budget-table td.num{font-family:'JetBrains Mono',monospace; text-align:right; color:var(--fg); white-space:nowrap;}
+.budget-table tfoot td{border-bottom:none; border-top:2px solid var(--border); font-weight:700; padding-top:14px;}
+.budget-table tfoot td:first-child{color:var(--accent);}
+.budget-table tfoot td.num{color:var(--accent); font-size:15px;}
+.sign-off{
+  background:var(--surface); border:1px solid var(--border); border-radius:2px;
+  padding:26px 24px; margin-top:12px;
+}
+.sign-off p{color:var(--muted); font-size:14px; line-height:1.65; margin:0 0 14px;}
+.sign-off .name{color:var(--fg); font-weight:700; font-size:14px;}
+.sign-off .role{color:var(--dim); font-size:12px;}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+</head>
+<body>
+
+<div class="page">
+
+  <img class="hero" src="https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events/hero/brazilian-grand-prix.jpg" alt="São Paulo Grand Prix">
+
+  <div class="masthead">
+    <p class="brand">Experiences | Curated — Custom Itinerary Planning</p>
+    <h1>The Oliveira Family — Trip to São Paulo GP</h1>
+    <p class="sub">Five nights, two travelers, one race weekend — built around a mid-range budget, a Grandstand M seat, and a request for "one real São Paulo day that has nothing to do with the race."</p>
+    <div class="meta-row">
+      <span class="chip">Travelers: <strong>2 adults</strong></span>
+      <span class="chip">Dates: <strong>3–8 Nov 2026</strong></span>
+      <span class="chip">Budget: <strong>US$2,600 total</strong></span>
+    </div>
+  </div>
+
+  <div class="body-pad">
+
+  <section>
+    <p class="eyebrow">Your brief, as we received it</p>
+    <div class="card">
+      <p class="label">Intake form, 3 July 2026</p>
+      <p>"Two of us, flying from Miami. We've never been to Brazil. We want to see the race properly but we're not big spenders on hospitality — a good grandstand is fine. We'd like one day that's just São Paulo, not race-related, and somewhere decent to eat that isn't a hotel restaurant. Please don't put us right next to the track if it means a worse neighborhood — we'd rather be somewhere nice and commute in."</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">01 — Ticket strategy</p>
+    <h2>Grandstand M, not Grandstand A.</h2>
+    <p class="section-sub">Interlagos has no general admission — every seat here is fixed, so this call sets the shape of the whole weekend.</p>
+    <div class="card">
+      <h3>Grandstand M — Turn 1 <span class="price">US$385–640 / person, 3-day</span></h3>
+      <p>Reserved seating overlooking the braking zone into Turn 1, where most of the weekend's overtaking and the start-lap chaos happens. One of the first stands to sell out historically, specifically because of how well-known the corner is.</p>
+      <div class="why-box"><strong>Why this over Grandstand A (US$177–283):</strong> A costs less and sits on the Main Straight with good bowl-view atmosphere, but it's unreserved within its section — you need to arrive at gate-open, not just before lights-out, to get a good seat. You said you wanted "a good grandstand," not the cheapest one, and you're not rushing the gates on vacation. M is also reserved, so your actual seat is locked in the moment you book — no race-morning queue strategy required.</div>
+      <p style="margin-top:14px"><strong style="color:var(--fg)">Buy via:</strong> tickets.formula1.com/en/f1-3325-brazil directly — it's the only channel that shows real-time official inventory. Avoid resale listings that don't confirm F1's own authorization.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">02 — Where to stay</p>
+    <h2>Jardins over Morumbi — here's the actual tradeoff.</h2>
+    <div class="card">
+      <h3>Hotel Emiliano, Jardins <span class="price">~US$210–311 / night</span></h3>
+      <p>57-room boutique luxury hotel on Rua Oscar Freire, São Paulo's most fashionable street — the hotel several F1 teams themselves stay at during race week. 25–30 minutes from Interlagos depending on traffic, but you're in the neighborhood with the city's best restaurants, not a highway interchange.</p>
+      <div class="why-box"><strong>Why this over a hotel in Morumbi, right by the circuit:</strong> you explicitly said you'd rather be somewhere nice and commute in. Morumbi's circuit-adjacent options run roughly US$42–112/night and genuinely cut your commute, but the area outside race week is corporate-office and shopping-mall adjacent — fine, not memorable. Jardins puts your evenings somewhere worth being, and 25 minutes each way is a reasonable price for that.</div>
+    </div>
+    <div class="card">
+      <h3>Alternative — Blue Tree Premium Verbo Divino <span class="price">~US$60–100 / night est.</span></h3>
+      <p>Mid-range hotel in Chácara Santo Antônio, roughly 10–15 minutes from Interlagos — the practical pick if you'd rather put the hotel savings toward the ticket tier or dining instead. Less neighborhood character than Jardins, more straightforward on race mornings.</p>
+      <div class="why-box"><strong>If you want to swap:</strong> this keeps the trip comfortably under your stated US$2,600 even with the Grandstand M tickets, at the cost of the Jardins evenings. Worth considering if the restaurant nights matter more to you than the hotel itself.</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">03 — Getting between it all</p>
+    <h2>Metrô on race days, car app for everything else.</h2>
+    <div class="card">
+      <h3>Interlagos commute from Jardins</h3>
+      <p><strong style="color:var(--fg)">Race-weekend days:</strong> Metrô Line 9 (Esmeralda) to the Autódromo station, or the dedicated race-weekend shuttle running from three city pickup points — both are the moves locals actually use to avoid the circuit's notorious traffic. A rideshare straight to the gates on race day can mean sitting in a 45-minute jam that the train sidesteps entirely. Get a Bilhete Único transit card on arrival.</p>
+      <p><strong style="color:var(--fg)">Gates:</strong> Open at 08:00 each day with bag checks at every entrance and no re-entry once inside — plan your one bag accordingly, and don't plan to pop out for lunch.</p>
+      <p><strong style="color:var(--fg)">Everything else (restaurants, the day-trip pickup, airport):</strong> Uber/99 (the local ride-hailing app) — reliable in Jardins and far less stressful than driving yourself.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">04 — The day that isn't about the race</p>
+    <h2>São Roque, not Interlagos — Thursday before the track opens.</h2>
+    <div class="card">
+      <h3>São Roque Wine Route <span class="price">~US$60–90 / person incl. lunch + tastings</span></h3>
+      <p>Four working wineries about 43 miles from Interlagos — Terra do Vinho, Vinhos Canguera, Vinhos Frank, Vinícola Góes — plus a Portuguese-style lunch along the way. Centuries of wine history in a region most visiting fans never see because they fly in and go straight to the circuit.</p>
+      <div class="why-box"><strong>Why this over Campos do Jordão:</strong> you land Wednesday and the race starts Friday, so you only have one genuinely free day — Thursday. Campos do Jordão (mountain town, ~2.5hr each way) is a real full-day trip in its own right, more travel time than Thursday affords if you also want to be rested for three straight days at the circuit. São Roque is close enough to be a relaxed half-day-into-afternoon.</p>
+    </div>
+    <div class="card">
+      <h3>Alternative — Santos &amp; Guarujá <span class="price">~US$70–100 / person</span></h3>
+      <p>The Pelé Museum, a cliffside funicular, and a beach afternoon about 70km from São Paulo. A better fit if you'd rather trade the wine tastings for football history and some coastline — it's a longer day than São Roque, so it works best if you're happy to treat Thursday evening as a wind-down rather than a second dinner out.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">05 — Where to eat</p>
+    <h2>One splurge night, one real neighborhood night.</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>A Figueira Rubaiyat <span class="price">US$60–100+ /pp</span></h3>
+        <p class="label">Thursday dinner, after São Roque</p>
+        <p>Michelin-listed churrascaria built around a real, decades-old fig tree growing through the dining room — from the group that raises its own cattle. Book ahead; it fills for dinner.</p>
+      </div>
+      <div class="card">
+        <h3>Bar Brahma <span class="price">Moderate</span></h3>
+        <p class="label">Saturday night, post-qualifying</p>
+        <p>Art deco botequim in Centro Histórico where João Gilberto and Elis Regina once played — live samba most nights from around 8pm. Walk-in only, no reservations for the main floor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Day-by-day</p>
+    <h2>Loose where it doesn't matter, timed where it does.</h2>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 1</span><span class="day-date">Wed 3 Nov</span></div>
+      <h3>Arrival</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">Afternoon</span><span class="tl-desc">Land GRU (São Paulo/Guarulhos) from Miami. <strong>Miami–São Paulo round trip historically runs ~US$648–1,331</strong> in the November travel window — book early for the lower end.</span></div>
+        <div class="tl-row"><span class="tl-time">Evening</span><span class="tl-desc">Check in, Hotel Emiliano. No fixed plan tonight — walk Rua Oscar Freire, settle in.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 2</span><span class="day-date">Thu 4 Nov</span></div>
+      <h3>São Roque — the non-race day</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">09:30</span><span class="tl-desc">Car pickup from hotel for the ~1hr drive to São Roque.</span></div>
+        <div class="tl-row"><span class="tl-time">10:30–15:00</span><span class="tl-desc">Winery visits + Portuguese-style lunch along the route.</span></div>
+        <div class="tl-row"><span class="tl-time">~16:30</span><span class="tl-desc">Back in Jardins — rest before dinner.</span></div>
+        <div class="tl-row"><span class="tl-time">20:00</span><span class="tl-desc">Dinner, A Figueira Rubaiyat (reservation required).</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 3</span><span class="day-date">Fri 5 Nov</span></div>
+      <h3>FP1 &amp; FP2 — first day at the circuit</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">07:00</span><span class="tl-desc">Leave hotel — Metrô Line 9 to Autódromo. Build in the buffer; this is your first time navigating it.</span></div>
+        <div class="tl-row"><span class="tl-time">08:00</span><span class="tl-desc">Gates open. Bag check, no re-entry — bring only what you need for the full day.</span></div>
+        <div class="tl-row"><span class="tl-time">All day</span><span class="tl-desc">Practice sessions from Grandstand M, Turn 1.</span></div>
+        <div class="tl-row"><span class="tl-time">Evening</span><span class="tl-desc">Open — low-key dinner near the hotel, recover from day one.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 4</span><span class="day-date">Sat 6 Nov</span></div>
+      <h3>Qualifying</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">07:00</span><span class="tl-desc">Metrô to the circuit — same route, now familiar.</span></div>
+        <div class="tl-row"><span class="tl-time">08:00</span><span class="tl-desc">Gates open. Qualifying session from Grandstand M.</span></div>
+        <div class="tl-row"><span class="tl-time">20:00</span><span class="tl-desc">Bar Brahma — live samba, walk-in.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 5</span><span class="day-date">Sun 7 Nov</span></div>
+      <h3>Race day</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">06:30</span><span class="tl-desc">Leave earlier than Fri/Sat — race-day crowds are heaviest. Metrô Line 9.</span></div>
+        <div class="tl-row"><span class="tl-time">08:00</span><span class="tl-desc">Gates open. Full day at the circuit — grid walk atmosphere builds through the morning, race mid-afternoon.</span></div>
+        <div class="tl-row"><span class="tl-time">Post-race</span><span class="tl-desc">Expect a slow exit — the Line 9 platform backs up fast after the chequered flag. No dinner plan booked tonight on purpose.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><span class="day-num">DAY 6</span><span class="day-date">Mon 8 Nov</span></div>
+      <h3>Departure</h3>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">Morning</span><span class="tl-desc">Check out, flight home via GRU.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Budget, as planned</p>
+    <h2>Two travelers, five nights, race-weekend grandstand tier.</h2>
+    <table class="budget-table">
+      <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+      <thead><tr><th>Item</th><th></th><th style="text-align:right">Est. cost</th></tr></thead>
+      <tbody>
+        <tr><td>Flights</td><td>Miami ↔ GRU, round trip, 2 travelers</td><td class="num">US$1,296–2,662</td></tr>
+        <tr><td>Hotel</td><td>Hotel Emiliano, 5 nights, 1 room</td><td class="num">US$1,050–1,555</td></tr>
+        <tr><td>Tickets</td><td>Grandstand M, 3-day, 2 travelers</td><td class="num">US$770–1,280</td></tr>
+        <tr><td>Transit</td><td>Bilhete Único + rideshares</td><td class="num">~US$40</td></tr>
+        <tr><td>São Roque day</td><td>Tastings + lunch, 2 travelers</td><td class="num">~US$140</td></tr>
+        <tr><td>Dining</td><td>Rubaiyat dinner + Bar Brahma</td><td class="num">~US$220</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total (low end)</td><td></td><td class="num">~US$3,516</td></tr></tfoot>
+    </table>
+    <p style="color:var(--dim); font-size:12.5px; margin-top:12px;">These are route-level planning bands, not live fares — book once your dates are fixed. This sample lands over the Oliveiras' stated US$2,600, mostly on the flight cost. Swapping to the Blue Tree Premium hotel above brings it back into range if that's the priority.</p>
+  </section>
+
+  <div class="sign-off">
+    <p>Questions on any of this once you've seen it laid out — wrong neighborhood, wrong ticket tier, want the cheaper hotel option — come back in one revision pass, no extra charge. Any questions, reach out to us at hello@experiences-curated.com</p>
+  </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

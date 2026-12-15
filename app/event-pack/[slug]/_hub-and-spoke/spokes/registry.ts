@@ -285,6 +285,19 @@ import BGTArrivalSpoke from "./border-gavaskar-trophy-2027/ArrivalSpoke";
 import BGTMapSpoke from "./border-gavaskar-trophy-2027/MapSpoke";
 import BGTLuxurySpoke from "./border-gavaskar-trophy-2027/LuxurySpoke";
 
+import SAGCostSpoke from "./saudi-arabian-grand-prix/CostSpoke";
+import SAGTicketsSpoke from "./saudi-arabian-grand-prix/TicketsSpoke";
+import SAGHotelsSpoke from "./saudi-arabian-grand-prix/HotelsSpoke";
+import SAGGettingThereSpoke from "./saudi-arabian-grand-prix/GettingThereSpoke";
+import SAGWeatherSpoke from "./saudi-arabian-grand-prix/WeatherSpoke";
+import SAGFirstTimerGuideSpoke from "./saudi-arabian-grand-prix/FirstTimerGuideSpoke";
+import SAGWhereToEatSpoke from "./saudi-arabian-grand-prix/WhereToEatSpoke";
+import SAGDayTripsSpoke from "./saudi-arabian-grand-prix/DayTripsSpoke";
+import SAGItinerarySpoke from "./saudi-arabian-grand-prix/ItinerarySpoke";
+import SAGArrivalSpoke from "./saudi-arabian-grand-prix/ArrivalSpoke";
+import SAGMapSpoke from "./saudi-arabian-grand-prix/MapSpoke";
+import SAGLuxurySpoke from "./saudi-arabian-grand-prix/LuxurySpoke";
+
 import USOCostSpoke from "./us-open-2026/CostSpoke";
 import USOTicketsSpoke from "./us-open-2026/TicketsSpoke";
 import USOHotelsSpoke from "./us-open-2026/HotelsSpoke";
@@ -612,6 +625,20 @@ export const SPOKE_COMPONENTS: Record<string, Record<string, SpokeComponent>> = 
     arrival: BGTArrivalSpoke,
     map: BGTMapSpoke,
     luxury: BGTLuxurySpoke,
+  },
+  "saudi-arabian-grand-prix": {
+    cost: SAGCostSpoke,
+    tickets: SAGTicketsSpoke,
+    hotels: SAGHotelsSpoke,
+    "getting-there": SAGGettingThereSpoke,
+    weather: SAGWeatherSpoke,
+    "first-timer-guide": SAGFirstTimerGuideSpoke,
+    "where-to-eat": SAGWhereToEatSpoke,
+    "day-trips": SAGDayTripsSpoke,
+    itinerary: SAGItinerarySpoke,
+    arrival: SAGArrivalSpoke,
+    map: SAGMapSpoke,
+    luxury: SAGLuxurySpoke,
   },
   "us-open-2026": {
     cost: USOCostSpoke,
@@ -954,6 +981,20 @@ export const SPOKE_METADATA: Record<string, Record<string, string>> = {
     arrival: "VCA Jamtha, Chepauk, and Narendra Modi Stadium — Arrival & Queue Guide",
     map: "Three Test Venues — VCA Jamtha, Chepauk, and Narendra Modi Stadium Map Guide",
     luxury: "Luxury Guide for the Border-Gavaskar Trophy — Hospitality Across 3 Cities",
+  },
+  "saudi-arabian-grand-prix": {
+    cost: "How Much Does the Saudi Arabian Grand Prix Cost? — Jeddah Budget Guide",
+    tickets: "Jeddah Corniche Circuit Ticket Guide — General Admission to Main Grandstand",
+    hotels: "Where to Stay for the Saudi Arabian Grand Prix — Circuit-Side vs City Base",
+    "getting-there": "Getting to Jeddah Corniche Circuit — Saudi Arabian GP Transit Guide",
+    weather: "Jeddah Weather in March — What to Pack for the Saudi Arabian GP",
+    "first-timer-guide": "First-Timer's Guide — the Saudi Arabian Grand Prix at Jeddah Corniche Circuit",
+    "where-to-eat": "Where to Eat at the Saudi Arabian Grand Prix — Jeddah Weekend",
+    "day-trips": "Best Day Trips — Saudi Arabian GP Weekend, Al-Balad to the Red Sea",
+    itinerary: "Sample Saudi Arabian Grand Prix Weekend Itinerary",
+    arrival: "Jeddah Corniche Circuit — Arrival & Gate Guide",
+    map: "Jeddah Corniche Circuit Map — Facilities and the Fastest Street Circuit",
+    luxury: "Luxury Guide for the Saudi Arabian Grand Prix — Paddock Club and More",
   },
   "us-open-2026": {
     cost: "How Much Does a US Open Trip to New York Cost? — Budget Guide",

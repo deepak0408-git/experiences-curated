@@ -608,6 +608,28 @@ const EXPERIENCE_TO_SPOKE_BY_EVENT: Record<string, Record<string, { spokeId: str
     "miami-gp-little-havana-beyond-calle-ocho-": { spokeId: "map", spokeLabel: "Venue Map" },
     "miami-gp-everglades-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
   },
+  "saudi-arabian-grand-prix": {
+    "saudi-gp-main-grandstand-a-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "saudi-gp-main-grandstand-b-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "saudi-gp-central-grandstand-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "saudi-gp-general-admission-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
+    "saudi-gp-premium-hospitality-": { spokeId: "luxury", spokeLabel: "Luxury Guide" },
+    "saudi-gp-paddock-club-": { spokeId: "luxury", spokeLabel: "Luxury Guide" },
+    "saudi-gp-circuit-overview-": { spokeId: "map", spokeLabel: "Venue Map" },
+    "saudi-gp-getting-there-": { spokeId: "getting-there", spokeLabel: "Getting There" },
+    "saudi-gp-circuit-side-luxury-stays-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "saudi-gp-staying-in-jeddah-city-base-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "saudi-gp-budget-stay-ibis-malik-road-": { spokeId: "hotels", spokeLabel: "Where to Stay" },
+    "saudi-gp-corniche-seafood-dining-": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
+    "saudi-gp-chef-driven-dining-": { spokeId: "where-to-eat", spokeLabel: "Where to Eat" },
+    "saudi-gp-al-balad-unesco-old-town-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "saudi-gp-red-sea-diving-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "saudi-gp-floating-mosque-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "saudi-gp-sculpture-museum-art-promenade-": { spokeId: "day-trips", spokeLabel: "Day Trips" },
+    "saudi-gp-fan-village-post-race-concerts-": { spokeId: "itinerary", spokeLabel: "Trip Schedule" },
+    "saudi-gp-weather-guide-march-jeddah-": { spokeId: "weather", spokeLabel: "Weather & What to Pack" },
+    "saudi-gp-first-timers-guide-": { spokeId: "first-timer-guide", spokeLabel: "First-Timer's Guide" },
+  },
   "italian-grand-prix": {
     "italian-gp-grandstand-1-centrale-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
     "italian-gp-grandstand-5-piscina-": { spokeId: "tickets", spokeLabel: "Ticket Guide" },
@@ -769,6 +791,10 @@ const MULTI_VENUE_RATINGS: Record<string, { venueCount: number; venueNoun: strin
   "miami-gp-brickell-stay-": { venueCount: 2, venueNoun: "hotels" },
   "miami-gp-key-biscayne-stay-": { venueCount: 2, venueNoun: "hotels" },
   "miami-gp-carbone-beach-dining-": { venueCount: 2, venueNoun: "venues" },
+  "saudi-gp-circuit-side-luxury-stays-": { venueCount: 3, venueNoun: "hotels" },
+  "saudi-gp-staying-in-jeddah-city-base-": { venueCount: 2, venueNoun: "hotels" },
+  "saudi-gp-corniche-seafood-dining-": { venueCount: 3, venueNoun: "restaurants" },
+  "saudi-gp-chef-driven-dining-": { venueCount: 3, venueNoun: "restaurants" },
   "miami-gp-little-havana-calle-ocho-": { venueCount: 2, venueNoun: "venues" },
   "hudson-valley-day-trip-": { venueCount: 2, venueNoun: "venues" },
   "nyc-museums-day-trip-": { venueCount: 3, venueNoun: "museums" },
@@ -1580,6 +1606,10 @@ export default async function ExperiencePage({
               slug.startsWith("miami-gp-ocean-drive-art-deco-") ? "lg:object-[center_65%]" :
               slug.startsWith("miami-gp-fan-fest-") ? "lg:object-[center_65%]" :
               slug.startsWith("turn-one-grandstand-braking-zone-") ? "lg:object-[center_75%]" :
+              slug.startsWith("saudi-gp-central-grandstand-") ? "lg:object-[center_75%]" :
+              slug.startsWith("saudi-gp-premium-hospitality-") ? "lg:object-[center_60%]" :
+              slug.startsWith("saudi-gp-floating-mosque-") ? "lg:object-[center_75%]" :
+              slug.startsWith("saudi-gp-first-timers-guide-") ? "lg:object-[center_70%]" :
               ""
             }`}
             sizes="100vw"

@@ -265,6 +265,16 @@ export const PACK_PRICING_CONFIG: Record<string, {
     standardPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_BORDER_GAVASKAR_STANDARD ?? "",
     earlyBirdCutoff: process.env.NEXT_PUBLIC_BORDER_GAVASKAR_EARLY_BIRD_CUTOFF ?? "2027-01-01",
   },
+  // Real Dodo product IDs confirmed by the founder from the live Dodo
+  // dashboard, 13 Dec 2026: Early Bird pdt_0Nu0XcNuGsGcNqCGD8MQY (US$10),
+  // Standard pdt_0Nu0XgUKU4sUBLqpABdex (US$15) — added to .env.local same
+  // session. Cutoff not yet founder-confirmed on /curator/price; env-var
+  // default below is the fallback until then.
+  "saudi-arabian-grand-prix": {
+    earlyBirdPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_SAUDI_GP_EARLY_BIRD ?? "",
+    standardPriceId: process.env.NEXT_PUBLIC_DODO_PRICE_ID_SAUDI_GP_STANDARD ?? "",
+    earlyBirdCutoff: process.env.NEXT_PUBLIC_SAUDI_GP_EARLY_BIRD_CUTOFF ?? "2027-02-19",
+  },
 };
 
 // Mini-packs pilot (Bahrain GP / Singapore GP / Shanghai Masters, Sep 2026)
@@ -320,6 +330,7 @@ export const MINI_PACK_PRICING: Record<string, Record<MiniPackSpokeId, MiniPackP
   "qatar-grand-prix": defaultMiniPackEntries(),
   "abu-dhabi-grand-prix": defaultMiniPackEntries(),
   "australian-grand-prix": defaultMiniPackEntries(),
+  "saudi-arabian-grand-prix": defaultMiniPackEntries(),
 };
 
 export function getMiniPackPricing(slug: string): Record<MiniPackSpokeId, MiniPackPricingEntry> | null {

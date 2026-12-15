@@ -669,4 +669,45 @@ export const SPOKES_BY_EVENT: Record<string, SpokeConfig[]> = {
     { id: "map", label: "Venue Map", question: "What facilities are available at VCA Jamtha, Chepauk, and Narendra Modi Stadium?", status: "public", imageSlug: "narendra-modi-stadium" },
     { id: "luxury", label: "Luxury Guide", question: "What does a genuinely luxury Border-Gavaskar Trophy trip look like?", status: "teaser", imageSlug: "where-to-stay-ahmedabad" },
   ],
+  // Saudi Arabian Grand Prix 2027 — built from scratch, 13 Dec 2026. All 20
+  // experiences real/seeded/published (status: published, so spoke cards
+  // render immediately, no curator-review gate blocking them). packRank not
+  // yet set by the curator (curator-owned step, per feedback_packrank_curator_owned
+  // memory) — flagged as a pre-launch open item, not something this build
+  // sets. Spoke-to-experience mapping agreed with the founder before this
+  // build started: Tickets gets the 4 grandstand/GA cards, Luxury gets
+  // Premium Hospitality + Paddock Club (moved there from Tickets per
+  // founder instruction), Hotels gets the 3 accommodation experiences,
+  // Where to Eat gets both dining experiences, Day Trips gets all 4
+  // cultural/day-trip experiences (Al-Balad, Red Sea Diving, Floating
+  // Mosque, Sculpture Museum — even 2x2 grid), Itinerary gets Fan Village,
+  // Map gets Circuit Overview, Getting There/Weather/First-Timer Guide each
+  // get their own single matching experience. Cost and Arrival have no
+  // dedicated card (same pattern as every sibling event). No
+  // "__no-image-yet__" sentinel needed — every experience already has a
+  // real hero image from the earlier image-sourcing pass. Weather/Arrival/
+  // Tickets use the skill's standing cross-event default images
+  // (imageOverride), set here at config-creation time per the skill's
+  // explicit rule. Zero planner_hotel_tier_cost/planner_destination_bands/
+  // planner_flight_cost rows exist for Jeddah as of this build — Cost spoke
+  // ships as an honest "not live yet" placeholder for hotel/flight/local
+  // cost data; real ticket-tier data (4 tiers) already exists and is used
+  // directly. Real Dodo product IDs confirmed by founder from the live Dodo
+  // dashboard, 13 Dec 2026 — see lib/packPricing.ts. Mini-packs (Tickets/
+  // Hotels/Itinerary) use the standing shared cross-event Dodo IDs, per
+  // founder's explicit instruction not to create new per-event products.
+  "saudi-arabian-grand-prix": [
+    { id: "cost", label: "Cost Guide", question: "How much does a Saudi Arabian Grand Prix weekend cost?", status: "teaser", imageSlug: "saudi-gp-circuit-overview-" },
+    { id: "tickets", label: "Ticket Guide", question: "Which Jeddah Corniche Circuit grandstand is the best buy?", status: "teaser", imageSlug: "saudi-gp-main-grandstand-a-", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-cost.jpg" },
+    { id: "hotels", label: "Where to Stay", question: "Where should I stay for the Saudi Arabian Grand Prix?", status: "teaser", imageSlug: "saudi-gp-circuit-side-luxury-stays-" },
+    { id: "getting-there", label: "Getting There", question: "How do I get to Jeddah Corniche Circuit?", status: "public", imageSlug: "saudi-gp-getting-there-" },
+    { id: "weather", label: "Weather & What to Pack", question: "What's the weather like at the Saudi Arabian Grand Prix, and what should I pack?", status: "public", imageSlug: "saudi-gp-weather-guide-march-jeddah-", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-packing.jpg" },
+    { id: "first-timer-guide", label: "First-Timer's Guide", question: "What do I need to know for my first Saudi Arabian Grand Prix?", status: "public", imageSlug: "saudi-gp-first-timers-guide-" },
+    { id: "where-to-eat", label: "Where to Eat", question: "Where to eat in Jeddah during race weekend?", status: "teaser", imageSlug: "saudi-gp-corniche-seafood-dining-" },
+    { id: "day-trips", label: "Day Trips", question: "What are the best day trips and attractions around Jeddah?", status: "teaser", imageSlug: "saudi-gp-al-balad-unesco-old-town-" },
+    { id: "itinerary", label: "Trip Schedule", question: "What does a Saudi Arabian Grand Prix weekend actually look like?", status: "teaser", imageSlug: "saudi-gp-fan-village-post-race-concerts-" },
+    { id: "arrival", label: "Arrival & Queue Guide", question: "What time should I arrive at Jeddah Corniche Circuit gates?", status: "public", imageSlug: "saudi-gp-getting-there-", imageOverride: "https://pub-1f82767ac9104d8fb6843eda4d7971e3.r2.dev/sporting-events%2Fhero%2Fbahrain-grand-prix-arrival.jpg" },
+    { id: "map", label: "Venue Map", question: "What facilities are available at Jeddah Corniche Circuit?", status: "public", imageSlug: "saudi-gp-circuit-overview-" },
+    { id: "luxury", label: "Luxury Guide", question: "What's the best hospitality option at the Saudi Arabian Grand Prix?", status: "teaser", imageSlug: "saudi-gp-paddock-club-" },
+  ],
 };

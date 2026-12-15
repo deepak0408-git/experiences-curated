@@ -77,6 +77,7 @@ export function shortEventName(name: string, slug: string): string {
     // Missing entirely until found by test-event-pack-before-deployment's
     // pre-launch audit, 1 Dec 2026.
     "miami-grand-prix": "Miami GP 2027",
+    "saudi-arabian-grand-prix": "Saudi GP 2027",
   };
   return SHORT_NAMES[slug] ?? name;
 }
