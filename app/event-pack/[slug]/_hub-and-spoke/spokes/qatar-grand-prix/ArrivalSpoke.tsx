@@ -9,11 +9,14 @@ const SPOKE_ID = "arrival";
 // visitor encounters once inside the gates, alongside real arrival/queue
 // logistics, rather than grouped with the paid ticket tiers.
 //
-// Real, confirmed 2026 session times (founder-supplied screenshot from
-// formula1.com/en/racing/2026/qatar, 13 Sep 2026, track-local time):
-// Fri P1 16:30-17:30, P2 20:00-21:00; Sat P3 17:30-18:30, Quali 21:00-22:00;
-// Sun Race 19:00. Every session lands in the afternoon or evening — no
-// morning on-track activity at all across the weekend.
+// Updated for the 2026->2027 rollover (rollover-event-into-next-year skill
+// §4a) — 2026 was a classic (P1/P2/P3-Quali-Race) weekend; 2027 is
+// confirmed Sprint format per formula1.com/en/racing/2027/qatar's own
+// Schedule page (screenshot, 16 Dec 2026, track-local/Doha AST time):
+// Fri P1 16:30-17:30, Sprint Qualifying 20:30-21:14; Sat Sprint 17:00-18:00,
+// Qualifying 21:00-22:00; Sun Race 19:00. Every session still lands in the
+// afternoon or evening — no morning on-track activity at all across the
+// weekend, same as 2026, but the session mix itself has changed.
 //
 // Prohibited items + no-re-entry section added 14 Sep 2026 (previously
 // missing entirely, unlike São Paulo's ArrivalSpoke) — sourced from the
@@ -52,13 +55,13 @@ export default async function ArrivalSpoke({ eventSlug }: { eventSlug: string })
       isUnlocked={isUnlocked}
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Exact 2026 gate-opening times haven&apos;t been published yet — expect roughly 2-3 hours before each
-        day&apos;s first session, in line with other F1 venues' published gate times against their own session
-        schedules. Qatar&apos;s confirmed 2026 session times: Friday Practice 1 runs 16:30-17:30, Practice 2
-        20:00-21:00. Saturday Practice 3 runs 17:30-18:30, Qualifying 21:00-22:00. Sunday&apos;s race starts at
-        19:00 — on race day specifically, arrive on the earlier end of that window, since it&apos;s the busiest
-        crowd of the weekend. Confirm the exact gate time via formula1.com once it&apos;s published closer to race
-        week.
+        Exact 2027 gate-opening times haven&apos;t been published yet — expect roughly 2-3 hours before each
+        day&apos;s first session, in line with other F1 venues&apos; published gate times against their own session
+        schedules. Qatar&apos;s confirmed 2027 session times (a Sprint weekend): Friday Practice 1 runs 16:30-17:30,
+        Sprint Qualifying 20:30-21:14. Saturday Sprint runs 17:00-18:00, Qualifying 21:00-22:00. Sunday&apos;s race
+        starts at 19:00 — on race day specifically, arrive on the earlier end of that window, since it&apos;s the
+        busiest crowd of the weekend. Confirm the exact gate time via formula1.com once it&apos;s published closer
+        to race week.
       </p>
 
       <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">

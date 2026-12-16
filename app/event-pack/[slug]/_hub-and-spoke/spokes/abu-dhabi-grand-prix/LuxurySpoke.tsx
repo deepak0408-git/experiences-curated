@@ -72,9 +72,9 @@ export default async function LuxurySpoke({ eventSlug }: { eventSlug: string }) 
 
       <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-3">Off-circuit — the after-parties</p>
       <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-        The Yasalam concerts (Zara Larsson and Lewis Capaldi on Thursday, Imagine Dragons on Saturday, The
-        Chainsmokers and The Script closing out Sunday) are the official, ticketed spectacle — staged at Etihad
-        Park, the Middle East&apos;s largest open-air entertainment venue, a short walk from the North Grandstand.
+        The Yasalam concerts, with a fresh headline lineup announced closer to each race week, are the official,
+        ticketed spectacle — staged at Etihad Park, the Middle East&apos;s largest open-air entertainment venue, a
+        short walk from the North Grandstand.
         They&apos;re bundled into every ticket tier, GA included, and the headline reason most fans plan their
         evenings around race week at all; a Golden Circle upgrade also exists as a real, separate paid add-on for
         closest-to-stage positioning and fast-track entry, if the seat matters as much as the headline act itself.

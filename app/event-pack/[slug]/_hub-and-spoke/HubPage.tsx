@@ -221,11 +221,16 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   ],
   // Real, sourced facts from experience research (twilight-race history,
   // AUH/DXB airport comparison, cashless norms confirmed for UAE venues
-  // generally) — gate times genuinely not yet published for 2026, stated
-  // honestly per skill §2a-3.
+  // generally). Updated for the 2026->2027 rollover (rollover-event-into-
+  // next-year skill §4a) — 2026 was a classic weekend; 2027 is confirmed
+  // Sprint format per formula1.com/en/racing/2027/united-arab-emirates's
+  // own Schedule page (screenshot, 16 Dec 2026, track-local time): Fri P1
+  // 13:30-14:30, Sprint Qualifying 17:30-18:14; Sat Sprint 14:00-15:00,
+  // Qualifying 18:00-19:00; Sun Race 17:00. Gate times still not published.
   "abu-dhabi-grand-prix": [
     { label: "Two airports", value: "AUH (Abu Dhabi International) is 8km from the circuit — the world's closest international airport to any F1 venue, ~15 min by taxi. DXB (Dubai) is ~90 min via the E11 but carries far more international routes for many long-haul origins — see the Getting There guide for the real comparison." },
-    { label: "Gate times", value: "Not yet published for the 2026 race — expect roughly 2-3 hours before each day's first session, based on the confirmed session schedule. Confirm exact times via abudhabigp.com closer to race week." },
+    { label: "Sprint weekend", value: "2027 is a Sprint format: Friday is Practice 1 (13:30) + Sprint Qualifying (17:30), Saturday is the Sprint (14:00) + Qualifying (18:00), Sunday's Grand Prix starts at 17:00 — running through sunset into the floodlit finish." },
+    { label: "Gate times", value: "Not yet published for the 2027 race — expect roughly 2-3 hours before each day's first session, based on the confirmed session schedule. Confirm exact times via abudhabigp.com closer to race week." },
     { label: "Emergencies", value: "UAE-wide emergency numbers: 999 (police), 998 (ambulance), 997 (fire) — 112 also reaches emergency services from any mobile, even with no SIM or signal. Yas Marina Circuit has its own on-site Medical Center, with National Ambulance as the exclusive emergency care provider at the venue." },
     { label: "Tourism Infoline", value: "Abu Dhabi Department of Culture and Tourism visitor line: 800 555 (toll-free within the UAE)." },
   ],
@@ -290,10 +295,16 @@ export const QUICK_REFERENCE_BY_EVENT: Record<string, Array<{ label: string; val
   // screenshot, formula1.com/en/racing/2026/qatar, 13 Sep 2026) — only
   // gate-opening times themselves remain unpublished, stated honestly per
   // skill §2a-3.
+  // Updated for the 2026->2027 rollover (rollover-event-into-next-year
+  // skill §4a) — 2026 was a classic weekend; 2027 is confirmed Sprint
+  // format per formula1.com/en/racing/2027/qatar's own Schedule page
+  // (screenshot, 16 Dec 2026, track-local/Doha AST time): Fri P1
+  // 16:30-17:30, Sprint Qualifying 20:30-21:14; Sat Sprint 17:00-18:00,
+  // Qualifying 21:00-22:00; Sun Race 19:00.
   "qatar-grand-prix": [
-    { label: "Night sessions", value: "Every 2026 session lands in the afternoon or evening: Friday P1 16:30, P2 20:00; Saturday P3 17:30, Qualifying 21:00; Sunday's race starts at 19:00. There is no morning on-track activity across the whole weekend." },
+    { label: "Sprint weekend", value: "2027 is a Sprint format: every session still lands in the afternoon or evening. Friday is Practice 1 (16:30) + Sprint Qualifying (20:30); Saturday is the Sprint (17:00) + Qualifying (21:00); Sunday's Grand Prix starts at 19:00. There is no morning on-track activity across the whole weekend." },
     { label: "Free transit", value: "The Doha Metro Red Line to Lusail Station, plus the ticket-holder shuttle from the station to the circuit, is free with any race ticket — no separate transport cost to budget for." },
-    { label: "Gate times", value: "Not yet officially published for 2026 — based on the confirmed session schedule above, expect roughly: Friday gates ~13:30-14:30 (P1 16:30), Saturday gates ~14:30-15:30 (P3 17:30), Sunday gates ~16:00-17:00 (race 19:00). Confirm exact times via formula1.com closer to race week." },
+    { label: "Gate times", value: "Not yet officially published for 2027 — based on the confirmed session schedule above, expect roughly: Friday gates ~13:30-14:30 (P1 16:30), Saturday gates ~14:00-15:00 (Sprint 17:00), Sunday gates ~16:00-17:00 (race 19:00). Confirm exact times via formula1.com closer to race week." },
     { label: "Emergencies", value: "Qatar-wide emergency number: 999. Hamad International Airport and major hotels have English-speaking staff on call; Hamad Medical Corporation runs the country's main public hospitals." },
   ],
   // Real, sourced facts from experience research (free tram/train travel,

@@ -134,7 +134,7 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
                 Official Abu Dhabi GP tickets →
               </a>
               <a
-                href="https://www.p1travel.com/en-GB/series/formula-1-2026?organizers=grand-prix-abu-dhabi"
+                href="https://www.p1travel.com/en-GB/series/formula-1-2027?organizers=grand-prix-abu-dhabi"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"

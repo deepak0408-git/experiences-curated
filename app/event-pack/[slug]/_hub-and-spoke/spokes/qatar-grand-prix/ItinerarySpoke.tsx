@@ -4,10 +4,17 @@ import SpokeShell from "../../_components/SpokeShell";
 
 const SPOKE_ID = "itinerary";
 
-// Real, confirmed 2026 session times (founder-supplied screenshot from
-// formula1.com/en/racing/2026/qatar, 13 Sep 2026, track-local time):
-// Fri P1 16:30-17:30, P2 20:00-21:00; Sat P3 17:30-18:30, Quali 21:00-22:00;
-// Sun Race 19:00.
+// Updated for the 2026->2027 rollover (rollover-event-into-next-year skill
+// §4a) — 2026 was a classic weekend (practice Fri/Sat, race Sun); 2027 is
+// confirmed Sprint format per formula1.com/en/racing/2027/qatar's own
+// Schedule page (screenshot, 16 Dec 2026, track-local/Doha AST time):
+// Fri P1 16:30-17:30, Sprint Qualifying 20:30-21:14; Sat Sprint 17:00-18:00,
+// Qualifying 21:00-22:00; Sun Race 19:00. Thursday stays a free arrival day
+// with no on-track session, same as 2026. The real change: Friday and
+// Saturday now each carry two sessions instead of single practice sessions,
+// and a wholly new Sprint race sits on Saturday afternoon ahead of
+// Qualifying (which stays in its Saturday-night slot). Race day itself
+// stays Sunday 19:00, unchanged from 2026.
 //
 // Whole-spoke gating applied per the add-mini-guides-to-existing-event-pack
 // skill §3, 4 Oct 2026 — the previous version kept this spoke's "Event
@@ -42,7 +49,7 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       justPurchasedProductType={justPurchasedProductType}
       eventName="Qatar Grand Prix"
       status="teaser"
-      h1="Every session runs in the afternoon or evening — Sunday's race starts at 19:00 and finishes well after dark"
+      h1="A Sprint weekend — Saturday now carries two sessions, and the race itself stays Sunday at 19:00"
       question={spoke.question}
       heroImageUrl={heroImageUrl}
       isUnlocked={isUnlocked}
@@ -54,16 +61,17 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
           (full pack or the Itinerary mini-pack) — whole-spoke gating per
           the mini-packs pilot. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Qatar&apos;s 2026 race weekend runs Friday through Sunday, and every on-track session — practice, qualifying,
-        and the race itself — lands in the afternoon or evening. There is no morning session at all across the whole
-        weekend, which changes how the rest of each day gets planned.
+        Qatar&apos;s 2027 race weekend runs Friday through Sunday on a Sprint format, and every on-track session —
+        practice, sprint qualifying, the sprint race, qualifying, and the Grand Prix itself — lands in the afternoon
+        or evening. There is no morning session at all across the whole weekend, which changes how the rest of each
+        day gets planned.
       </p>
 
       {!isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Thursday" summary="Arrival" />
-          <DayCard day="Friday" summary="Practice day" />
-          <DayCard day="Saturday" summary="Qualifying day" />
+          <DayCard day="Friday" summary="Practice & Sprint Qualifying" />
+          <DayCard day="Saturday" summary="Sprint & Qualifying" />
           <DayCard day="Sunday" summary="Race day" />
           <DayCard day="Optional extra day" summary="A bookend day before flying out" />
         </div>
@@ -72,8 +80,8 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <div className="flex flex-col gap-3 mb-8">
           <DayCard day="Thursday — Arrival & one real dinner" summary="Land, transfer, and check in, then your one genuine sit-down dinner of the trip — the only evening with zero session pressure" />
-          <DayCard day="Friday — Practice day" summary="P1 16:30-17:30, P2 20:00-21:00, with a genuinely free daytime for the Souq before the evening sessions" />
-          <DayCard day="Saturday — Qualifying day, the day with the most room" summary="Nothing on-track before P3 at 17:30 — the natural window for the National Museum of Qatar or Museum of Islamic Art, then Qualifying 21:00-22:00" />
+          <DayCard day="Friday — Practice & Sprint Qualifying" summary="P1 16:30-17:30, Sprint Qualifying 20:30-21:14, with a genuinely free daytime for the Souq before the evening sessions" />
+          <DayCard day="Saturday — Sprint & Qualifying, the busiest on-track day" summary="Nothing on-track before Sprint at 17:00 — the natural window for the National Museum of Qatar or Museum of Islamic Art, then Sprint 17:00-18:00 and Qualifying 21:00-22:00" />
           <DayCard day="Sunday — Race day" summary="The Souq Waqif food tour in the free morning, gates several hours ahead of the 19:00 lights-out, race finishes well after dark" />
           <DayCard day="Monday — one optional full day trip" summary="Khor Al Adaid desert safari (4-8 hours door-to-door), or a slower city day at Pearl-Katara and Souq Waqif" />
         </div>
@@ -82,21 +90,22 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
       {isUnlocked && (
         <>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-4">
-            Confirmed 2026 times: Friday Practice 1 16:30–17:30 and Practice 2 20:00–21:00, both running into
-            full darkness under the lights; Saturday Practice 3 17:30–18:30 and Qualifying 21:00–22:00, with the whole
-            day free until late afternoon; Sunday&apos;s race goes lights-out at 19:00 and finishes well into the night,
-            with the post-race concert following straight after.
+            Confirmed 2027 times (Sprint weekend): Friday Practice 1 16:30–17:30 and Sprint Qualifying 20:30–21:14,
+            both running into full darkness under the lights; Saturday Sprint 17:00–18:00 and Qualifying 21:00–22:00,
+            with the morning and early afternoon free until the Sprint; Sunday&apos;s Grand Prix goes lights-out at
+            19:00 and finishes well into the night, with the post-race concert following straight after.
           </p>
           <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-            Saturday in particular leaves a genuinely long stretch of free time before anything on-track happens — the
-            one day this schedule actually gives you room to spare.
+            Saturday now carries the weekend&apos;s heaviest on-track load — a sprint race in the late afternoon and
+            qualifying at night — but the morning and early afternoon still leave real room before the Sprint at
+            17:00, the one genuine window for a longer activity like the National Museum.
           </p>
 
           <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
             <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">The Fan Zone fills the gaps</p>
             <p className="text-sm text-[#A3A3A3] leading-6">
               With every session landing in the afternoon or evening, daytime hours are genuinely free across all three
-              days — longest on Saturday, where nothing on-track happens before 17:30. The Fan Zone behind Main
+              days — longest on Saturday, where nothing on-track happens before 17:00. The Fan Zone behind Main
               Grandstand, simulators, and the Pit Stop Challenge are all there for exactly that downtime, included with
               any ticket. See the Arrival guide for the full breakdown.
             </p>
@@ -116,22 +125,22 @@ export default async function ItinerarySpoke({ eventSlug }: { eventSlug: string 
             />
 
             <ItineraryTable
-              day="Friday — Practice day"
+              day="Friday — Practice & Sprint Qualifying"
               rows={[
                 { time: "Morning to midday", location: "Souq Waqif or your hotel area", activity: "A genuinely free stretch — this is the natural slot for a first orientation walk through Souq Waqif, or simply resting up before the evening's two sessions." },
-                { time: "16:30-17:30", location: "Your booked grandstand", activity: "Practice 1 — the lowest-pressure session of the weekend, worth using to test your seat's sightlines and the shuttle walk time before qualifying and race day matter more." },
-                { time: "17:30-20:00", location: "Fan Zone, behind Main Grandstand", activity: "The gap between P1 and P2 — simulators and the Pit Stop Challenge are both included with any ticket, and this is the natural window to use them rather than leaving and re-entering the circuit." },
-                { time: "20:00-21:00", location: "Your booked grandstand", activity: "Practice 2 — runs into full darkness, since Lusail is a night race." },
+                { time: "16:30-17:30", location: "Your booked grandstand", activity: "Practice 1 — the only practice session this weekend under the Sprint format, worth using to test your seat's sightlines and the shuttle walk time before the sessions that set the grids matter more." },
+                { time: "17:30-20:30", location: "Fan Zone, behind Main Grandstand", activity: "The gap between P1 and Sprint Qualifying — simulators and the Pit Stop Challenge are both included with any ticket, and this is the natural window to use them rather than leaving and re-entering the circuit." },
+                { time: "20:30-21:14", location: "Your booked grandstand", activity: "Sprint Qualifying — sets Saturday's Sprint grid. Runs into full darkness, since Lusail is a night race." },
               ]}
             />
 
             <ItineraryTable
-              day="Saturday — Qualifying day"
+              day="Saturday — Sprint & Qualifying"
               rows={[
-                { time: "Morning to early afternoon", location: "National Museum of Qatar or Museum of Islamic Art", activity: "The day's biggest genuine window — nothing on-track happens before Practice 3 at 17:30, so a full museum visit fits comfortably. The National Museum is the stronger single pick if you only have time for one, per the Day Trips guide." },
-                { time: "17:30-18:30", location: "Your booked grandstand", activity: "Practice 3 — the final tuning session before qualifying." },
-                { time: "18:30-21:00", location: "Fan Zone or a quick bite near the circuit", activity: "The gap before Qualifying — keep it light and close to the venue rather than a full sit-down dinner, since North Grandstand's unreserved seating means arriving early actually matters for a real spot." },
-                { time: "21:00-22:00", location: "Your booked grandstand", activity: "Qualifying — sets Sunday's starting grid." },
+                { time: "Morning to early afternoon", location: "National Museum of Qatar or Museum of Islamic Art", activity: "The day's biggest genuine window — nothing on-track happens before the Sprint at 17:00, so a full museum visit fits comfortably. The National Museum is the stronger single pick if you only have time for one, per the Day Trips guide." },
+                { time: "17:00-18:00", location: "Your booked grandstand", activity: "The Sprint — a shorter, standalone race that sets its own result and awards points, separate from Sunday's Grand Prix." },
+                { time: "18:00-21:00", location: "Fan Zone or a quick bite near the circuit", activity: "The gap before Qualifying — keep it light and close to the venue rather than a full sit-down dinner, since North Grandstand's unreserved seating means arriving early actually matters for a real spot." },
+                { time: "21:00-22:00", location: "Your booked grandstand", activity: "Qualifying — sets Sunday's Grand Prix starting grid (separate from the Sprint's own grid on Friday night)." },
               ]}
             />
 

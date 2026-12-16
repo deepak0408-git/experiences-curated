@@ -28,7 +28,7 @@ export default async function ArrivalSpoke({ eventSlug }: { eventSlug: string })
       isUnlocked={isUnlocked}
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        Exact 2026 gate-opening times haven&apos;t been published yet — expect roughly 2-3 hours before each day&apos;s
+        Exact 2027 gate-opening times haven&apos;t been published yet — expect roughly 2-3 hours before each day&apos;s
         first session, based on the confirmed session schedule. What&apos;s already reliable is the traffic and
         shuttle pattern: this is a genuinely high-traffic weekend, and knowing exactly when it peaks matters more
         than a blanket arrival rule.
@@ -74,7 +74,7 @@ export default async function ArrivalSpoke({ eventSlug }: { eventSlug: string })
       <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-5 mb-8">
         <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">The honest gap here</p>
         <p className="text-sm text-[#A3A3A3] leading-6">
-          Abu Dhabi hasn&apos;t published exact 2026 gate-opening times yet, and we won&apos;t invent a specific
+          Abu Dhabi hasn&apos;t published exact 2027 gate-opening times yet, and we won&apos;t invent a specific
           hour. What&apos;s reliable is the traffic pattern above — build your arrival around avoiding the two real
           peak windows (pre-race, post-concert), not just the session schedule. Confirm exact gate times via
           Formula1.com&apos;s official ticket portal closer to race week.

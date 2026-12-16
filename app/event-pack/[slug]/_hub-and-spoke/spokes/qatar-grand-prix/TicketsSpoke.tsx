@@ -101,9 +101,9 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
           Guide mini-pack) — whole-spoke gating per the mini-packs pilot. */}
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
         Lusail runs at night, and where you sit decides how much of that you actually get. General Admission (Lusail
-        Hill) reportedly sold out on the official platform by late Aug 2026 — the cheapest ticket still available is
-        now North Grandstand, a real shift from Qatar&apos;s reputation as one of the calendar&apos;s more affordable
-        stops.
+        Hill) has sold out on the official platform well ahead of race week in past editions — if it sells out
+        again, the cheapest ticket still available becomes North Grandstand, a real shift from Qatar&apos;s
+        reputation as one of the calendar&apos;s more affordable stops.
       </p>
 
       {!isUnlocked && (
@@ -121,9 +121,10 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
           <div className="rounded-sm border border-[#2A2A2A] bg-[#141414] p-5 mb-8">
             <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Where to actually buy your ticket</p>
             <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
-              Buy directly from the official source first, and be ready to move — GA&apos;s sellout by late Aug 2026 is
-              real evidence this race no longer has a guaranteed late-buyer path. Every F1 ticket ultimately traces back
-              to the promoter, and buying direct means no markup and no risk of a fraudulent listing.
+              Buy directly from the official source first, and be ready to move — GA has sold out well ahead of race
+              week in past editions, real evidence this race doesn&apos;t always have a guaranteed late-buyer path.
+              Every F1 ticket ultimately traces back to the promoter, and buying direct means no markup and no risk
+              of a fraudulent listing.
             </p>
             <p className="text-sm text-[#A3A3A3] leading-6 mb-4">
               If official tickets are sold out for the tier you want, or you want a package with hospitality, hotel, or
@@ -141,7 +142,7 @@ export default async function TicketsSpoke({ eventSlug }: { eventSlug: string })
                 Official Qatar GP tickets →
               </a>
               <a
-                href="https://www.p1travel.com/en/series/formula-1-2026?organizers=grand-prix-qatar"
+                href="https://www.p1travel.com/en/series/formula-1-2027?organizers=grand-prix-qatar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-4 py-2 rounded-sm border border-[#AAFF00] text-[#AAFF00] text-xs font-black hover:bg-[#AAFF00] hover:text-black transition-colors"

@@ -50,7 +50,7 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
   const moderateTotal = tripTotal(moderateHotel, tier2);
 
   const profiles = [
-    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A well-reviewed budget stay in Doha or Lusail", ticketNote: "Lusail Hill GA (sold out)" },
+    { label: "Budget", hotel: budgetHotel, ticket: tier1, note: "A well-reviewed budget stay in Doha or Lusail", ticketNote: "Lusail Hill GA (often sells out early)" },
     { label: "Moderate", hotel: moderateHotel, ticket: tier2, note: "A solid 3-4 star hotel in Doha or Lusail Marina", ticketNote: "T16 Grandstand" },
     { label: "Splurge", hotel: splurgeHotel, ticket: tier3, note: "An upscale hotel with real amenities and a better location", ticketNote: "North Grandstand or Main Grandstand" },
     { label: "Luxury", hotel: luxuryHotel, ticket: tier4, note: "Raffles/Four Seasons-tier Doha luxury stays", ticketNote: "Lusail Hill Lounge / Champions Club" },
@@ -90,10 +90,10 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
       ctaCopy="Every number above is real and free — the pack doesn't unlock more prices, it unlocks the decision. For your budget, we'll tell you which grandstand and which Doha neighborhood we'd actually pick for a first Lusail weekend, plus which stand still has real availability now that GA is gone."
     >
       <p className="text-sm text-[#A3A3A3] leading-7 mb-8">
-        The numbers below cover a real full-trip estimate for the standard 3-day (Friday-Sunday) ticket structure:
+        The numbers below cover a real full-trip estimate for the standard 3-day race-weekend ticket structure:
         hotel, food, local transport, and a race ticket. Qatar is a genuinely affordable race by F1 standards, though
-        General Admission (Lusail Hill) reportedly sold out on the official platform by late Aug 2026 — the cheapest
-        remaining ticket is now a grandstand seat, not a wristband.
+        General Admission (Lusail Hill) has sold out on the official platform well ahead of race week in past
+        editions — if it sells out again, the cheapest remaining ticket becomes a grandstand seat, not a wristband.
       </p>
 
       {moderateTotal ? (
@@ -119,7 +119,7 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
         <div className="mb-8 rounded-sm border border-[#2A2A2A] bg-[#141414] p-5">
           <p className="text-xs font-black tracking-widest uppercase text-[#AAFF00] mb-2">Real pricing not live yet</p>
           <p className="text-sm text-[#A3A3A3] leading-6">
-            We haven&apos;t finished sourcing verified 2026 hotel, ticket, and flight cost data for Doha yet. This
+            We haven&apos;t finished sourcing verified hotel, ticket, and flight cost data for Doha yet. This
             section will show a real, sourced cost breakdown — not an estimate — once that research is complete.
           </p>
         </div>
@@ -225,10 +225,10 @@ export default async function CostSpoke({ eventSlug }: { eventSlug: string }) {
           <div className="rounded-sm border border-[#AAFF00]/30 bg-[#AAFF00]/5 p-4 mb-8">
             <p className="text-sm font-bold text-white mb-1.5">Buy official, and move fast — GA is proof this race sells out</p>
             <p className="text-sm text-[#A3A3A3] leading-6">
-              Buy only via the official F1 ticketing site — General Admission&apos;s sellout by late Aug 2026 shows
-              this race no longer has a guaranteed late-buyer path, despite Qatar&apos;s reputation as an affordable
-              stop on the calendar. Paddock Club and Champions Club are a separate hospitality product entirely — see
-              the Luxury Guide for the real booking mechanics.
+              Buy only via the official F1 ticketing site — General Admission has sold out well ahead of race week
+              in past editions, so this race doesn&apos;t always have a guaranteed late-buyer path, despite
+              Qatar&apos;s reputation as an affordable stop on the calendar. Paddock Club and Champions Club are a
+              separate hospitality product entirely — see the Luxury Guide for the real booking mechanics.
             </p>
             <a
               href="https://tickets.formula1.com/en/f1-56257-qatar"
